@@ -1,6 +1,6 @@
 # catres-ai — 特異点の関手的ミラー対称性
 
-2026-12-15 / v0.4。公開研究プロジェクト。高次元の幾何的充填、一般の HMS、解消・変形の自然性は未証明。
+2026-12-15 / v0.5。公開研究プロジェクト。高次元の幾何的充填、一般の HMS、解消・変形の自然性は未証明。
 
 **最初に [研究方針](00_research_plan.md) を読む。** 次に [AGENTS.md](AGENTS.md) と [優先課題](research/TASKS.md)。Cloud再開指示は [CLOUD_CODEX.md](CLOUD_CODEX.md)。正本はmain。
 
@@ -15,7 +15,10 @@
 * [分岐円板](papers/sections/ramification.tex) では一周の自然変換が零でも、充填によって固有性が変わる。Gammage 2010.15570v3 の予想4.21の記載された式と補題4.22の第一主張への反例を示し、巡回高次積と多項式曲率を分類した。
 * [球面随伴](papers/sections/extension.tex) では cup の厚閉包と cap 核は両側直交し、[円環](papers/sections/gluing.tex) では両者が生成しない。全圏を商圏からの関手 J で復元する定理と、その逆構成を与えた。
 * [任意次元の代数側](papers/sections/descent.tex) で次数付き導来零点の順像図式を証明し、[二変数](papers/sections/seams.tex) の両側の cup と stop 除去を整数次数込みで比較した。二変数の全圏の HMS には Habermann の先行結果がある。
-* [高次元の消滅条件](papers/sections/chain.tex) を踏まえ、次は [三変数 chain の二重分岐](research/DOUBLE_COVER.md) の実際の高次積と J を求める。E12、四次、トーラス臨界値の分割、対角12型は独立した試験として保持する。
+* [巡回型の剛性](papers/sections/rigidity.tex) では、商が滑らかで連結なアフィン多様体の二周期完全圏のとき、全圏が滑らかな場合を分類した。商は曲線に限られ、J は相異なる欠点での Laurent 展開になる。逆に根スタックで全て実現する。非可換な商でも異なる形式展開の直交性と自己射代数の形式性が従う。
+* [高次元の消滅条件](papers/sections/chain.tex) と [三変数 chain](papers/sections/double.tex) では、一周項が消えるのに二つの cup の像の交わりが変わることを指定した有限領域で示した。[標識を忘れた比較](research/DOUBLE_COVER.md)、全体の積と J は未解決。
+
+E12、四次、トーラス臨界値の分割、対角12型は独立した試験として保持する。
 
 一般再構成の障害と着手方法は [再構成ノート](research/RECONSTRUCTION.md)、原ノートの有用な幾何は [E12・四次ノート](research/NOTES.md)、既知範囲は [一次資料](research/SOURCES.md)。privateの別repo `catres` の成果を入力にしていない。
 

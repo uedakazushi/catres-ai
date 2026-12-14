@@ -1,0 +1,339 @@
+% !TeX root = ../catres-ai.tex
+\section{滑らかな巡回拡張の剛性}\label{sec:rigidity}
+
+定理\ref{thm:extension}では $J$ は任意だった。
+ここでは全圏の滑らかさだけで、商の次元と $J$ がどこまで決まるかを調べる。
+引き続き $k=\C$ 上の二周期 dg 圏を用いる。
+有限個の添字 $1\le i\le l$（$l>0$）と $r_i\ge2$ に対し
+\[
+ O_i=k[[z_i]],\quad K_i=k((z_i)),\quad z_i=t_i^{r_i},\qquad
+ \mathcal E_i=\Perf_2^{\mu_{r_i}}(k[[t_i]]),\quad
+ \mathcal H_i=\Perf_2(K_i)
+\]
+とする。$\pi_i:\mathcal E_i\to\mathcal H_i$ は $z_i$ を可逆にして
+指標零を取る関手である。$\mathcal E,\mathcal H,\pi$ は各々の積とする。
+$\mathcal A=\ker\pi$ は定理\ref{thm:gluing}の
+$d=\infty$ の巡回圏の有限直和である。
+
+\begin{theorem}[滑らかさによる曲線と充填点の決定]\label{thm:rigidity}
+$X=\operatorname{Spec}R$ を空でない連結な滑らかなアフィン代数多様体とする。
+$\mathcal Q=\Perf_2(X)$ から $\mathcal H$ への任意の二周期 dg 増強を保つ $k$ 線形完全関手
+$J=(J_i)$ に対し
+\[
+ \mathcal B=\mathcal Q\times_{\mathcal H}\mathcal E
+\]
+が滑らかであるための必要十分条件は次の二条件である。
+\begin{enumerate}
+\item $X$ は曲線である。
+\item 滑らかな射影完備化 $\bar X$ の相異なる点 $p_i\in\bar X\setminus X$、
+同型 $\widehat{\mathcal O}_{\bar X,p_i}\simeq O_i$ およびシフト $\epsilon_i$ により
+\[
+ J_i(M)\simeq (M\otimes_R K_i)[\epsilon_i].
+\]
+ここで $R\to K_i$ は $p_i$ での Laurent 展開である。
+\end{enumerate}
+このとき $\mathcal B$ は $X$ にこれらの点を戻し、各 $p_i$ で
+$r_i$ 乗根を取った根スタックの二周期完全圏に同値である。
+形式座標とシフトの選択は、商を固定した全圏の同値型を変えない。
+\end{theorem}
+
+例えば $X=\Gm$ なら、付加できる巡回成分は高々二つである。
+一つなら原点または無限遠点で、円環の例\ref{ex:laurent}を座標反転まで回収する。
+特に $z\mapsto z_i^m$、$|m|>1$ による関手は、通常の一重の展開と
+核も商も生成部分も同じでありながら、滑らかな全圏を与えない。
+
+曲線を Laurent 級数の部分代数から復元する問題には Krichever 対応がある
+\cite[\S1.1, Proposition 1.6.1, Theorem B]{PolKrichever}。
+ここでは Fredholm 条件も全圏の固有性も置かず、関手が環の射に由来することまで導く。
+既に与えられたスタックを開部分と完備化から貼る定理については
+\cite[Corollary 4.3]{HPVFormal}を参照されたい。二周期化と引戻しとの
+交換を仮定しないため、十分性も以下で証明する。
+
+\subsection{対角双加群を両側から制限する}
+
+$\mathcal Q$ はこの小節では一般の小さい冪等完備安定 dg 圏でよい。
+$q:\mathcal B\to\mathcal Q$ と $F:\mathcal B\to\mathcal E$ を射影とする。
+$\mathcal B$ における $\mathcal A$ の商は $\mathcal Q$ である。
+実際、定理\ref{thm:extension}の逆構成の最後の段落は
+$\mathcal E/\mathcal A=\mathcal H$ だけを使っている。
+$L_i\in\mathcal E$ を第 $i$ 成分に置いた指標零の自由階数一加群とする。
+$O_i=\operatorname{End}(L_i)$、$\pi L_i$ は $K_i$ である。
+以下、テンソルは導来テンソルとし、環の $k$ 上のテンソルは完備化しない。
+
+\begin{lemma}\label{lem:two-sided}
+$\mathcal B$ が滑らかなら次が成り立つ。
+\begin{enumerate}
+\item $\mathcal H(\pi L_i,J-)$ は $O_i$ と $\mathcal Q$ の作用を持つ
+完全な双加群である。逆向きの $\mathcal H(J-,\pi L_i)$ も同様である。
+\item 次の合成写像のファイバーは $O_i\otimes_k O_j$ 上完全である。
+\[
+ D_{ij}=\mathcal H(J-,\pi L_i)\otimes_{\mathcal Q}\mathcal H(\pi L_j,J-)
+ \longrightarrow
+ \mathcal H(\pi L_j,\pi L_i)/\mathcal E(L_j,L_i).
+\]
+右辺は $i=j$ なら $K_i/O_i$、他は零である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$M_i(b)=\mathcal E(Fb,L_i)$、$N_j(b)=\mathcal E(L_j,Fb)$ と置く。
+各値は対応する $O$ 上完全である。
+$\mathcal B$ の対角を両側から $M_i,N_j$ でテンソルすると
+$P_{ij}=M_i\otimes_{\mathcal B}N_j$ は完全である。実際、表現可能加群の外積は
+値の外積に移る。一方を $\mathcal Q(q- ,x)$ または
+$\mathcal Q(x,q-)$ に替えても、対応する側に表現可能加群が残るので
+完全な双加群を得る。
+
+混合した積の一方について、次の自然な比較は同値である。
+\[
+ M_i\otimes_{\mathcal B}\mathcal Q(x,q-)\longrightarrow
+ \mathcal H(Jx,\pi L_i).
+\]
+$x=qb$ のとき、商の射の公式より左辺は
+\[
+ \operatorname{cofib}\big(
+ \mathcal E(-,L_i)|_{\mathcal A}\otimes_{\mathcal A}
+ \mathcal E(Fb,-)|_{\mathcal A}\longrightarrow\mathcal E(Fb,L_i)\big)
+\]
+である。ここで一端が $\mathcal A$ のときは $F$ が射を保つことを使った。
+これは $\pi$ に関する同じ商の公式で右辺になる。
+直和因子に移れば任意の $x$ で従う。反対側も同様で、第一項を得る。
+
+$\mathcal B$ の対角から商の対角の制限への射を $M_i,N_j$ で挟むと、
+混合した積の同定により $P_{ij}\to D_{ij}$ を得る。
+実際、商の対角の制限は
+$\mathcal Q(q- ,x)\otimes_{x\in\mathcal Q}\mathcal Q(x,q-)$ と書ける。
+合成で $\mathcal E(L_j,L_i)\to\mathcal H(\pi L_j,\pi L_i)$ に比較すると、
+両横射のファイバーはともに
+$\mathcal E(-,L_i)|_{\mathcal A}\otimes_{\mathcal A}
+\mathcal E(L_j,-)|_{\mathcal A}$ で、比較は恒等射である。
+従ってこの正方形は引戻しで、第二項のファイバーは $P_{ij}$ である。
+\end{proof}
+
+\subsection{対角上の主要部と次元の強制}
+
+\begin{lemma}\label{lem:principal-parts}
+$O=k[[z]],\ K=k((z))$ とする。$K\otimes_k K$ 上の二周期複体 $D$ から
+$K/O$ への $O\otimes_k O$ 線形射のファイバーが完全なら、
+\[
+ D\otimes_{K\otimes_k K}K
+\]
+のコホモロジーは $K$ 上偶奇各一次元である。
+\end{lemma}
+\begin{proof}
+$A=O\otimes_k O$ とし対角に沿って $-\otimes_A O$ を施す。
+$D$ の項は局所化により表示の複体になる。
+一方 $(K/O)\otimes_A O$ のコホモロジーは偶奇とも $K/O$ である。
+実際 $x=z\otimes1,y=1\otimes z$ として
+$z^{-n}O/O\simeq O/(z^n)$ の $A$ 上の分解は
+$(x^n,y-x)$ の Koszul 複体である。$x^n$ を法とする商は
+$k[[y]][x]/x^n$ なので確かに正則列である。
+対角に引き戻すと $(z^n,0)$ の Koszul 複体を得る。
+$n$ から $n+1$ への包含の持上げは、長さ $0,1,2$ でそれぞれ
+$x,\diag(1,x),1$ である。従って対角上で残る二つの $O/(z^n)$ はともに
+$z$ 倍で次に移る。フィルター付き余極限を取り、周期化すればよい。
+
+よって各次数で $K$ ベクトル空間 $W$ から $K/O$ への $O$ 線形射があり、
+核と余核は完全なファイバーのコホモロジーから有限生成である。
+余核は $z$ 可除ゆえ中山の補題で零となる。
+核は有限自由であり、商が捩れなのでその階数は $\dim_K W$ に等しい。
+その自由基底を $K$ 基底に取れば商は $(K/O)^{\dim_K W}$。
+$z$ で消える部分を比較して主張を得る。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:rigidity}の必要性]
+各 $i$ を固定し添字を省く。$V=J_i(R)$ を $S=K\otimes_k R$ 上の
+二周期複体とする。これは $K$ 上完全で、$R$ の作用を含めて関手を決める。
+実際、自由加群 $R$ 上の作用を使った導来テンソルからの比較は $R$ で同型で、
+その厚閉包でも同型である。作用は増強上で取り、必要なら bar 分解で厳密化する。
+$V^\vee$ を $K$ 双対とすると、補題\ref{lem:two-sided}の
+$D_{ii}=V^\vee\otimes_R V$ に対し
+\[
+ D_{ii}\otimes_{K\otimes_k K}K\simeq V^\vee\otimes_S V.
+\]
+両因子を $S$ 上で半自由分解すると、その $R$ 上の積は
+$K\otimes_k K$ 上半自由である。各自由片の積は $K\otimes_k K\otimes_k R$
+であり、二つの $K$ 作用を同一視すれば $S$ 上の積になる。
+右辺の $K$ 双対は $\RHom_S(V,V)$ なので補題\ref{lem:principal-parts}から
+\begin{equation}\label{eq:dim-self}
+ \dim_K\operatorname{Hom}^{\bar0}_S(V,V)
+ =\dim_K\operatorname{Hom}^{\bar1}_S(V,V)=1.
+\end{equation}
+同じ結論は任意の $\mathcal Q$ でも $J_i$ を $K$ 値加群と見たときに成り立つ。
+実際、二つの体の作用を同一視してからの双対は、各値が完全であることにより
+$K$ 線形化した $\mathcal Q$ 上での加群の自己射である。
+
+ここで $S$ の可換性を使う。偶自己射が $K$ なので、$S$ の作用は
+導来圏で $K$ 有理点 $p:S\to K$ を通る。コホモロジーはこの点に台を持つ。
+従って $S$ を $p$ で局所化してよい。実際、局所化への射が擬同型で、
+局所加群間の射も変わらない。
+正則局所環のパラメータは各々 $V$ 上零射である。
+剰余体 $\kappa$ の Koszul 分解を $V$ とテンソルすると、
+順に零射の錐を取るので $V$ とそのシフトの直和になる。
+一方これは $\kappa$ 上の有限次元複体の制限である。
+ゆえに $V$ は $\kappa$ とそのシフトの有限直和の直和因子である。
+$\kappa$ の自己 Ext は Koszul 分解により $\dim X$ 本の生成元の外積代数で、
+偶部分は局所環である。$V$ の恒等射を各直和成分を通る射の和に書くと、
+一つは非零スカラーである。従って $V\simeq\kappa[\epsilon]$。
+外積代数の全次元と式\eqref{eq:dim-self}により $2^{\dim X}=2$ となる。
+
+得られた $R\to K$ で $R$ の像が $O$ 内にあることはない。
+実際、補題\ref{lem:two-sided}の第一項より $K$ は $O\otimes_k R$ 上完全である。
+像が $O$ 内なら $K=\varinjlim_m z^{-m}O$ はこの環の加群としての余極限であり、
+恒等射が有限段を経由してしまう。コホモロジー上これは不可能である。
+従って点は定数でなく、固有性で延長した $\operatorname{Spec}O\to\bar X$
+の閉点は $X$ の外にある。そこでの局所座標 $s$ の像は単元と $z^n$ の積、
+$n\ge1$ である。単元の $n$ 乗根を吸収して $s\mapsto z^n$ とできる。
+
+$n>1$ とする。非自明な $n$ 乗根による回転 $\sigma$ は $R$ の像を固定する。
+実際、局所環からの射は連続で、その分数体の像は $k((z^n))$ に入る。
+$D_{ii}=K\otimes_R K$ から $K$ への二つの積
+$x\otimes y\mapsto xy,\ x\sigma(y)$ を考える。このとき体は $R$ 上平坦である。
+前者を $K/O$ に落とした射が補題\ref{lem:two-sided}の射である。
+$z\otimes1-1\otimes z$ の任意の左 $K$ 倍はその核に入り、
+後者の下では $K$ 全体を覆う。従って完全なファイバーから、右の $O$ 作用を
+$\sigma$ で捻った $K$ への、偶コホモロジー上全射な射がある。
+しかしこの標的も両作用を保つ $z^{-m}O$ の余極限なので不可能である。
+これで $n=1$ を得た。
+
+二つの添字が同じ点を与えると、完備化により両方の体を $R$ 上で同一視できる。
+今度は $D_{ij}$ 自身が完全で、シフトを除いて積で $K$ に全射する。
+同じ有限段の議論に矛盾する。これで相異なる点が必要と分かった。
+\end{proof}
+
+\subsection{逆構成と根スタック}
+
+\begin{proof}[定理\ref{thm:rigidity}の十分性]
+シフトは $\mathcal E_i$ 側にも施して取り除ける。
+形式座標の変更 $z_i\mapsto z_i a(z_i)$ は
+$t_i\mapsto t_i a(t_i^{r_i})^{1/r_i}$ に持ち上がるので、これも取り除ける。
+$Y=X\cup\{p_i\}\subset\bar X$ とし、$\mathcal Y$ を
+$Y$ 上で各 $p_i$ の $r_i$ 乗根を取るスタックとする。
+局所座標 $s$ に対し $s=t_i^{r_i}$ の被覆を $\mu_{r_i}$ で割る模型である。
+$D$ を追加点上の被約因子の和とし、完全圏は通常の完全複体を周期化して
+安定包と冪等完備化を施したものとする。制限と完備化から
+\[
+ \Perf_2(\mathcal Y)\longrightarrow
+ \Perf_2(X)\times_{\mathcal H}\mathcal E
+\]
+を得る。
+
+まず通常の完全複体 $B,C$ 間の射の正方形は引戻しである。
+実際 $B^\vee\otimes C$ をベクトル束の有界複体で表す
+（下記の生成の議論を参照）。各項 $G$ に対して開部分の順像は
+$\varinjlim_n G(nD)$ であり、$G(nD)/G$ は追加点上で有限長なので
+完備化しても変わらない。大域切断の導来関手を施した余錐は
+各完備化で極を許したものを元の格子で割り、不変部分を取ったものの和である。
+実際、有限群の不変部分は完全で、粗空間上で有限アフィン被覆の
+Čech 複体を使えば余極限とも交換する。これが下辺の余錐との同定である。
+有限極限は周期化で保たれるから完全忠実性を得る。
+像は全ての局所捩れ対象を含む。各点の全指標の単純層がそれらを厚生成するからである。
+右辺の商 $\Perf_2(X)$ では構造層が生成し、これは $\mathcal Y$ に延長できる。
+従って像でさらに割ると零圏となり、像は厚いので本質的に全射である。
+
+最後に滑らかさを確認する。$\mathcal Y^2$ の任意の連接層には
+外積直線束の有限和から全射がある。実際、両因子の根の直線束の冪で
+安定化群の全指標を走り、各捻りの粗空間への順像を引き戻して捻りを戻すと、
+評価の和は全射である。これは局所商表示での固有空間分解で分かる。
+粗空間 $Y^2$ では両因子の豊富な直線束の外積の十分な冪で捻れば
+大域生成される。同じ議論は $\mathcal Y$ でも成り立つ。
+対角は有限なので $\Delta_*\mathcal O_{\mathcal Y}$ は連接である。
+上記の全射を核に繰り返して得る分解の十分長い有限打切りから
+この層を直和因子に取れる。実際、正則な二次元局所チャートでは
+層 Ext は次数 $2$ を超えて消え、粗空間への順像の完全性から
+連接層のコホモロジーも次数 $2$ を超えて消える。
+従って長さ $5$ 以上の拡大類は零であり、打切りの三角が分裂する。
+特にベクトル束分解も、局所射影次元までで最後の核を使えば有限に取れる。
+
+核 $P$ に $(B,C)\mapsto\RHom(B\boxtimes C^\vee,P)$ を対応させる。
+外積は Künneth 公式により表現可能加群の外積を、対角層は対角双加群を与える。
+この有限構成は周期化と直和因子への拡張で保たれ、従って全圏は滑らかである。
+\end{proof}
+
+\begin{corollary}
+この拡張が滑らかかつ固有であるのは、定理\ref{thm:rigidity}の条件に加えて
+全ての欠点を一度ずつ戻す場合に限る。
+\end{corollary}
+\begin{proof}
+全点を戻せば固有な曲線上で連接層のコホモロジーは有限次元であり、
+有限群の不変部分を取っても同様である。一点でも残せばそこにだけ極を許す
+有理関数は Riemann--Roch により無限次元で、構造層の自己射に入る。
+\end{proof}
+
+\subsection{非可換な商で残る制約}
+
+商が一般の $\mathcal Q$ の場合も、$J_i$ は
+$\mathcal Q_{K_i}=\mathcal Q\otimes_k K_i$ 上の共変加群 $V_i$ と考えられる。
+値は $K_i$ 上完全である。以下の結論は $\mathcal Q$ がある空間の
+完全圏であることを要求しない。
+
+\begin{proposition}\label{prop:arcs}
+$\mathcal B$ を滑らかとする。
+\begin{enumerate}
+\item 全ての $y\in\mathcal Q$ について $\mathcal Q(x,y)$ が $k$ 上完全なら
+$J_i(x)=0$ である。$\mathcal Q(y,x)$ による条件でも同じである。
+\item $K'=k((w))$ とし、$z_i,z_j$ をそれぞれ正の位数の級数に送る
+連続 $k$ 埋込み $\alpha:K_i\to K',\ \beta:K_j\to K'$ を取る。
+$(i,\alpha)\ne(j,\beta)$ なら、係数を移した二加群の間の射複体は
+両方向とも非輪状である。
+\item $\RHom_{\mathcal Q_{K_i}}(V_i,V_i)$ の最小単位的 $A_\infty$ 模型は
+奇生成元一個の外積代数で、高次積は零である。生成元は
+$z_i\mapsto z_i+\delta$、$\delta^2=0$ による一次変形の拡大類に取れる。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+第一項は補題\ref{lem:two-sided}の混合双加群を $x$ で評価すれば、
+$J_i(x)$ またはその双対が $O_i$ 上完全となることによる。
+$K_i$ ベクトル空間が $O_i$ 上有限生成なら零である。
+特に商自体が固有になることは補題\ref{lem:principal-parts}に反する。
+
+第二項では $A=O_i\otimes_k O_j$ から $O'=k[[w]]$ に $\alpha,\beta$ で
+基底変換する。補題\ref{lem:two-sided}の三角を
+\[
+ P'\longrightarrow D'\longrightarrow C'
+\]
+と書けば $P'$ は $O'$ 上完全である。$D'$ では $\alpha(z_i)$ が
+可逆なので、既に $K'$ 上の複体である。$i\ne j$ では $C'=0$、
+$i=j$ では $C'$ は $\alpha(z_i)-\beta(z_i)$ で消える。
+実際、元の $K_i/O_i$ では二変数が同じ作用をする。
+従って二つの標識が異なるとき、$D'$ から $C'$ への射は零である。
+$D'$ は $P'$ の直和因子なので零となる。一方、係数を $K'$ まで移せば
+\[
+ D'\simeq(\alpha^*V_i)^\vee\otimes_{\mathcal Q_{K'}}\beta^*V_j.
+\]
+これは二つの体の作用を同一視する導来テンソルの結合則による。
+各値の完全性により $K'$ 双対が二加群の射複体を与える。
+二つの標識を入れ替えれば逆向きも従う。
+
+第三項で添字を省く。同じ三角を今度は $O'=O[\delta]/\delta^2$ に移す。
+左は通常の埋込み、右は $z\mapsto z+\delta$ とする。
+すると $C'$ は $\delta$ で消え、$D'$ では $z$ が可逆である。
+従って $\delta H^*(D')$ は $H^*(P')$ の像に含まれ、
+$O$ 上有限生成である。しかもこれは $K$ ベクトル空間なので零である。
+
+$V_m$ を $z\mapsto z+\delta$ により $K[\delta]/\delta^{m+1}$ に係数を移した
+$V$ とする。埋込みは形式微分の有限 Taylor 展開で定める。
+$\mathcal Q_K$ 加群の拡大 $V\to V_1\to V$ が分裂すると仮定する。
+切断を係数拡大の随伴で移すと、通常の定数変形から $V_1$ への射となり、導来テンソルで
+$\delta$ を法として恒等射なので同値である。これは各対象で
+$\delta$ 進二段濾過を使えば分かる。従って上の $D'$ は
+\[
+ \big(D_{ii}\otimes_{K\otimes_k K}K\big)\otimes_K K[\delta]/\delta^2
+\]
+に同値になる。補題\ref{lem:principal-parts}によりコホモロジー上の
+$\delta$ 作用が非零となり矛盾する。従って拡大類 $v$ は非零であり、
+式\eqref{eq:dim-self}の奇生成元である。
+
+最後に $V_m$ の $\delta$ 進濾過の連続する二段は全て同じ拡大である。
+実際、各値で係数を移す前に半自由模型を取り、$\delta^a$ 倍で
+連続二段の商を $V_1$ と同一視できる。
+よって $V$ を $m+1$ 個並べ、隣接項を全て $v$ とする上三角 twisted complex
+が全ての $m$ で存在する。最小模型でも、各段を錐として順に持ち上げれば
+この性質は保たれる。上三角性により第一副対角には移送関手の一次成分だけが作用する。距離 $m\ge2$ の Maurer--Cartan 方程式で、
+より短い長さの奇射だけの積が全て零なら、残るのは $\mu^m(v,\ldots,v)$
+だけである。全ての非対角成分が奇射で、一次微分は零だからである。
+$m=2$ から帰納して主張を得る。
+\end{proof}
+
+この条件は自己射代数についてのものであり、周囲の対象との双対性まで要する
+球面対象の条件を結論してはいない。
