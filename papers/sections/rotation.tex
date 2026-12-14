@@ -1,0 +1,192 @@
+% !TeX root = ../catres-ai.tex
+\section{stop の縮約と全周の戸田積}\label{sec:rotation}
+
+第\ref{sec:extension}節の球面随伴を取り、
+$\mathcal P=\bigoplus_{j\in\Z/d}\mathcal P_j,\ d\ge2$ で
+$C_j=C|_{\mathcal P_j}:\mathcal P_j\simeq\mathcal P_{j-1}$ とする。
+$U_j,R_j$ は第 $j$ 成分である。以下の縮約自体は既知である。
+実際、反対圏で $R_j^{\mathrm{op}}\dashv U_j^{\mathrm{op}}$ は
+\cite[Definition 3.13, Lemma 3.14]{ChristInduction} の $d$ 本の脚を持つ
+perverse schober である。単位三角により $R_j U_j=1$、
+$R_{j-1}U_j=C_j$、他の項は零で、球面比較により
+左随伴の第 $j$ 成分の核は $\ker R_{j-1}$ である。
+一脚ずつ除いて得られる球面随伴から元の各随伴を同値を除いて復元できることは
+\cite[Propositions 4.6--4.8, Lemma 4.9]{CHQSpider} による。
+ここではこの操作を、表現可能性を課した加群と、その商への接着関手、
+および分岐点での高次積に適用する。
+
+\subsection{接着関手の不変性}
+
+$\mathcal B_j=\bigcap_{\ell>j}\ker R_\ell$ と置く。順序は $0,\ldots,d-1$ とする。
+$j\ge1$ のとき $U_j$ は $\mathcal B_j$ に値を取り、
+\[
+ p_j=\operatorname{cofib}(U_jR_j\to1):\mathcal B_j\to\mathcal B_{j-1}
+\]
+は包含の左随伴である。$P=p_1\cdots p_{d-1}$、
+$V=PU_0:\mathcal P_0\to\mathcal B_0$、$R^V=R_0|_{\mathcal B_0}$ と置く。
+$V\dashv R^V$ が一脚の随伴である。
+各段で $\mathcal B_j$ は $\mathcal B_{j-1}$ と $U_j\mathcal P_j$ で生成され、
+後者から前者への射は零、逆は球面比較による双加群の同型
+\begin{equation}\label{eq:leg-mixed}
+ \mathcal B(b,U_j z)\simeq\mathcal P_{j-1}(R_{j-1}b,C_j z),
+ \qquad b\in\mathcal B_{j-1}
+\end{equation}
+で与えられる。写像は $R_{j-1}$ の適用である。従って $j>0$ の
+$C_j$ によって脚を同定すれば、各段は直前の随伴から決まる。
+ここでは射のコホモロジーだけでなく双加群の全作用を使う。
+
+\begin{proposition}\label{prop:leg-reduction}
+$\mathcal A,\mathcal E,\mathcal H,\mathcal Q=\mathcal B/\mathcal A,J$ は
+定理\ref{thm:extension}のものとし、$V$ に対するものに添字 $V$ を付ける。
+このとき
+\[
+ \ker R=\ker R^V\subset\mathcal B_0,\qquad
+ \mathcal Q\simeq\mathcal Q_V,\qquad
+ \mathcal H\simeq\mathcal H_V
+\]
+であり、後二つの同値は $J$ を $J_V$ に移す。
+\end{proposition}
+
+\begin{proof}
+核の等式は定義により従う。$\mathcal W=\thick(U_j\mathcal P_j:j>0)$ とする。
+$P$ は $\mathcal W$ を消し、$b\to Pb$ の錐は $\mathcal W$ に属する。
+従って $P$ はその商で、$\mathcal A$ は $\mathcal W$ と
+$\mathcal A_V\subset\mathcal B_0$ で生成される。商の推移性で $\mathcal Q$ の主張を得る。
+
+右加群圏を $\operatorname{Ind}\mathcal A$ と同一視する。
+$P|_{\mathcal A}$ とその右随伴である包含を Ind に延長すると、
+$\mathcal W$ に右直交する加群が $\operatorname{Ind}\mathcal A_V$ と同一視される。
+実際、射影の三角を延長すれば差は $\mathcal W$ の余極限閉包に入り、
+包含の像はコンパクト性により $\mathcal W$ に右直交する。
+この像の加群 $M$ に対しては $M(U_0 x)=M(Vx)$ である。
+従ってそのうち $\mathcal E$ に属するものはちょうど $\mathcal E_V$ となる。
+さらに $M\in\mathcal E$ なら、射影の各段で取り除く項は
+$U_j$ に沿う制限の表現対象の $U_j$ による像である。
+これは小圏の $\mathcal W$ に入り、その余錐も $\mathcal E$ に留まる。
+よって $\mathcal E/\mathcal W\simeq\mathcal E_V$、
+さらに $\mathcal A_V$ で割れば $\mathcal H$ の主張を得る。
+最後に $b$ の制限 Yoneda 加群を射影すると、$b\to Pb$ の錐が
+$\mathcal W$ に属するので $Pb$ の制限 Yoneda 加群となる。
+$\mathcal A_V$ に制限してから商に移れば $J$ の整合性が従う。
+\end{proof}
+
+\subsection{一脚で見える多重積}
+
+$x\in\mathcal P_0$ とし、$A_i=UC^i x,\ 0\le i\le d$ と置く。
+隣接射 $a_i:A_i\to A_{i-1}$ は $C^i x$ の恒等射に随伴する射である。
+$2\le i-j<d$ では $\mathcal B(A_i,A_j)=0$ が複体として成り立つ。
+従って次の反復余錐で全周の戸田積を定義でき、途中の選択による不定性はない。
+$F_0=A_0$ とし、$1\le i\le d-1$ で
+\[
+ A_i[i-1]\xrightarrow{\widetilde a_i} F_{i-1}
+ \longrightarrow F_i\longrightarrow A_i[i]
+\]
+を取る。$\widetilde a_i$ は最終商 $A_{i-1}[i-1]$ に射影すると $a_i[i-1]$ になる持上げである。
+$F=F_{d-1},\ \bar F=\operatorname{cofib}(A_0\to F)$ とすると
+$a_d[d-2]$ に対しても最終商への射影に沿う持上げがあり、合成
+\begin{equation}\label{eq:toda}
+ A_d[d-2]\longrightarrow\bar F[-1]\longrightarrow A_0
+\end{equation}
+を取る。第二射は三角を $\,\bar F[-1]\to A_0\to F\,$ と書いたときの第一射であり、
+$d=2$ で $a_1 a_2$ となる規約である。持上げは全て、それより前の各項への
+射複体が零なので可縮な選択を除いて一意である。関手の間でも同じ消滅が成り立つ。
+実際、異なる入力 $x,y$ の間でも同じ成分の計算が使える。
+
+\begin{theorem}\label{thm:toda}
+$C_V=\operatorname{cofib}(1\to R^V V)$ とするとき、
+\[
+ C_V\simeq C^d|_{\mathcal P_0}[d-1].
+\]
+この同定で、縮約した単位三角
+\[
+ C^d x[d-2]\xrightarrow{s_{V,x}}x\longrightarrow R^V Vx
+\]
+の第一射は式\eqref{eq:toda}に $R_0$ を適用したものである。
+特に全周の戸田積が同型となる必要十分条件は $Vx=0$ である。
+\end{theorem}
+
+\begin{proof}
+$i=1,\ldots,d-1$ に対して $j=d-i$ と置くと、
+$R_j$ は $F_{i-1}$ の最終項以外の全ての項を消す。
+従って $R_j F_{i-1}=C^i x[i-1]$ であり、
+$\widetilde a_i$ は $U_jR_j F_{i-1}\to F_{i-1}$ の余単位である。
+これで $F_i=p_{d-i}F_{i-1}$、$F=Vx$ となる。
+$R_0$ を施すと $\bar F$ の最終項だけが残り、
+$R_0\bar F\simeq C^d x[d-1]$ を得る。
+$R_0 A_0\to R_0 F$ は合成随伴の単位で、
+式\eqref{eq:toda}の第一射に $R_0$ を施すと最終項への同定で恒等射になる。
+よって主張の三角を得る。$U_0$ は完全忠実であり、$R^V Vx=0$ なら
+随伴により $Vx$ の恒等射が零であるから、最後の主張も従う。
+\end{proof}
+
+この計算は最小 $A_\infty$ 模型でも解釈できる。
+途中の連続する長さ $2,\ldots,d-1$ の入力の積は終域の射空間が零である。
+従って最小模型で、隣接射だけを成分とする上三角の捩れ複体を
+$A_i[i]$ の列から作れる。各真部分列での Maurer--Cartan 式の左辺は零で、
+最終の $A_d[d]$ まで付け加えたときには唯一の残りが
+$\mu^d(a_1,\ldots,a_d)$ である（順序と符号は懸垂の規約による）。
+実際、$A_0$ を除く列では新しい列からの射が閉じており、
+その持上げの微分の $A_0$ 成分が、射複体の短完全列に伴う連結射の値となる。
+これは式\eqref{eq:toda}の合成である。
+従ってこの積の可逆性と消滅は模型に依らない。
+もっと長い列の積までこの一つの障害で決まるとはいえない。
+
+\begin{corollary}\label{cor:leg-block}
+$\mathcal S=\ker V\subset\mathcal P_0$ とし、
+$\mathcal S_j=\{x\in\mathcal P_j:U_j x\in\thick(U_\ell\mathcal P_\ell:\ell\ne j)\}$
+とする。このとき $\mathcal S_j=C^{-j}\mathcal S$ であり、
+\[
+ \thick(U_j\mathcal S_j:0\le j<d)\simeq
+ \mathcal S\otimes_k\Perf(k\vec A_{d-1}).
+\]
+右辺の箙は直線状で、二周期なら完全圏とテンソル積も二周期で取る。
+\end{corollary}
+\begin{proof}
+$\mathcal S_0=\mathcal S$ は商の定義であり、
+$TU\simeq UC[1]$ により添字を移せる。
+$\mathcal S$ 上では $C^d[d-2]\simeq1$ だから、
+$Vx=0$ を表す上の反復余錐により $U_0\mathcal S$ は
+残る $d-1$ 個の部分で生成される。
+$j=1,\ldots,d-1$ の順に $U_j C^{-j}\mathcal S$ を並べる。
+各々は $\mathcal S$ のコピーで、異なる部分の間には
+$j$ から $j+1$ への対角双加群だけが残る。
+このデータは増強込みで接着を決める。
+実際、次の部分へ入る射双加群は直前の部分への制限の右 Kan 拡張である。
+それ以前の対象では、直前の部分からその対象への射が零なので
+右 Kan 拡張の値も零となり、制限随伴の単位が各対象で同型になる。
+直線箙の単純 $s_j$ を $\operatorname{Ext}^1(s_j,s_{j+1})=k$ の向きで取れば、
+$s_j[j]$ が生成し、これらを $\mathcal S$ とテンソルした圏も同じ双加群を持つ。
+二部分ずつの接着により同値を得る。$\mathcal S$ 自身の高次積は保持している。
+\end{proof}
+
+\subsection{三変数の分岐での値}
+
+\begin{corollary}\label{cor:filled-toda}
+定理\ref{thm:all-chain}の停止対で $d=a$ とする。
+穿孔側で全周の戸田積は自然変換として零である。
+充填側では $x=0$ の種数部分から同定した閉曲線のうち、
+同定に用いた積領域内で exact にしたものの上で可逆である。
+特に系\ref{cor:leg-block}の $\mathcal S$ は充填側で非零であり、
+$d>2$ では隣接射の二項積が全て零でも $\mu^d$ が可逆な値を取る。
+\end{corollary}
+\begin{proof}
+穿孔側の矢印模型では、構造射を忘れると $A_0,A_d$ は同じ一成分に、
+$\bar F$ はその成分以外に台を持つ。従って式\eqref{eq:toda}は忘却すると零である。
+零作用を付けた当該一成分の上では、射のファイバー式の第二項が零なので、
+忘却は完全忠実である。関手圏でも完全忠実であり消滅が従う。
+
+充填側では定理\ref{thm:all-chain}の証明で、$0,1$ 以外を除いた商において
+$U_0$ による当該曲線の像が $U_1$ による像になる。
+さらに $U_1$ で割ると零となるので定理\ref{thm:toda}を適用できる。
+自己 Floer コホモロジーは円のコホモロジーで、曲線の対象は非零である。
+\end{proof}
+
+ここでの一脚の圏は、実際に $h=r$ の一つの stop を残す局所化で得られる。
+外す stop の芯は互いに素で mostly Legendrian であり、
+\cite[Theorem 1.20, Example 1.23]{GPS2023} により linking disk での商が
+残る停止圏を与える。各 Weinstein 曲面の余芯が生成し、その安定化が
+linking disk なので、除去する厚部分圏は $\mathcal W$ である。
+残した stop の cup はその collar で定義される。
+従って求めるべき充填側の核と $J$ は、命題\ref{prop:leg-reduction}により
+$h$ の一脚で調べられる。上で得た $\mathcal S$ は縮約後の \emph{cup} の核であり、
+充填側の \emph{cap} の核の非零性はここからは従わない。
