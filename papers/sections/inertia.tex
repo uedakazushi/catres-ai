@@ -1,0 +1,295 @@
+% !TeX root = ../catres-ai.tex
+\section{有限トーサーと慣性群による分岐}\label{sec:inertia}
+第\ref{sec:automatic}節の固有性を外すと接着の選択が現れる。
+第\ref{sec:rigidity}節の係数圏に有限モノドロミーを許す。
+$X=\operatorname{Spec}R$ は空でない連結な滑らかなアフィン多様体、
+$Y=\operatorname{Spec}S\to X$ は有限群 $G$ のトーサーとする。
+$\mathcal T$ は完全な $G$ 作用を持つ滑らかで固有な二周期 dg 圏とする。
+作用には増強と合成の整合性を含め、同変圏はホモトピー固定点を取る。
+\[
+ \mathcal C=\Perf_2(Y)\otimes_k\mathcal T,\qquad
+ \mathcal Q=\mathcal C^G,\qquad F:\mathcal Q\to\mathcal C
+\]
+とし、$F$ は忘却関手、$\operatorname{Ind}$ は誘導関手とする。
+$G$ は左から作用し、共変加群の移動は $ {}^gW=W\circ g^{-1}$ と書く。
+
+\begin{theorem}[慣性軌道による分類]\label{thm:inertia}
+第\ref{sec:rigidity}節の $J=(J_i):\mathcal Q\to\mathcal H$ に対し
+$\mathcal Q\times_{\mathcal H}\mathcal E$ が滑らかであるための必要十分条件は、
+$X$ が曲線で、次のデータによる表示があることである。
+\begin{enumerate}
+\item 各 $i$ に対して滑らかな射影完備化の欠点 $p_i\in\bar X\setminus X$、
+その上の $y_i\in\bar Y$、$\mathcal T$ 上の例外的完全共変加群 $W_i$ を選ぶ。
+$g y_j=y_i$ なら、$i=j$ かつ $ {}^g W_i\simeq W_i$ の場合を除き、
+$W_i$ と $ {}^gW_j$ は両側直交する。
+\item $I_i=\operatorname{Stab}_G(y_i)$、$H_i=\operatorname{Stab}_{I_i}([W_i])$ とする。
+$B_i=\widehat{\mathcal O}_{\bar Y,y_i}$、$L_i=\operatorname{Frac}B_i$ とし
+$O_i\simeq B_i^{H_i}$ を選び $K_i=L_i^{H_i}$ と同一視する。
+$W_i$ に $H_i$ 同変構造を与え、
+\[
+ V_i(M\otimes T)=(M\otimes_S L_i)\otimes_k W_i(T),\qquad
+ J_i\simeq (V_i F)^{H_i}
+\]
+とする。$S\to L_i$ は Laurent 展開、右辺は半線形作用の不変部分である。
+\end{enumerate}
+特に $R\to K_i$ の $p_i$ での分岐指数は $[I_i:H_i]$ である。
+\end{theorem}
+
+\begin{proof}[慣性群による条件の必要性]
+第\ref{sec:rigidity}節の補題\ref{lem:principal-parts}と
+式\eqref{eq:dim-self}直後の議論により、$K=K_i$ と置くと
+$\mathcal Q_K$ 上の共変加群 $J_i$ の偶奇の自己射は各 $K$ 一次元である。
+従って中心の $R$ 作用は導来圏で一つの環準同型 $\lambda_i:R\to K$ による。
+$J_i$ は各対象で $K$ 上完全で、$\mathcal Q$ は定理\ref{thm:smooth}により
+滑らかだから、対角の有限表示を使って $J_i$ 自身も完全加群となる。
+特にその射複体は体拡大と交換する。
+
+$\mathcal Q$ の射複体は $R$ 上完全である。実際、$\mathcal C$ で
+外積上の射に $S$ の $R$ 上の有限射影性と $\mathcal T$ の固有性を使い、
+有限構成と不変部分に移ればよい。従って補題\ref{lem:two-sided}の
+混合双加群を $J_i(b)\ne0$ となる $b$ で評価すると、
+$J_i(b)$ は $O_i\otimes_k R$ 上完全である。
+この環は Noether 環なので各コホモロジーは有限生成である。
+$\lambda_i(R)\subset O_i$ ならその作用から $O_i$ 上も有限生成となり、
+非零の $K$ ベクトル空間であることに反する。従って $\dim X>0$ である。
+
+\smallskip
+\noindent\emph{自由軌道上の射の比較。}
+体拡大 $E/k$ 上で完全な $\mathcal Q_E$ 加群 $P,P'$ に対し
+$U=P\operatorname{Ind}$、$U'=P'\operatorname{Ind}$ と置く。
+誘導は $\operatorname{Ind}\circ g\simeq\operatorname{Ind}$ を備えるので
+これらは同変な $\mathcal C_E$ 加群であり、
+\begin{equation}\label{eq:free-compare}
+ \RHom_{\mathcal Q_E}(P,P')
+ \xrightarrow{\sim}\RHom_{\mathcal C_E}(U,U')^G .
+\end{equation}
+実際、$P,P'$ が表現可能なら、忘却した対象の表現可能加群が
+$U,U'$ となり、同変圏の射の公式そのものである。
+有限群の不変部分は平均で切り出せるため、両変数の厚閉包で従う。
+
+埋込み $\beta:K_i\hookrightarrow E$ に対して $P=\beta^*J_i$ とする。
+$\beta\lambda_i$ 上の $Y$ のファイバーが $E$ 上で分裂すると仮定する。
+これは有限拡大で達成できる。全ての $U$ の値のコホモロジーで
+$S_E=S\otimes_k E$ の作用は
+$S\otimes_{R,\beta\lambda_i}E=\prod_\gamma E$ を通る。
+添字 $\gamma:S\to E$ は $\beta\lambda_i$ の持上げで、自由推移的な
+$G$ 集合をなす。ゆえに $U$ は各点での局所化 $U_\gamma$ の直和である。
+実際、局所化の和への射が各値で擬同型であり、異なる点の間の射は
+局所化の随伴で消える。$P'$ も中心が同じ点を通る場合、
+式\eqref{eq:free-compare}は任意の一つの $\gamma$ での射により
+\begin{equation}\label{eq:free-lift}
+ \RHom_{\mathcal Q_E}(P,P')\simeq
+ \RHom_{\mathcal C_E}(U_\gamma,U'_\gamma)
+\end{equation}
+となる。これは各点での射の直和の不変部分から一成分への射影であり、
+合成とも両立する。
+
+$U_\gamma$ の自己射は偶奇各一次元である。特に $S_E$ は導来圏で
+$\gamma$ を通じてスカラー作用する。実際、偶自己射環が $E$ で、
+そのスカラーは非零なコホモロジー上の作用で分かる。
+ここで $U_\gamma$ は $S_E$ と $\mathcal T_E$ の作用を持つ加群だから、
+定理\ref{thm:coefficients}の証明の局所計算を適用できる。
+すなわち、正則局所環のパラメータの作用が零射なので、Koszul 分解により
+剰余体から来る加群の直和因子となり、外積次数正の冪零イデアルを法として
+冪等射を共役すれば $U_\gamma\simeq\gamma_*W'$ と書ける。
+ここで $W'$ は各値が完全であり、$\mathcal T_E$ の滑らかさから完全加群である。
+従って
+\[
+ 2=2^{\dim X}\dim_E\operatorname{Ext}^*_{\mathcal T_E}(W',W').
+\]
+これで $X$ は曲線、$W'$ は例外的と分かる。
+同定理の例外対象の係数降下により
+$W'\simeq (W_{i,\beta,\gamma})_E$ と書ける。
+この $k$ 上の同型類は一意である。まず $S_E$ 作用を忘れれば $W'$ が戻る。
+さらに二つの例外対象が体拡大後に同型なら、偶射空間の底変換から
+元の体上の任意の非零偶射が拡大後に同型となり、既に同型である。
+
+\smallskip
+\noindent\emph{同一の欠点での全ての標識。}
+$\lambda_i$ は非定数なので曲線の関数体を埋め込み、
+定理\ref{thm:rigidity}の証明と同様に欠点 $p_i$ での展開を与える。
+$p_i=p$ の全添字を一緒に扱う。$p$ 上に一点 $y\in\bar Y$ を選び、
+$I=\operatorname{Stab}_G(y)$、$d=|I|$ とする。
+$p$ の局所座標を $x$ とすると、完備局所環で座標を選び
+\[
+ x=s^d \quad\text{at } y,\qquad \lambda_i(x)=z_i^{m_i},\quad m_i>0
+\]
+とできる。実際、$\bar Y/G=\bar X$ は有限射の正規化により従い、
+$p$ 上の全完備局所環の積の不変部分は一点での $I$ 不変部分に等しい。
+$I$ は接空間に忠実に作用する。接線上恒等な有限位数の形式変換は
+標数零で最初の非線形項を比較すると恒等であり、トーサー上の作用は自由だからである。
+従って $I$ は巡回群で、固有座標は平均により取れる。
+不変座標の単元の根を吸収すれば上の表示となる。
+
+$d$ と全 $m_i$ の公倍数 $N$ を取り、
+$E=k((u))$、$x=u^N$ とする。$k((x))$ 上の全ての連続埋込み
+$\beta:K_i\hookrightarrow E$ を走らせる。$s\mapsto u^{N/d}$ による
+一つの持上げ $\gamma:S\to E$ は全ての $(i,\beta)$ に共通であり、
+$G$ 軌道が全ファイバーを分裂させる。
+$W_{i,\beta}=W_{i,\beta,\gamma}$ と略記する。
+異なる標識 $(i,\beta)$ に対応する例外対象は両側直交する。
+実際、命題\ref{prop:arcs}で得る消滅を式\eqref{eq:free-lift}に移すと、
+その右辺はコホモロジー上で二つの係数対象間の Ext に
+一点の外積代数をテンソルしたものだからである。
+
+$\sigma\in\operatorname{Gal}(E/k((x)))=\mu_N$ に対し
+$\sigma\gamma=h_\sigma\gamma$ となる $h_\sigma\in I$ が一意に存在する。
+$\sigma\mapsto h_\sigma$ は巡回群 $I$ への全射である。
+加群の $G$ 同変性により $\gamma$ を $h\gamma$ に移すと係数は
+$ {}^hW_{i,\beta}$ となる。他方、$\beta,\gamma$ を同時に
+$\sigma\beta,\sigma\gamma$ に移しても、係数は $k$ 上に降下しているので
+同型類が変わらない。従って
+\[
+ W_{i,\sigma\beta}\simeq{}^{h_\sigma^{-1}}W_{i,\beta}.
+\]
+全ての $\beta$ は一軌道をなす。異なる標識での直交性と例外性から、
+$\beta$ の固定群は $H_i=\operatorname{Stab}_I([W_{i,\beta}])$ の
+逆像に等しい。従って $m_i=[I:H_i]$ であり、
+$\beta(K_i)=k((s))^{H_i}$、$\beta(O_i)=k[[s]]^{H_i}$ を得る。
+同じ議論で同一軌道の異なる対象同士、および異なる添字の軌道の間で
+両側直交する。各 $y_i$ を $g_i y$ に移せば係数も
+$ {}^{g_i}W_{i,\beta}$ に移り、条件は $g y_j=y_i$ の表示になる。
+
+\smallskip
+\noindent\emph{関手の降下。}
+一つの $\beta$ を選び $W_i=W_{i,\beta}$ とする。
+この段階で $m_i\mid d$ なので $E=L_i=k((s))$ としてよい。
+後述する同変化により候補 $J_i'=(V_iF)^{H_i}$ を作ると、
+半線形 Galois 降下により $L_i$ に移した加群は $V_iF$ である。
+これを $\operatorname{Ind}$ に沿って制限し $\gamma$ で局所化すると、
+$F\operatorname{Ind}=\bigoplus_{g\in G}g$ の恒等元の項だけが残り
+$\gamma_* (W_i)_{L_i}$ を得る。従って式\eqref{eq:free-lift}により
+$J_i,J_i'$ は $L_i$ 上で同型である。
+両者は各値が完全ゆえ完全加群であり、偶自己射が一次元なので
+先の射の底変換の議論で $K_i$ 上でも同型となる。
+この議論は同変構造の選択にも依存しない。
+埋込み $\beta$ を変えるときは上記の式に従い係数対象を同時に移す。
+\end{proof}
+
+\begin{proof}[慣性群による条件の十分性]
+$\mathcal C=\Perf_2(Y)\otimes\mathcal T$ と置き、
+$F:\mathcal Q=\mathcal C^G\to\mathcal C$ を忘却関手とする。
+有限群の誘導 $\operatorname{Ind}$ は $F$ の左右両随伴である。
+ゆえに $F$ に沿う加群の制限は両側で表現可能性を保つ。
+$\mathcal Q$ の対角は $\mathcal C$ の対角の両側制限から
+$G$ 不変部分を取った直和因子であり完全である。
+
+$y_i$ を $p_i$ の上の点、$I_i$ を慣性群、
+$H_i=\operatorname{Stab}_{I_i}(W_i)$ とし、
+$B_i=\widehat{\mathcal O}_{\bar Y,y_i}$、$L_i=\operatorname{Frac} B_i$、
+$O_i=B_i^{H_i}$、$K_i=L_i^{H_i}$ と書く。
+$H_i$ は巡回群なので $W_i$ は同変化できる。
+実際、生成元による同型の一周は例外性から非零スカラーであり、
+同型を定数倍してホモトピー圏で一周を恒等射とする。
+$\operatorname{Ind}_{H_i}W_i$ の台をこの同型で $W_i$ の直和に直すと、
+重複度空間は正則表現である。不変直線への平均射影は
+次数零の射の不変部分に属し、有限群の平均により同変圏の次数零の射になる。
+この冪等射を分裂させれば、整合的な作用を持つ持上げを得る。
+
+$V_i$ を $\mathcal C$ 上の $y_i$ での Laurent 展開と $W_i$ の外積、
+$U_i=V_i F$ とする。半線形降下により
+$J_i=U_i^{H_i}$、$U_i=J_i\otimes_{K_i}L_i$ であり、体上の双対にも同じ式がある。
+$V_i$ とその双対は定理\ref{thm:coefficients}の一点の場合により
+$B_i$ と $\mathcal C$ の混合双加群として完全である。
+$F$ に沿う制限、有限自由な $O_i\to B_i$ に沿う制限、平均による直和因子への
+移行は完全性を保つ。これで補題\ref{lem:two-sided}の第一条件を得る。
+
+第二条件では $ {}^gV_j=V_j\circ g^{-1}$ として
+\[
+ D_{ij}=\left(\bigoplus_{g\in G}
+ V_i^\vee\otimes_{\mathcal C}{}^gV_j\right)^{H_i\times H_j}.
+\]
+実際、両側の不変部分は平均射影なので導来テンソルと交換し、
+\[
+ \mathcal C(F-,c)\otimes_{\mathcal Q}\mathcal C(d,F-)
+ \simeq\mathcal Q(\operatorname{Ind}d,\operatorname{Ind}c)
+ \simeq\mathcal C(F\operatorname{Ind}d,c)
+ =\bigoplus_{g\in G}\mathcal C(gd,c)
+\]
+に両加群をテンソルすればよい。
+合成は単位 $d\to F\operatorname{Ind}d$ での制限、すなわち $g=1$ への射影である。
+指数は $(h_i,h_j)$ により $h_i g h_j^{-1}$ に移る。
+
+$y_i\ne g y_j$ の項は定理\ref{thm:rigidity}の二点の場合と
+係数因子の固有性により $B_i\otimes_k B_j$ 上完全である。
+$Y$ が非連結で異なる連結成分なら項自体が零となる。
+$y_i=g y_j$ のとき、仮定の直交性から $i=j$ かつ $g\in H_i$ 以外は消える。
+残る一軌道の不変部分は $g=1$ への射影で対角部分群の不変部分と同一視される。
+例外性により評価 $W_i^\vee\otimes_{\mathcal T}W_i\to k$ は
+この部分群に関する同変同型である。従ってこの軌道での射は
+\[
+ (L_i\otimes_{k[Y]}L_i)^{H_i}\longrightarrow
+ (L_i/B_i)^{H_i}=K_i/O_i
+\]
+であり、積をとり格子を法としたものに等しい。
+不変化前のファイバーは定理\ref{thm:rigidity}の一点の場合により
+$B_i\otimes_k B_i$ 上完全である。各 $B_i\otimes_k B_j$ は
+$O_i\otimes_k O_j$ 上有限自由であり、さらに不変部分は直和因子なので、
+第二条件も従う。
+\end{proof}
+
+\begin{corollary}[各欠点での生成]\label{cor:inertia-proper}
+定理\ref{thm:inertia}の滑らかな場合、欠点 $p$ ごとに一点 $y$ を上に選び、
+$a_i y_i=y$ となる $a_i$ により $(W_i,H_i)$ を
+$({}^{a_i}W_i,a_iH_i a_i^{-1})$ に替えて $I=I_y$ とする。
+$a_i$ の変更は軌道の並べ替えに過ぎない。
+全圏が固有である必要十分条件は、全ての欠点で
+\[
+ \big({}^g W_i\big)_{p_i=p,\ gH_i\in I/H_i}
+\]
+が $\mathcal T$ 上の完全な共変加群の圏を厚生成することである。
+特に固有なら $\mathcal T\simeq\Perf_2(k)^n$ で、
+$n=\sum_{p_i=p}[I:H_i]$ はどの欠点でも同じである。
+\end{corollary}
+\begin{proof}
+$\mathcal T$ の厚生成対象 $T_0$ を取り、
+$G_0=\operatorname{Ind}(\mathcal O_Y\otimes T_0)$ とする。
+$\mathcal O_Y\otimes T_0$ は $\mathcal C$ を厚生成し、
+どの同変対象も忘却後に誘導したものの直和因子なので $G_0$ は $\mathcal Q$ を厚生成する。
+$R$ の Noether 正規化 $k[h]\subset R$ を選べば、$h$ の極は全欠点である。
+実際、有限射 $X\to\mathbb A^1$ のもとで $X$ は関数体における
+$\mathbb A^1$ の正規化である。
+$H^*\mathcal Q(G_0,G_0)$ は $R$ 上有限で、各 $J_i$ は非零、
+$h$ は各 $J_i G_0$ で極を持つスカラーとして作用する。
+従って定理\ref{thm:matrix-order}の証明により、固有性は
+この $h$ による式\eqref{eq:complete-order}と同値である。
+
+$F_p$ を $p$ の完備体とする。$R\otimes_{k[h]} F_\infty=\prod_p F_p$
+により比較は各点に分かれる。$y$ の完備体 $L$ に拡大すれば
+トーサーが分裂し、$\mathcal Q$ の対象 $b,b'$ に対して
+\[
+ \mathcal Q(b,b')\otimes_R L\simeq
+ \mathcal T_L(b_y,b'_y)
+\]
+となる。実際、忘却後の射は外積上で直接、次いで厚閉包で体へのこの係数拡大と交換し、
+直和の不変部分は一成分への射影で得られる。
+$K_i\otimes_{F_p}L=\prod_{I/H_i}L$ と半線形降下により、
+上の比較先の各評価関手はこの分裂後には軌道の全ての係数での評価となる。
+実際、必要性の証明の移送式で $E=L$ とし、包含 $\beta$ に対して
+$\sigma\beta$ に対応する評価は $({}^{h_\sigma^{-1}} W_i)_L(b_y)$ である。
+よって $p$ における条件は
+\[
+ \mathcal T\longrightarrow\prod_{p_i=p,\,gH_i\in I/H_i}\Perf_2(k),
+ \qquad T\longmapsto({}^gW_i(T))_{i,gH_i}
+\]
+が完全忠実であることに等しい。
+実際、比較はこの関手を $L$ に移して $(G_0)_y$ の自己射で試すものであり、
+$(G_0)_y$ は $(T_0)_L$ を直和因子に持つ。完全忠実性は生成対象の自己射で判定でき、
+忠実平坦な体拡大で検出できる。
+各共変加群を余表現する対象は、直交性と例外性から対応する成分の単位に写る。
+従ってこれらの厚閉包上では積全体への同値であり、
+完全忠実性はこれらが全体を厚生成することと同値になる。
+\end{proof}
+
+\begin{example}[分岐と非固有な滑らかな充填]
+$Y=\Gm\to X=\Gm$ を $u\mapsto u^e$、$G=\mu_e$、$e\ge2$ とする。
+中心一頂点から $e$ 個の葉へ一本ずつ矢印を出す箙の道代数の二周期完全圏を
+$\mathcal T$ とし、$G$ は葉を巡回するとする。
+道代数は有限次元で、頂点代数上のテンソル代数の長さ一の対角分解より滑らかである。
+葉に対応する射影加群は両側直交する例外対象で、安定化群は自明である。
+零点と無限遠点でそれぞれ一つの葉による関手を取ると、
+どちらも分岐指数 $e$ で滑らかになる。葉だけでは厚生成しない。
+実際、中心頂点の単純加群は全ての葉の射影加群からの射が零である。
+従って全圏は固有でない。中心頂点を除いた箙では同じ選択で固有になる。
+根の次数 $r_i$ はこの分岐指数とは独立に指定でき、数値が一致してもよい。
+\end{example}
