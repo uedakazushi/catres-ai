@@ -1,5 +1,5 @@
 % !TeX root = ../catres-ai.tex
-\section{三変数 chain の二重分岐を cup で検出する}\label{sec:double}
+\section{三変数 chain の二重分岐と標識を忘れた充填の判別}\label{sec:double}
 
 第\ref{sec:power}節の三変数の例を続け、$h=xy^2z^4$、
 $\rho=|x|^2+|y|^2+|z|^2$ とする。以下は有限領域を指定してから完成した
@@ -145,7 +145,7 @@ Reeb 座標で同じ側の小さいグラフを補間すれば結べる。
 $H^*(S^1;k)$（小さい Morse 摂動で計算でき、無限遠での巻きはない）。
 これで非零性も得た。
 
-\subsection{穿孔側で片方の cup だけを消す}
+\subsection{穿孔側を切り開く}
 
 $B^\circ$ は円環上のコンパクトな境界付き曲面の束である。
 全空間と $\rho=R$ の面で固有な沈め込みだからである。
@@ -194,27 +194,312 @@ $\beta=1$ の側では $\varphi$ を座標に使えば同じである。
 外周 stop は芯に置き換えて完成多様体における切断を考える
 \cite[(1.3), Corollary 3.9]{GPS2023}。切口は stop と離れ、
 二つの切口の簡約は Weinstein 変形可能である。
-従って二片のホモトピー押出しから全圏への関手は完全忠実である
-\cite[Theorem 1.28]{GPS2023}。以下ではこれだけを用いる。
 
-$+$ 片からは外周 stop を外して二停止円盤との積へ送る。
-その圏は $\mathcal D$ で、二つの切口の cup への制限は各々同値、
-外周の cup は零となる。
-$-$ 片では二つの切口の cup が半直交生成系をなす
-\cite[Proposition 3.6 とその証明]{Sylvan2019}。
-両方の対角成分に射影する完全関手を取る。実際 dg 模型で
-非輪状な逆向きの射複体を零に置き換えた有向部分圏の包含は準同値であり、
-残る片方向の射を零に送ってから完全包を取ればよい。
-各対角に、$+$ 片で指定した同値を切口の遷移で運んで施し、直和を取る。
-両片で切口上の関手は同型なので押出しから $\mathcal D$ への関手が得られる。
-$-$ 片の外周の cup は二つの切口の cup をつないだ錐のシフトであり、
-この関手で元の対象の二つの同値像のシフトの直和に移る。
-従って非零対象なら零にならない。押出しの完全忠実性により
-全圏でも $+$ 側の cup と同型になれない。
-これで定理\ref{thm:double}の証明を終える。\hfill$\square$
+\subsection{穿孔圏全体と二回の移送}
 
-この判別には移送関手の具体形や、局所の積領域から全圏への完全忠実性を
-仮定していない。底の $f=h^2$ を一周すると二成分を交換するので、
-同じ二つの stop に対する一周の自然変換は零である。
-本定理は標識を保つ比較への障害であり、標識を忘れた三変数の二つの圏の非同値、
-任意の無限遠の選択との同定、あるいは三変数の cap 核の分類は主張しない。
+\cite[Proposition 5.8 の証明]{Gammage2024} に現れる対の表示を、
+定理\ref{thm:double}で選んだ完成と stop について確認する。
+係数は $\C$、次数は偶奇とし、向きによる次数と通常の Spin 構造の移送を使う。
+付加的な背景類や局所系の捻りを入れない。
+$\mathcal D=\mathcal W(F)$ は一つの $h$ ファイバーの小さい冪等完備な安定圏とする。
+$\theta$ の増加方向に切り開き、端で $(x,\theta_0+2\pi)\sim
+(\varphi x,\theta_0)$ とする。$\Phi=\varphi_*:\mathcal D\to\mathcal D$ は
+上で選んだ完全シンプレクト同相の順方向の作用とする。
+
+\begin{proposition}\label{prop:punctured-arrows}
+$\mathcal D_2=\mathcal D\oplus\mathcal D$ とし、
+$T(M_0,M_1)=(\Phi M_1,M_0)$ と置く。穿孔側の停止圏には同値
+\[
+ \mathcal W(B^\circ;F_+,F_-)\simeq
+ \left\{(M,m)\ \middle|\ M\in\operatorname{Ind}(\mathcal D_2),\
+                      m:TM\to M\right\}^{c}
+\]
+がある。波括弧はホモトピー整合的な矢印の圏で右上の $c$ はその中での
+コンパクト対象を表す。二つの外周の cup は、始域の同定とシフトを除き、
+各成分からの零作用 $M\mapsto(M,0)$ である。
+特に $T$ は二成分を交換し、$T^2=\Phi\oplus\Phi$ に奇シフトは付かない。
+\end{proposition}
+
+\begin{proof}
+切口を $\theta_0=-\pi/2$ と $\theta_1=\pi/2$ とする。
+先の $\lambda_F$ は初めから Weinstein に選べる。
+境界成分ごとに円筒を延ばして同じ十分大きな周長にしてから
+共通の collar に同定すればよい。$\beta$ の変化を
+$\pi<\theta<3\pi/2$ の内部に限る。これで二つの外周の stop は
+Weinstein 曲面の芯なので mostly Legendrian である。
+各片の凸化は $d(\beta g)$ を消す変形後に $F$ と円盤の積で、
+Weinstein に変形できる。切断前の完成は境界のない Liouville 多様体である。
+従って今回は \cite[Theorem 1.28]{GPS2023} の生成まで含む結論が使え、
+二片の押出しを冪等完備化して全圏を得る。
+
+各切口に $\mathcal D$ を置き、$P_j$ は切口 $j$ の包含とする。
+安定化の余接ファイバーは両片で同じ $p$ 増加の向きに取る。
+以下の矢印は各片の二つの関手の間の次数零の自然変換である。
+\[
+ \begin{array}{ll}
+ (+)& P_1(X)\longrightarrow P_0(X),\\
+ (-)& P_0(\Phi X)\longrightarrow P_1(X).
+ \end{array}
+\]
+各片でこの順に二つの $\mathcal D$ が半直交生成し、
+始域の $X$ から終域の $Y$ への射双加群は $\RHom_{\mathcal D}(X,Y)$ となる。
+各外周の cup はこの矢印の錐にシフトを施したものである。
+
+実際、積の一片を $\theta_l\le\theta\le\theta_r$ と書く。
+底の向きは $dp\wedge d\theta$、外周の正方向は $\theta$ の増加なので、
+外周の stop を通らない隣接順は右切口から左切口へ向かう。
+\cite[Proposition 3.6 とその証明]{Sylvan2019} を
+右切口、左切口、外周の順に適用する。
+同命題の最小回転の規約で隣接射は奇である。
+その規約では外周の stop を外した二停止円盤内で両側の弧は
+向きが反対になっており、一方を $[1]$ だけずらして同じ向きにする。
+ここでは二つの弧を既に同じ向きの余接ファイバーに取った。
+実際、外周の stop を外すと $T^*[\theta_l,\theta_r]$ 内で
+$p$ 増加の向きを保って一方を他方に動かせる。
+従って隣接射は偶になる。
+その錐はシフトを除いて外周の関手で、右切口から外周への射は零である。
+右切口の関手からこの三角へ $\RHom$ を取れば、
+主張した射双加群の同定が自然変換との合成から得られる。
+これは単なる対象ごとの次数の計算ではない。
+
+最後の切口の遷移も確認する。
+積への変形では各切口の近くで原始形式は
+$\lambda_F+t\,d_Fg+p\,d\theta$ または $\lambda_F+p\,d\theta$ である
+（$0\le t\le1$）。前者のファイバーの Moser 同定はコンパクト台の
+Hamilton 同位で選べる。実際、二形式は一定で、原始形式のパラメータ微分は
+$d_Fg$ である。従って $t=1$ の端から次の $t=0$ の座標に戻るとき
+切口上に残る関手は $\Phi$ である。
+ここで $\varphi:(F,\lambda_F+dg)\to(F,\lambda_F)$ は原始形式を
+厳密に保つので、その積の同型には安定化の Floer データをそのまま移せる。
+変形中の切口の関手は、切口を凸化の stop として
+\cite[\S2.4, Proposition 2.10, Lemma 2.15]{Sylvan2019} で移送する。
+この同定では底の $p$ の向きは一度も反転せず、
+ファイバー上の brane には微分による向きと Spin 構造の順像を使う。
+従って $\Phi$ に追加の奇シフトはない。
+切口の次数を独立に変えれば二本の矢印の次数は変わり得るが、
+$f$ の二周分の移送は成分ごとの共役まで不変である。
+
+最後に右加群を取る。小さい安定圏の右加群とは反対圏から
+二周期複体への完全関手であり、押出しの右加群圏は各片の右加群圏の
+切口上のホモトピー引戻しである。各片で逆向きの射複体を零とした
+有向模型を使えば、対角二成分の右加群と順方向の射双加群による
+反変の作用だけを指定すればよい。実際、対角を除く二射は合成できず、
+残る整合性がちょうど対角上の加群射としての整合性である。
+よって切口上の右加群を $M_0,M_1\in\operatorname{Ind}\mathcal D$ とすると、
+$+$ 片の作用は $M_0\to M_1$、$-$ 片の作用は
+$M_1\to \Phi^{-1}M_0$ である。後者を $\Phi M_1\to M_0$ と書けば
+所望の $TM\to M$ となる。Yoneda により右加群圏のコンパクト対象へ
+戻して同値を得る。特に $(M,m)$ から $(N,n)$ への射複体は
+\[
+ \operatorname{fib}\left(
+ \RHom(M,N)\xrightarrow{\,a\mapsto am-nT(a)\,}\RHom(TM,N)\right).
+\]
+$P_j(X)$ は $N\mapsto\RHom(X,N_j)$ を余表現する。
+従って上の二本の矢印の錐はそれぞれ
+$((X,0),0)$ と $((0,X),0)$ を表すこともこのファイバー式から従う。
+実際、例えば第一の錐からの射は
+$\operatorname{fib}(\RHom(X,N_0)\to\RHom(X,N_1))$ である。
+忘却関手は同型を検出するので異なる成分に載る零作用の共通部分は零である。
+これで定理\ref{thm:double}の第二項も従う。
+\end{proof}
+
+\begin{remark}[戻り写像の幾何]
+$f=h^2$ の正の一周は $h$ の半周であり、二周して初めて $h$ の一周となる。
+上の表示では一つ目の半周の移送を二つの成分の同一視に使った。
+$\Phi$ の基となる微分同相の写像類は次のようにも指定できる。
+$h=s$ として $z$ への射影の二次方程式の分岐値は
+\[
+ z^7(3-z^7)^2=4s^2
+\]
+を満たす $21$ 点である。十分小さい $|s|>0$ でこれらは相異なり、
+$y^3=v/z$ はその二重被覆の上で不分岐である。
+従って $s$ の正の一周でこの分岐点の組紐を持ち上げる。
+持上げの指定には動かない $z=1$ 上で
+$v=1\pm\sqrt{1-s^2}$ の二枝を取る。大きい枝で $y$ は不変、
+小さい枝で $v$ の巻数が $2$ なので $y$ は
+$\exp(4\pi\sqrt{-1}/3)$ 倍になる。これは一周で恒等写像に
+なると仮定することとは異なる。
+実際、分岐値と $0,\infty$ を除けば被覆の道の持上げで決まり、
+分岐値では単純分岐の局所座標で延長する。
+端は高レベルの切出しを動かせるので、ここでの写像類は
+境界を各点固定するものではない。
+圏への作用にはこの曲面束を上で完全化したときの $\varphi$ を使う。
+\end{remark}
+
+\subsection{二周の積と共通像}
+
+第\ref{sec:extension}節の記号で
+$\mathcal P=\mathcal P_+\oplus\mathcal P_-$ 上の球面随伴
+$U:\mathcal P\rightleftarrows\mathcal B:R$ の単位の余錐 $C$ が二成分を交換するとする。
+$T$ は以下では穿孔模型の移送に用いる。
+
+\begin{proposition}\label{prop:two-turn}
+各成分上に自然変換 $\sigma:C^2\to1$ があり、異なる成分の間を
+一往復する積は次の式で決まる。$x,z$ を一方、$y$ を他方の成分とするとき、
+$f:x\to Cy,\ g:y\to Cz$ に対応する $Ux\to Uy\to Uz$ の合成は
+\[
+ x\xrightarrow{f}Cy\xrightarrow{C g}C^2z\xrightarrow{\sigma_z}z
+\]
+に対応する。$Ux$ が反対の成分の像に属する必要十分条件は
+$\sigma_x$ が同型であることである。
+\end{proposition}
+\begin{proof}
+単位三角は各成分上で標準的に $RUx=x\oplus Cx$ と分裂する。
+第二項の包含の随伴を $\tau_x:UCx\to Ux$ とし、
+$\tau_x\tau_{Cx}=U\sigma_x$ で定義する。各 $U_\pm$ は完全忠実なので
+これは関手の間でも定義できる。対応する射は $\tau_y U f,\tau_z U g$ であり、
+自然性から積の式が従う。$\tau_x$ は反対側の完全忠実な関手と
+その右随伴の余単位なので、共通像の条件はこの射が同型であることと同値である。
+$R\tau_x$ の二成分は $1_{Cx}$ と $\sigma_x$ である。
+実際、前者は随伴の定義、後者は $C^2x$ の包含の随伴が
+$\tau_{Cx}$ であることによる。$R$ は $\thick(U\mathcal P)$ 上で
+同型を検出するので結論を得る。
+\end{proof}
+
+命題\ref{prop:punctured-arrows}の零作用間では、基礎射が零の射の積は零である。
+実際、ホモトピー付き可換正方形の合成では二つのホモトピーを
+それぞれ他方の基礎射で左右から合成して加える。基礎射が零の二射では両項が消える。
+異なる成分間では基礎射が零なので $\sigma_x=0$ である。
+充填側では定理\ref{thm:double}の $L_\pm$ で $\sigma$ は可逆である。
+これは二項積の計算であり、高次の整合性がこの一つの変換から一意に決まるとは主張しない。
+
+\subsection{自由対象による Euler 形式の制約}
+
+二周期圏 $\mathcal B$ で、全ての $b$ に対し $\mathcal B(b,X)$ の
+コホモロジーが有限次元のとき $X$ を右固有と呼ぶ。
+左固有も同様とし、$\chi$ には偶次元から奇次元を引いた値を使う。
+両側固有な $X$ のうち
+\begin{equation}\label{eq:skew}
+ \chi(X,b)=-\chi(b,X)\qquad (b\in\mathcal B)
+\end{equation}
+を満たすものを考える。試験対象 $b$ は固有でなくてもよい。
+
+\begin{lemma}\label{lem:free-euler}
+$\mathcal D'$ を滑らかな小さい冪等完備二周期圏とし、
+右固有対象の間で Euler 形式が交代的であるとする。
+$T$ を自己同値とし、$\mathcal C$ を
+$M\in\operatorname{Ind}\mathcal D',\ m:TM\to M$ の圏のコンパクト部分とする。
+$X=(M,m)$ が両側固有で式\eqref{eq:skew}を満たし、$Y=(N,n)$ が右固有なら
+\[
+  M,N\in\mathcal D',\qquad
+  \chi_{\mathcal C}(X,Y)=2\chi_{\mathcal D'}(M,N).
+\]
+さらに $\mathcal D'$ が $T$ で巡回する $d$ 個の成分の直和で、
+$Y$ も両側固有で式\eqref{eq:skew}を満たせばこの数は $2d$ の倍数である。
+\end{lemma}
+\begin{proof}
+$Z\in\mathcal D'$ に対し自由対象 $PZ$ は基礎対象
+$\bigoplus_{j\ge0}T^jZ$ と尾部の包含を持つ。
+忘却関手の左随伴であり、忘却が余極限を保つから $PZ$ はコンパクトである。
+$\mathcal C(PZ,X)=\mathcal D'(Z,M)$ より $M$ は各点で完全な右加群である。
+対角の有限な外積分解（直和因子を許す）にこの加群をテンソルすれば
+$M$ はコンパクト、従って右固有な $\mathcal D'$ の対象である。$N$ も同様である。
+このとき
+\begin{equation}\label{eq:free-reverse}
+ \mathcal C(X,PZ)\simeq\mathcal D'(TM,Z)[-1].
+\end{equation}
+実際、命題\ref{prop:punctured-arrows}の射の式で両項の直和を外に出せる。
+標的の長さ $0$ への成分を除くと、長さ $j$ から $j+1$ への $-T$ が同型で、
+残りは長さ $j$ への写像である。従って $-T$ で同定後は恒等射と
+長さを下げる局所冪零写像の和になり、逆がある。
+長さ $0$ の項を余錐へ入れると同型を得る。
+
+式\eqref{eq:skew}を $PZ$ で試すと
+$\chi(TM,Z)=\chi(Z,M)=-\chi(M,Z)$ が右固有な $Z$ について成り立つ。
+射のファイバー式から主張の等式が従う。
+両対象が条件を満たせば、成分 $j$ の制限について
+\[
+ \chi(M_{j+1},N_{j+1})=\chi(TM_j,TN_j)=\chi(M_j,N_j).
+\]
+ここで $M_j,N_j$ は直和の対象と見なし、直前の符号の式を各変数に一回ずつ用いた。
+全成分について足して結論を得る。
+\end{proof}
+
+弱 smooth $1$-Calabi--Yau 圏 $\mathcal D'$ では、右固有な $M$ と
+任意の $Z$ に対し自然に
+\begin{equation}\label{eq:surface-dual}
+ \mathcal D'(M,Z)\simeq\mathcal D'(Z,M)^\vee[-1]
+\end{equation}
+である。実際、$h_M,h_Z$ を右表現可能加群として、対角 $\Delta$ とテンソルしてから
+随伴を取れば左辺は
+$\RHom_{(\mathcal D')^e}(\Delta,h_M^\vee\boxtimes h_Z)$ である。
+ここで各点での $h_M$ の完全性を使った。
+$\Delta$ の完全性でこれを逆双対化双加群 $\Delta^!$ との縮約に直し、
+$\Delta^!\simeq\Delta[-1]$ と米田の補題を使えばよい。
+とくに補題\ref{lem:free-euler}の交代性が成り立つ。
+
+\begin{proposition}\label{prop:radical}
+同補題で $k=\C$、$\mathcal D'$ を弱 smooth $1$-Calabi--Yau とする。
+右固有な $X$ が $\operatorname{End}^0 X=k$ で
+$\mathcal C(X,-)^\vee\simeq\mathcal C(-,X[1])$ を全圏上で満たすなら、
+任意の右固有な $Y$ に対し $\chi(X,Y)=0$ である。
+\end{proposition}
+\begin{proof}
+自由対象に対する双対性と式\eqref{eq:free-reverse}, \eqref{eq:surface-dual}から
+$\mathcal D'(Z,TM)\simeq\mathcal D'(Z,M[1])$ であり、$TM\simeq M[1]$ を得る。
+$X\ne0$ より $M\ne0$ で、$\operatorname{End}^0 X\to\operatorname{End}^0 M$
+は単射である。従って射のファイバー式の長完全列で
+\[
+ \operatorname{Hom}^1(M,M)\longrightarrow\operatorname{Hom}^1(TM,M),
+ \qquad a\longmapsto am-mT(a)
+\]
+は全射である。$M,M[1]$ の生成する直和因子を含む加法圏は
+Hom 有限の Krull--Schmidt 圏で、$T$ はその根基を保つ。
+よって半単純商でも全射である。相異なる直既約因子をシフトで閉じて
+$i$ で添字付け、$M$ 内の重複度を $a_i$ とすると、商での次元比較は
+\[
+ \sum_i a_i a_{i[1]}\ \ge\ \sum_i a_i^2.
+\]
+ところが右辺と左辺の差は $\frac12\sum_i(a_i-a_{i[1]})^2$ である。
+従って $M\simeq M[1]$ であり、補題\ref{lem:free-euler}より結論を得る。
+\end{proof}
+
+\begin{theorem}[標識を忘れた判別]\label{thm:unmarked}
+定理\ref{thm:double}の停止圏は $\C$ 上の二周期圏として同値でない。
+充填側には両側固有で式\eqref{eq:skew}を満たす $12$ 対象があり、
+その Euler 行列は標準交代形式の直和である。
+穿孔側では同条件の任意の二対象の Euler 数は $4$ の倍数である。
+\end{theorem}
+\begin{proof}
+ここで用いる停止面自体には stop を置かない。各曲面は Weinstein に変形できるので
+その wrapped 圏は滑らかで弱 smooth $1$-Calabi--Yau である
+\cite[Main Theorem 直前、Conventions、Theorem 20]{GanatraProper}。
+二周期でも適用でき、完全包と冪等完備化は対角とその双対の同型を保つ。
+従って穿孔側の主張は命題\ref{prop:punctured-arrows}と
+補題\ref{lem:free-euler}から従う。ここでは $T$ が成分を交換することしか使わず、
+その作用によるトレースの保存は必要ない。
+
+充填側で $M,N$ を二つの成分の閉 exact 曲線とし、
+$E=UM\simeq UN$ とする。シフトは $N$ に含める。
+$RE$ の各成分を比べれば $CM\simeq N,\ CN\simeq M$ となる。
+閉曲線への射は無限遠に弦を持たず有限で、完全包でも右固有である。
+従って全ての $b$ に対して自然に
+\[
+ \mathcal B(E,b)^\vee
+ \simeq \mathcal P(M,Rb)^\vee
+ \simeq \mathcal P(Rb,M[1])
+ \simeq \mathcal P(Rb,CN[1])
+ \simeq \mathcal B(b,E[1]).
+\]
+第二の同型は式\eqref{eq:surface-dual}、最後は球面比較による。
+従って $E$ は両側固有で式\eqref{eq:skew}を満たす。
+また $\operatorname{End}^0 E=k$ なので命題\ref{prop:radical}の
+より強い判定も適用できる。
+
+$D_x^\circ$ の種数部分の標準的な $6$ 対の曲線を取り、
+各々を前述の帯和で同位のまま exact にする。
+全てを含む相対コンパクトな領域で $h$ を滑らかに自明化する。
+積への Liouville 変形は曲線ごとに別々に行う。有限回の選択なので
+$r$ の上界、$R',R,C,N$ の選び方を共通にできる。
+各ファイバーの Moser 同定は境界近くで固定された同位であるため、
+元の $F_+$ に戻した曲線の代数的交叉数は初めのものに等しい。
+閉曲線間の Floer 複体は横断摂動後の交点で生成され、
+各点の偶奇は向き付き交叉符号で決まる（全体の符号規約を除く）。
+$U_+$ は完全忠実なので、必要なら各対の順序を替えて
+$E$ たちの Euler 行列に $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+の六つの直和を得る。これらの条件は圏同値で保たれる。
+\end{proof}
+
+この議論で使った種数 $6$ は $D_x^\circ$ に由来し、交叉点での局所計算を含まない。
+$\sigma$ の全対象での値、三変数の cap 核、無限遠の取り方を変えたときの比較、
+大域 Milnor fibre の整数次数付き同値はなお未決定である。
