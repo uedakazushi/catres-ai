@@ -1,0 +1,397 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,longtable}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{problem}[theorem]{問題}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cZ}{\mathcal Z}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Coh}{Coh}
+\DeclareMathOperator{\RHom}{RHom}
+\DeclareMathOperator{\FS}{FS}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\thick}{thick}
+\title{カスプ変形のMorse束と圏的手術の問題}
+\author{}
+\date{2026年12月14日\quad v0.1（研究中の原稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+三変数Brieskorn--Pham多項式に積単項式を加えた変形について、
+原点外の臨界点を有限対角群のtorsorとして記述する。
+臨界値ごとの束、次数差が1の全12型、および対称性を保った臨界値分離の障害を、
+初等的に証明する。これらの準備命題について新規性を主張しない。
+その上で、Morse束を残余gerbeの表現圏と接着関手まで対応させ、
+カスプのLefschetz模型から圏的解消を構成する問題を定式化する。
+E12と四次の場合を統一する関手付き手術、全空間のWeinstein同定、
+解消関手とstop除去の可換性は未証明である。
+\end{abstract}
+
+\section{Introduction}
+
+カスプ特異点とBrieskorn--Pham特異点の間の変形には、原点の近傍から離れた
+有限個のMorse臨界点が現れる。本稿が目指すのは、これらの点の個数だけではなく、
+その対称性と境界への接着を使って、圏的解消に必要な追加成分を理解することである。
+とくに$(p,q,r)=(2,3,7)$での一対象の追加と、$(4,4,4)$での16対象の追加を、
+一つの関手付き構成で説明したい。
+
+KeatingはカスプのMilnor fibreに特別なLefschetz fibrationを構成し、
+その有向圏、fiberのコンパクトFukaya圏、全空間のwrapped圏を、
+それぞれ有理曲面、反標準因子、因子の補集合と比較した
+\cite[\S1.2, Proposition 2.2, \S\S4--6]{Keating2018}。
+この既知の結果は単なる圏同値より多くの境界情報を含むが、
+以下で提案する特異曲面のstack模型との同定や、追加手術を結論として含まない。
+
+Kuznetsov--Luntsは一般の圏的解消を構成する\cite{KL2015}。
+ただし、特定のreduced pointを一回接着すれば十分だとは述べていない。
+nonrational centre、scheme-theoretic inverse image、必要な厚化や
+Auslander algebraを区別する必要がある。
+Ganatra--Pardon--Shendeのstop removal theoremは、適切な幾何学的仮定の下で
+wrapped圏の局所化を与える\cite[Theorem 1.20, Example 1.23]{GPS2023}。
+本稿の課題は、その一般定理を再証明することではなく、具体的なstop、接着双加群、
+解消関手を同じ対応の下で識別することである。
+
+Brieskorn--Phamの有向HMSにはFutaki--Uedaの先行研究があり\cite{FU2009}、
+Milnor fibreのHMSと$A_\infty$変形、およびRabinowitz圏についても
+Lekili--Uedaの結果がある\cite{LU2022,LU2024}。
+したがって、Brieskorn--PhamのHMSそのものの存在を本研究の新規な結論とはしない。
+候補となる新しい寄与は、特定の圏的解消と幾何学的手術の間の
+\emph{標識付き接着と局所化の自然性}である。
+この比較に最も近い先行結果の網羅的調査は継続中である。
+
+第\ref{sec:packet}節から第\ref{sec:obstruction}節は準備命題とその証明である。
+第\ref{sec:categorical}節の圏的主張は問題と予想であり、準備命題の系ではない。
+
+\section{トーラス上のMorse束}\label{sec:packet}
+
+以下、体は$\C$、$2\leq p\leq q\leq r$とし、
+\[
+ f(x,y,z)=x^p+y^q+z^r+xyz,\qquad
+ \Delta=1-\frac1p-\frac1q-\frac1r>0
+\]
+とおく。さらに
+\[
+ L=\lcm(p,q,r),\quad a_1=L/p,\quad a_2=L/q,\quad a_3=L/r,
+ \quad h=L-a_1-a_2-a_3=L\Delta
+\]
+とし、$J$を全成分が1の$3\times3$行列、
+$A=\diag(p,q,r)-J$とする。
+
+\begin{proposition}[臨界点と非退化性]\label{prop:packet}
+原点以外の$f$の臨界点はすべて$(\C^*)^3$に属し、その集合$P$は
+\[
+ m=\det A=pqr-pq-pr-qr=pqr\Delta
+\]
+個の非退化点からなる。トーラス準同型
+\[
+ \Phi_A(\alpha,\beta,\gamma)=
+ (\alpha^p/(\alpha\beta\gamma),
+  \beta^q/(\alpha\beta\gamma),
+  \gamma^r/(\alpha\beta\gamma))
+\]
+の核$H$は位数$m$で、$P$は$H$-torsorである。
+\end{proposition}
+\begin{proof}
+一座標が0である臨界点では、残り二つの偏微分方程式から全座標が0になる。
+トーラス上で$t=xyz$とおくと臨界点方程式は
+\begin{equation}\label{eq:critical}
+ px^p=qy^q=rz^r=-t,
+ \qquad \Phi_A(x,y,z)=(-1/p,-1/q,-1/r)
+\end{equation}
+である。行列式を展開すると$\det A=m>0$を得る。
+整数行列のSmith標準形により、$\Phi_A$は非零の整数によるべき乗写像の積と
+トーラスの自己同型の合成である。$\C$上では全射かつ有限エタールであり、
+各fiberは$m$点からなる。そのfiberに核が単純推移的に作用する。
+
+$X=\diag(x,y,z)$とすると、臨界点で式\eqref{eq:critical}を用いて
+\begin{equation}\label{eq:hessian}
+ X\operatorname{Hess}(f)X=t(J-\diag(p,q,r))=-tA
+\end{equation}
+となる。対角成分は$-(p-1)t,-(q-1)t,-(r-1)t$、非対角成分は$t$である。
+従って右辺の行列式は$-t^3m\ne0$で、全臨界点が非退化である。
+\end{proof}
+
+\begin{proposition}[臨界値ごとの束]\label{prop:values}
+群
+\[
+ G=\{(\alpha,\beta,\gamma):
+       \alpha^p=\beta^q=\gamma^r=\alpha\beta\gamma=1\}
+\]
+に対し、積指標により完全列
+\begin{equation}\label{eq:extension}
+ 1\longrightarrow G\longrightarrow H
+ \xrightarrow{\ \alpha\beta\gamma\ }\mu_h\longrightarrow1
+\end{equation}
+が得られる。$f$の原点外の臨界値は相異なる$h$個の非零値であり、
+各値の上の臨界点集合は位数$pqr/L=m/h$の$G$-torsorである。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:critical}より臨界値は$\Delta t$である。
+$H$の指標群は$\Z^3/A^t\Z^3$で、積指標は$e=(1,1,1)^t$に対応する。
+$A(a_1,a_2,a_3)^t=h e$なので$A^{-1}e=(a_1,a_2,a_3)^t/h$である。
+$L$の定義から$\gcd(a_1,a_2,a_3)=1$であり、$ne$が$A^t\Z^3$に入る最小の
+正整数$n$は$h$である。よって積指標の像は$\mu_h$である。
+その核では$\alpha\beta\gamma=1$であり、$H$の定義から
+$\alpha^p=\beta^q=\gamma^r=1$となるので核は$G$である。
+
+$P$が$H$-torsorであることから、$t$の値は一つの非零定数と$\mu_h$の積集合であり、
+各fiberは$G$-torsorである。$\Delta\ne0$なので同じ結論が臨界値に成り立つ。
+なお値は具体的に
+\begin{equation}\label{eq:tvalue}
+ t^h=(-1)^{a_1+a_2+a_3}p^{-a_1}q^{-a_2}r^{-a_3}
+\end{equation}
+を満たす。これは$t^L=x^Ly^Lz^L$へ式\eqref{eq:critical}を代入して得られる。
+\end{proof}
+
+\begin{remark}
+$P$は点を一つ選べば$H$と同一視できるが、その選択は標準的ではない。
+さらに$G$-torsorと既約指標集合$G^\vee$の間に、個数の一致から標準的な同一視が
+生じるわけではない。この点は後の表現圏との比較で重要である。
+\end{remark}
+
+\section{次数差1の全12型とEuler数}\label{sec:classification}
+
+\begin{proposition}[次数差1の範囲]\label{prop:gapone}
+$2\leq p\leq q\leq r$かつ$h=1$となる三つ組は、表\ref{tab:packets}の12個で尽くされる。
+この場合、$H=G$であり、原点外の全臨界点は一つの非零臨界値の上にある。
+\end{proposition}
+\begin{proof}
+$h=1$かつ$L\geq r$から
+\[
+ 1=\frac1p+\frac1q+\frac1r+\frac1L
+   \leq\frac1p+\frac1q+\frac2r
+\]
+である。右辺は$4/p$以下なので$p\leq4$。
+また$1\leq1/p+3/q$より$q\leq3p/(p-1)\leq6$。
+$(p,q)=(2,2)$は双曲条件に反する。残る場合には
+$1-1/p-1/q\geq1/6$だから$r\leq2/(1-1/p-1/q)\leq12$を得る。
+この有限範囲で$L-a_1-a_2-a_3=1$を調べると表の12個になる。
+表は各行で直接代入でき、付属の整数計算でも再現できる。
+群についての結論は命題\ref{prop:values}による。
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rrrrll}
+\toprule
+$(p,q,r)$ & $L$ & $m$ & $\mu_g$ & $G$ & $N_{\mathrm{cusp}}\to N_{\mathrm{BP}}$\\
+\midrule
+$(2,3,7)$ & 42 & 1 & 12 & $1$ & $15\to16$\\
+$(2,3,8)$ & 24 & 2 & 14 & $\mu_2$ & $16\to18$\\
+$(2,3,9)$ & 18 & 3 & 16 & $\mu_3$ & $17\to20$\\
+$(2,3,12)$ & 12 & 6 & 22 & $\mu_6$ & $20\to26$\\
+$(2,4,5)$ & 20 & 2 & 12 & $\mu_2$ & $14\to16$\\
+$(2,4,6)$ & 12 & 4 & 15 & $\mu_2\times\mu_2$ & $15\to19$\\
+$(2,4,8)$ & 8 & 8 & 21 & $\mu_2\times\mu_4$ & $17\to25$\\
+$(2,5,5)$ & 10 & 5 & 16 & $\mu_5$ & $15\to20$\\
+$(2,6,6)$ & 6 & 12 & 25 & $\mu_2\times\mu_6$ & $17\to29$\\
+$(3,3,4)$ & 12 & 3 & 12 & $\mu_3$ & $13\to16$\\
+$(3,3,6)$ & 6 & 9 & 20 & $\mu_3\times\mu_3$ & $15\to24$\\
+$(4,4,4)$ & 4 & 16 & 27 & $\mu_4\times\mu_4$ & $15\to31$\\
+\bottomrule
+\end{tabular}
+\caption{次数差1のMorse束。$N_{\mathrm{BP}}$は同じfiberを保つ場合の必要数であり、
+該当Lefschetz fibrationの構成済みを意味しない。}\label{tab:packets}
+\end{table}
+
+表の群は$A$のSmith標準形から得られる。具体的には、全成分の最大公約数、
+全$2\times2$小行列式の最大公約数、行列式を順に$D_1,D_2,D_3$とすると、
+Smith因子は$D_1,D_2/D_1,D_3/D_2$である。
+この計算は浮動小数点数を必要としない。
+
+\begin{proposition}[追加数の必要条件]\label{prop:euler}
+Keatingのカスプ模型と同じ三穿孔トーラスをregular fiberとする、
+Brieskorn--Pham Milnor fibre上のLefschetz fibrationが存在すると仮定する。
+その臨界点数は$N_{\mathrm{BP}}=\mu_g+4$であり、カスプ模型からの増加数は$m$である。
+\end{proposition}
+\begin{proof}
+三穿孔トーラスのEuler数は$2-2-3=-3$である。
+円板上のLefschetz fibrationでは各臨界点が実指数2のhandleを一つ加えるため、
+全空間のEuler数は$-3+N$となる。
+複素曲面のMilnor fibreのEuler数は$1+\mu$であり、
+$g=x^p+y^q+z^r$のJacobian代数は
+\[
+ \C[x,y,z]/(x^{p-1},y^{q-1},z^{r-1})
+\]
+なので$\mu_g=(p-1)(q-1)(r-1)$である。
+従って$N_{\mathrm{BP}}=\mu_g+4$。
+Keatingの構成では$N_{\mathrm{cusp}}=p+q+r+3$
+\cite[Proposition 2.2]{Keating2018}なので、差は
+\[
+ (p-1)(q-1)(r-1)+4-(p+q+r+3)=pqr-pq-pr-qr=m
+\]
+となる。
+\end{proof}
+
+\begin{remark}
+命題\ref{prop:euler}は必要条件だけである。臨界点数の一致から
+全空間のWeinstein同値、接着加群、商圏の核を決定することはできない。
+とくに$\mu_g+4$の4はfiberの第一Betti数であり、
+局所化の核に4個の例外対象が存在するという結論ではない。
+また$f:\C^3\to\C$の臨界点と、その複素曲面fiber上の別のLefschetz写像の
+臨界点を同一視してはいけない。
+\end{remark}
+
+\section{変形と同変な値分離の障害}\label{sec:obstruction}
+
+\begin{proposition}[次数差1の変形の尺度]\label{prop:scaling}
+$h=1$とし、$f_\lambda=x^p+y^q+z^r+\lambda xyz$とおく。
+$\lambda\ne0$なら
+\[
+ f_\lambda(\lambda^{a_1}x,\lambda^{a_2}y,\lambda^{a_3}z)
+   =\lambda^L f_1(x,y,z).
+\]
+従って原点外のMorse束はこの座標変換で同一視され、
+$\lambda\to0$において全点が原点へ、臨界値が0へ収束する。
+\end{proposition}
+\begin{proof}
+各純冪項の次数は$L$、積項の$\lambda$の指数は
+$1+a_1+a_2+a_3=L$である。$\lambda\ne0$で座標変換は可逆であるため、
+臨界点の非退化性と群作用を保つ。$a_i>0$から収束も従う。
+\end{proof}
+
+\begin{proposition}[同変分離の障害]\label{prop:obstruction}
+$h=1$かつ$m>1$とする。$f$の原点外のMorse点を継続する十分小さい
+$G$-不変正則摂動によって、それらの臨界値を全て相異ならせることはできない。
+\end{proposition}
+\begin{proof}
+有限個の非退化臨界点の各々の十分小さい互いに素な近傍を取り、
+それらの族を$G$で不変にしておく。陰関数定理により、十分小さい摂動では
+各近傍に継続する臨界点が一つずつある。
+摂動が$G$-不変なので、$G$は継続した臨界点を元と同じように置換する。
+命題\ref{prop:values}より元の作用は単純推移的であり、継続後も一軌道である。
+$G$-不変関数は一軌道上一定であるため、全ての臨界値は等しい。
+\end{proof}
+
+四次の場合、式\eqref{eq:tvalue}は$xyz=-1/64$を与え、臨界値は$-1/256$である。
+一般摂動による16個の臨界値の分離は可能な方向として考えられるが、
+その際には群不変性を保てない。上の障害は、別のLefschetz写像や
+coherentな圏的群作用まで否定するものではない。
+同値臨界値のblockを扱う構成、または対称性を壊した後のHurwitz移動と
+群作用の回復が必要となる。
+
+\section{残余gerbeと接着の問題}\label{sec:categorical}
+
+\subsection{幾何学的候補と中心の問題}
+
+$h=1$とする。重み付き射影stack内の超曲面
+\[
+ Z_0=\{x^p+y^q+z^r+xyzw=0\}
+ \subset\mathbb P(a_1,a_2,a_3,1),\qquad \cZ=[Z_0/G]
+\]
+を考える。$G$は$w$を固定して作用する。
+$p_0=[0,0,0,1]$の残余gerbeは$BG$である。
+これはE12と四次を含む統一候補であり、全12型でKeatingの鏡と同定したという
+主張ではない。
+
+局所的な重み付き変換
+\[
+ x_{\mathrm{orig}}=v^{a_1}x,\quad
+ y_{\mathrm{orig}}=v^{a_2}y,\quad
+ z_{\mathrm{orig}}=v^{a_3}z
+\]
+は、共通因子$v^{L-1}$を除くと$vg+xyz=0$を与える。
+しかし、元の極大idealの引戻しは
+$(v^{a_1}x,v^{a_2}y,v^{a_3}z)$であり、一般に$(v)$とは異なる。
+正しいweighted blow-upのstack chart、滑らかさ、scheme-theoretic fibreを
+決定する必要がある。
+
+\begin{problem}[reduced centreの判定]\label{prob:centre}
+上の候補を適切に解消する$f:Y\to\cZ$を明示し、reduced centre
+$S=BG$がnonrational centreかを判定せよ。すなわち
+$T=f^{-1}S$をscheme-theoretic inverse imageとして、正準射
+\[
+ I_S\longrightarrow Rf_*I_T
+\]
+が同型かを決定せよ。同型でない場合は、必要な厚化と接着blockを同定せよ。
+\end{problem}
+
+この条件は\cite[Definition 6.1]{KL2015}のものである。
+一般的な存在定理だけから、reduced $D=T_{\mathrm{red}}$を用いた一回の接着が
+圏的解消になるとは言えない。stackへの降下も別に確認する。
+
+\subsection{接着双加群と手術の比較}
+
+滑らかなproper stack $Y$とreduced boundary $i:D\to Y$、
+$\varpi:D\to BG$を適切に選べたとする。
+$\mathcal A=\Perf(Y)$、$\mathcal S=\Perf(BG)$とおき、候補双加群を
+\[
+ M(E,V)=\RHom_D(Li^*E,L\varpi^*V)
+\]
+で定める。upper-triangular圏の規約として、旧対象$E$から新対象$V$への射を
+$M(E,V)$、逆方向を0とする。そのperfect envelopeを$\cR_{\mathrm{red}}$と書く。
+この定義からsmoothness、圏的解消、特定の半直交順序の幾何学的同定を
+無条件に結論してはならない。
+
+\begin{conjecture}[Morse束--gerbe対応の強い候補]\label{conj:main}
+次数差1の適切に標識した模型において、原点外Morse束を使う幾何学的手術が、
+カスプのLefschetz模型に$m$個の対象を加える構成を与える。
+総空間は$g$のMilnor fibreとWeinstein同値であり、旧部分の境界比較を保つ
+\[
+ \FS(\Xi_g)\simeq\cR_{\mathrm{red}}
+\]
+が成り立つ。さらに、正しい解消関手$q$とstop除去$s$を明示すると、
+適切な導来・冪等完備化の下で
+\[
+\begin{matrix}
+ \FS(\Xi_g)&\xrightarrow{\ \sim\ }&\cR_{\mathrm{red}}\\
+ {\scriptstyle s}\downarrow&&\downarrow{\scriptstyle q}\\
+ \mathcal W(M_g)&\xrightarrow{\ \sim\ }&D^b\Coh(\cZ)
+\end{matrix}
+\]
+が自然同型を伴って可換になる。
+\end{conjecture}
+
+この予想は問題\ref{prob:centre}を含む強い候補であり、現時点で証明されていない。
+$\cR_{\mathrm{red}}$が正しい解消にならない型では、必要な修正模型を決定すること自体を
+研究対象とする。右下の圏や$q$がこの形で局所化を与えることも証明義務である。
+定義上異なる商を同じ記号で呼んで可換性を得たことにはしない。
+
+\begin{problem}[比較の証明義務]
+E12を最初の例として、次を同時に満たす比較を構成せよ。
+旧対象と新対象の全$A_\infty$接着加群を$M$と同定すること、
+全空間とstopを幾何学的に同定すること、
+$q$の全核を$s$のcup/linking-disk像に対応させることである。
+四次ではさらに、16点の一軌道と16指標の対応を、
+monodromyおよび群作用と両立する形で構成せよ。
+\end{problem}
+
+圏的解消のInd版の随伴対とcompact部分の関手は区別する。
+とくに$\Perf(\cZ)$の完全忠実な持ち上げを、特異な$D^b\Coh(\cZ)$全体の
+smooth proper compact圏への埋込みと取り違えない。
+一方、stop除去の核を数値的なrank差だけで記述しても、必要な関手の比較にはならない。
+
+\section{残る問題}
+
+本稿で証明したのはMorse束の初等的な構造と同変な値分離の障害である。
+主要な未解決点は、reduced centreの妥当性、
+境界を保つ接着双加群の比較、実際のWeinstein手術、局所化の自然性である。
+次数差$h>1$では式\eqref{eq:extension}が複数の臨界値を区別するため、
+$\mu_h$のmonodromyを含む拡張が考えられる。しかし、その一般化の前に
+E12と四次の写像レベルの問題を解くことが必要である。
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\endgroup
+\end{document}
