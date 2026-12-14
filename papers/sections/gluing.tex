@@ -1,0 +1,197 @@
+% !TeX root = ../catres-ai.tex
+\section{巡回するcup像の形式近傍と分裂条件}\label{sec:gluing}
+
+前節の構成を具体化し、cup像とcap核の和から漏れる対象の記述を与える。
+形式近傍として擬完全加群を使い、その商を穿孔近傍とする考え方は
+Efimovに従う。\cite[Theorem~2.14]{Efimov2017Formal}は滑らかで固有な
+スキームの完備化をこの方法で扱い、同論文\S3、特にTheorem~3.2は
+滑らかで固有な全圏の下で穿孔近傍と商からの関手を研究している。
+以下では全圏の固有性を仮定せず、球面随伴から射の比較を証明し、
+巡回する場合の接着先を計算する。接着に必要な商からの関手が
+幾何で自動的に決まるとは主張しない。
+
+$k=\C$上の小さい冪等完備な安定$2$周期dg圏を用いる。
+$\mathcal P=\Perf_2(k^r)$、$r\ge2$、その標準単純対象を
+$e_i$（$i\in\Z/r$）とする。完全関手の随伴
+$U:\mathcal P\rightleftarrows\mathcal B:R$（$U\dashv R$）で
+$R$はこの小圏に値をとるものとする。単位$u$、余単位$\epsilon$に対し
+\[
+ T=\operatorname{cofib}(UR\xrightarrow{\epsilon}1),\qquad
+ C=\operatorname{cofib}(1\xrightarrow{u}RU)
+\]
+が自己同値で、$Ce_i\simeq e_{i-1}[1]$と仮定する。
+この規約で$RU\to C$を$p$と書く。$Ce_i\to e_i[1]$は零なので
+$p_{e_i}$は分裂全射である。$U_i=Ue_i$、
+$\mathcal A=\thick(U_i)$、$\mathcal K=\ker R$とおく。
+随伴により$U_i$間の射のコホモロジーは恒等射と奇射
+$v_i:U_i\to U_{i+1}$で尽くされる。定理\ref{thm:cycle}の位数を$d$とする。
+
+\begin{theorem}\label{thm:gluing}
+$\mathcal D=\operatorname{PsPerf}(\mathcal A)$を各対象上の全コホモロジーが
+有限次元の右加群の導来圏（dg増強付き）とし、Yonedaで$\mathcal A$を
+その中に入れる。商はVerdier商の冪等完備化、積はホモトピー引戻しとする。
+制限$F(b)=\RHom_{\mathcal B}(-,b)|_{\mathcal A}$は同値
+\begin{equation}\label{eq:formalgluing}
+ \mathcal B\simeq
+ (\mathcal B/\mathcal A)
+ \mathop{\times}\limits_{\mathcal D/\mathcal A}\mathcal D
+\end{equation}
+を誘導する。左の因子からの射は$\bar F$であり、
+$\mathcal K$は$\ker\bar F$に同値に写る。
+\begin{enumerate}
+\item $d<\infty$なら$\mathcal A$は滑らかで固有、
+$\mathcal D=\mathcal A$であり、$\mathcal B\simeq\mathcal A\oplus\mathcal K$。
+\item $d=\infty$なら
+\[
+ \mathcal D\simeq\Perf_2^{\mu_r}(k[[t]]),\qquad
+ \mathcal D/\mathcal A\simeq\Perf_2(k((t^r))).
+\]
+ここで$t$の指標は$1$、商への関手は$t^r$の逆元を加えて指標$0$を取る。
+$\mathcal A$は滑らかでない。従って$\mathcal B$が滑らかなら、
+$\mathcal A$と$\mathcal K$は合わせても$\mathcal B$を厚生成しない。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[射の比較と式\eqref{eq:formalgluing}の証明]
+以下、射複体は導来の意味で取る。$F$の値が擬完全であることは$R$の
+値域から従う。$a\in\mathcal A$と$b\in\mathcal B$について
+$a$から$b$への射複体を$F$が保つことはYonedaによる。
+逆向きの比較には随伴の両側の情報を使う。
+
+$\eta:1\to T$は$U_i$上で零である。実際、$\epsilon_{U_i}$には
+$Uu_{e_i}$という切断があり、同時に$TU_i\simeq UCe_i[1]\simeq U_{i-1}$を得る。
+従って$\eta_b$による前合成は
+$\operatorname{Hom}^*(Tb,U_i)\to\operatorname{Hom}^*(b,U_i)$上で零である。
+これは任意の射を$T$で移した射と書いて自然性を使えばよい。
+特に$k'\in\mathcal K$なら$\eta_{k'}$は同型なので
+$\operatorname{Hom}^*(k',U_i)=0$、逆向きは随伴で零である。
+よって$\mathcal A$と$\mathcal K$は両側直交し、その厚閉包は直和である。
+
+奇射$v_{i-1}$の係数を取る線形形式を選び、合成で対を作ると右加群の同値
+\[
+ F(U_i)\simeq \RHom_{\mathcal A}(U_{i-1},-)^*[1]
+\]
+を得る。実際、双対は体上の双対で、双対Yonedaによって線形形式は
+加群射を与え、各$U_j$での完全対性は単位との積から分かる。
+従って$b$から$U_i$への射の比較は、線形形式を$p_{e_i}$で正規化すれば
+\[
+ \operatorname{Hom}^*(b,U_i)\longrightarrow
+ \operatorname{Hom}^*(Rb,Ce_i),\qquad f\longmapsto p_{e_i}Rf
+\]
+である。像が零なら$Rf=u_{e_i}g$と書け、随伴により
+$f\epsilon_b=Ug$である。これに$R$を施して$p_{e_i}$を合成すると
+$C(g)p_{Rb}=0$、従って$g=0$。先の$\eta_b$の消滅から$f=0$を得る。
+次数は$b$の移動で吸収できる。三角$URb\to b\to Tb$により
+\[
+ \dim\operatorname{Hom}^*(b,U_i)+\dim\operatorname{Hom}^*(b,U_{i+1})
+ =\dim\operatorname{Hom}^*(Rb,e_i\oplus Ce_i).
+\]
+右辺は$i,i+1$での二つの単射の標的の全次元の和に等しく有限である。
+よって両者は同型で、厚閉包を取れば逆向きも証明された。
+
+この場合、$u^*M$の表現可能性は$M$が各$U_i$で有限次元の
+コホモロジーを持つことと同値なので、$\mathcal E=\mathcal D$である。
+両方向の射の比較が得られたから、定理\ref{thm:extension}の
+商の射複体と屋根の議論をそのまま適用できる。
+ここでは左随伴と標準比較の同型を別に仮定する必要がなかった。
+\end{proof}
+
+\begin{proof}[有限位数の場合]
+$N=rd$とし、定理\ref{thm:cycle}の同変行列因子化表示を用いる。
+滑らかさを対角加群の有限性から直接示す。
+$K(a,b)$を奇から偶が$a$、偶から奇が$b$の階数1の因子化とし、
+$E=K(t,t^{N-1})$とする。$S=k[x,y]$上、ポテンシャル$y^N-x^N$に対して
+\[
+ D=K(y-x,b),\qquad b=(y^N-x^N)/(y-x)
+\]
+を考える。微分行列を$x$で微分すると$x^{N-1}1_D$は零ホモトピックと
+分かる。従って八面体公理により$D$は$x:D\to D$の錐の厚閉包に属する。
+この錐は$D\otimes K(x,0)$である。外積代数上のKoszul表示で
+縮約係数と外積係数の組を順に書けば
+\[
+ (y-x,x\,;\,b,0)\simeq(y,x\,;\,b,-b)
+ \simeq(y,x\,;\,y^{N-1},-x^{N-1}).
+\]
+第一は基底変換、第二は外積係数の差が
+$(xh,-yh)$、$h=(b-y^{N-1})/x=(b-x^{N-1})/y$なので、外積基底を
+$\theta_1,\theta_2$として$1+h\theta_1\theta_2$またはその逆による共役である。
+最後の因子化は移動を除き$E_x^\vee\boxtimes E_y$である。
+
+同変因子化$P,Q$について、群作用を一旦忘れて
+$\operatorname{Hom}_S(P_x^\vee\boxtimes Q_y,D)$を取る。
+$D\to S/(y-x)$の核は奇から偶への微分が同型で縮約可能だから、
+これは自然に$\operatorname{Hom}_{k[t]}(Q,P)$と擬同型である。
+一方$D$を$E_x^\vee\boxtimes E_y$で置き換えると
+$\operatorname{Hom}(E,P)\otimes_k\operatorname{Hom}(Q,E)$となり、
+$E$を自明部分群から誘導すれば両側が表現可能となる。
+ゆえに元の双加群も完全で、群平均で切り出される同変な対角双加群も完全である。
+これが滑らかさを示す。固有性は有限個の生成対象間の射から従う。
+擬完全加群と対角双加群の導来テンソルを取れば、対角の有限な表示は
+有限次元複体と表現可能加群のテンソルによる表示を与える。
+従って$\mathcal D=\mathcal A$で、式\eqref{eq:formalgluing}から分裂を得る。
+\end{proof}
+
+\begin{proof}[無限位数の場合]
+生成対象上の最小模型は、奇射同士の積がすべて零の巡回圏である。
+この圏上の厳密単位的右$A_\infty$加群を使う
+（加群のbar表示と最小模型は\cite[\S4]{KellerAinftyModules}参照）。
+擬完全加群は頂点ごとに有限次元の模型$V_i$をもつ。
+実際、各複体をコホモロジーに縮約して移送すればよく、
+正規化したbarの語長ごとには有限個の項しか使わない。
+
+奇射を移動したbarの文字は偶であり、終点$i$、長さ$n$の語はただ一つである。
+この語に対する加群の構造写像を$q_n:V_i\to V_{i-n}$と書く
+（$q_0$は内部微分）。これらは奇で、語の途中の積が消えるので加群方程式は
+\[
+ Q^2=0,\qquad Q=\sum_{n\ge0}t^nq_n
+ \quad\text{on}\quad \bigoplus_i k[[t]]\otimes_k V_i
+\]
+である。$V_i$の指標を$i$とする。射も全語長の成分の直積なので
+同変形式行列となり、合成は積、微分は$Q'f-(-1)^{|f|}fQ$である。
+逆に各係数を読めば加群と射が戻る。有限生成同変射影加群には
+$t$を法とする固有基底を同変に持ち上げて自由基底が取れる。
+この離散付値環では部分加群の自由性と群平均により、有限自由$2$周期複体は
+各コホモロジーの長さ1の射影分解の移動の直和に分かれる
+（各次数で像への全射を分裂させる）。従って得られる圏は
+$\Perf_2^{\mu_r}(k[[t]])$である。
+
+表現可能加群は単位と奇射の二項からなり、移動を除けば$t$倍による
+剰余体の分解に写る。ゆえに$\mathcal A$は全指標の剰余体が厚生成する
+捩れ部分である。$z=t^r$とおくと商で$z$倍が可逆になり、逆に捩れ対象では
+ある$z$冪が零射になる。商の屋根の分母の錐を消す$z$冪を取れば、
+その冪は分母を経由し、屋根を$z$冪分母の分数に直せる。
+同じ議論で零になる射も$z$冪で消えるから射はちょうど局所化される。
+局所化後は$t$倍で全指標が巡回し、指標$0$を取ると
+$k((z))$上の完全複体を得る。自由加群が体に写るので本質的にも全射である。
+
+最後に巡回圏の一頂点に支えをもつ右と左の単純加群の導来テンソルを考える。
+頂点環$k^r$上の正規化bar複体の微分は零で、長さが$r$の倍数のたびに
+閉路が一つ現れる。全コホモロジーは無限次元であり、両加群が擬完全であるから
+対角が完全ならば得られる有限性に反する。
+滑らかな圏の直和因子は対角を制限して滑らかになるので、
+$\mathcal B$が滑らかなら先の直交直和は全圏を尽くさない。
+\end{proof}
+
+\begin{example}[円環から得る関手]\label{ex:laurent}
+補題\ref{lem:annulus}の圏では、式\eqref{eq:formalgluing}の左の商と
+そこからの関手は、座標と共通シフトを選ぶと
+\[
+ \Perf_2(k[z,z^{-1}])\longrightarrow\Perf_2(k((z))),\qquad
+ N\longmapsto N\otimes_{k[z,z^{-1}]} k((z))
+\]
+である。実際、円環の全 stop は円周上の同時回転で swappable であり、
+点の stop 除去と \cite[Theorem 1.3]{Sylvan2019} が使える。
+
+左の商は $z$ を可逆化するので、前の証明と同様に指標零部分を取ればよい。
+$F(P_i)$ は $\RHom(S_j,P_i)$ の計算により $j=i-1$ でだけ奇の一次元である
+（分解に Hom を施すと、残るのは長さ零の道だけである）。
+従って前の形式行列模型では共通の移動を除き階数一の自由加群になる。
+$P_{i+1}\to P_i$ の像は錐が長さ一なので $t$ と単元の積である。
+ゆえに一周は $t^r$ と $k[[t^r]]$ の単元の積で、これを商の形式座標に取れる。
+道代数は自由なので閉代表の選択でこの計算は関手を決める。
+実際、矢の像をサイクルに持ち上げるだけで dg 関手になり、
+境界分の変更は各矢でホモトピーを指定して道の連結に延長できる。
+局所化の普遍性により商上でも主張を得る。
+従って零でない関手とその非零の核が共存する。
+\end{example}
+\par

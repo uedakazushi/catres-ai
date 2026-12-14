@@ -1,0 +1,143 @@
+% !TeX root = ../catres-ai.tex
+\section{球面随伴の全圏を決めるデータ}\label{sec:extension}
+
+Christ \cite[Propositions 1.11, 4.5]{ChristSpherical} は安定 Kleisli 圏の埋込みと
+球面性の判定を与える。ここではその像の外の対象に対する追加データを調べる。
+非固有なファイバーも扱うために、体上の有限性をファイバー圏内の表現可能性で
+置き換える。以下は整数次数でも二周期でもよい。体上の小さい冪等完備安定圏と
+完全関手で考える。商は冪等完備化した Verdier 商、積はホモトピー引戻しである。
+$\mathcal A(a,b)$ は射複体を表す。記号 $L\dashv U\dashv R$ に対し
+\[
+ T=\operatorname{cofib}(UR\to1),\quad
+ C=\operatorname{cofib}(1\to RU),\quad p:RU\to C
+\]
+と書く。本節の球面性の仮定は $T,C$ が自己同値で、標準比較
+$R\xrightarrow{R\eta}RUL\xrightarrow{pL}CL$ が同型であることとする。
+$\eta$ は $L\dashv U$ の単位である。
+twist の移動については \cite[Theorem 5.1]{AnnoLog} と比較されたい。
+幾何でこの条件を使うには、例えば \cite[Theorem 1.3]{Sylvan2019} の
+swappability と stop removal を確認する必要がある。
+
+\begin{theorem}[球面関手の拡張とその逆構成]\label{thm:extension}
+$U:\mathcal P\to\mathcal B$ を上の球面関手、
+$\mathcal A=\thick(U\mathcal P)$、$u:\mathcal P\to\mathcal A$ をその制限とし、
+\[
+ \mathcal E=\{M\in\operatorname{Mod}(\mathcal A):
+        u^*M\text{ は }\mathcal P\text{ の対象で表現される}\},
+ \qquad \mathcal H=\mathcal E/\mathcal A
+\]
+と置く。右加群を用い、$\mathcal A$ を Yoneda で入れる。
+\begin{enumerate}
+\item $u$ も球面的である。$F(b)=\mathcal B(-,b)|_{\mathcal A}$ と
+その商 $\bar F:\mathcal B/\mathcal A\to\mathcal H$ により
+\[
+ \mathcal B\xrightarrow{\sim}(\mathcal B/\mathcal A)
+             \times_{\mathcal H}\mathcal E.
+\]
+$\ker R$ は $\ker\bar F$ に対応する。
+\item 逆に、像が厚生成する球面関手 $u:\mathcal P\to\mathcal A$ を固定する。
+任意の完全関手 $J:\mathcal Q\to\mathcal H$ に対して
+$\mathcal B_J=\mathcal Q\times_{\mathcal H}\mathcal E$ とすると、
+$x\mapsto (0,y(ux))$ は球面的である。ここで $y$ は Yoneda 埋込みである。
+$\mathcal B_J/\mathcal A\simeq\mathcal Q$ で、前項の関手 $\bar F$ は
+この同値で $J$ と一致する。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$L,R$ の制限が $u$ の随伴である。$TU\simeq UC[1]$ は
+$URU\to U$ の切断から従うから $T$ は $\mathcal A$ を保ちその上で全射である。
+従って $u$ は球面的である。$F$ の値域は随伴から分かる。
+$\mathcal E$ は安定かつ冪等完備で、本質的に小さい。実際 $u^*M$ の
+表現対象を固定すると、生成対象上の値は指定された複体となり、
+その上の加群構造の選択は小さい空間である。生成対象への制限は
+完全包上の加群を決める。
+
+$u^*$ を $\mathcal E$ 上で表現対象を取る関手 $R_E$ と見なす。
+各 $x\in\mathcal P$ に対し $p_x$ は次の同型を誘導する。
+\begin{equation}\label{eq:kan}
+ \mathcal E(M,y(ux))\longrightarrow \mathcal P(R_E M,Cx),
+ \quad f\longmapsto p_x R_E(f).
+\end{equation}
+実際、表現可能な $M=y(a)$ では左辺は $\mathcal P(La,x)$ であり、
+この写像は $R a\simeq CLa$ と $C$ による同型そのものである。
+一般には右辺を全加群上の
+$\RHom_{\operatorname{Mod}(\mathcal P)}(u^*M,y(Cx))$ と読む。
+両辺とも第一変数の余極限を極限に変え、表現可能加群が余極限で生成するので従う。
+従って $yu\dashv R_E$ に加え $C^{-1}R_E\dashv yu$ である。
+
+$a\in\mathcal A$ から $b\in\mathcal B$ への射は $F$ で保たれる。
+逆向きも $a=ux$ のとき式\eqref{eq:kan}と $\mathcal B$ の球面比較から従い、
+厚閉包で全ての $a$ に及ぶ。ここで商における $b,b'$ の射複体は
+\[
+ \operatorname{cofib}\left(
+ F(b')\otimes_{\mathcal A}^{\mathbf L}\mathcal B(b,-)|_{\mathcal A}
+ \longrightarrow \mathcal B(b,b')\right)
+\]
+である\cite[\S1.3, (1.3)]{DrinfeldDGQuotients}。
+周期化した場合にも、商で各恒等射の縮約を自由に添加する構成で
+縮約を挟む語の直和が上の両側 bar 構成のシフトとなる。
+左のテンソル項が $\mathcal E$ と一致するので射の正方形は引戻しである。
+
+本質的全射性について、左の商の対象が $b$ で代表される場合、
+指定された同型を商の屋根 $F(b)\leftarrow w\to M$ で表す。
+両射の錐は $\mathcal A$ に入る。左の錐を $a$ として
+$F(b)\to y(a)$ を持ち上げ、そのファイバーを取れば $w$ を持ち上げられる。
+右の錐を $a'$ として $y(a')[-1]\to w$ を持ち上げて錐を取れば、
+指定の同型とともに $M$ を持ち上げられる。
+冪等完備化で追加した対象 $z$ でも $z\oplus z[1]$ は
+$z$ を切り出す冪等射 $e$ に対する $1-e$ の錐で代表できる。
+引戻しの対象にも同じ直和を施し、持上げ後に完全忠実性と冪等完備性を使う。
+$Rb=0$ と $F(b)=0$ は同値なので核の記述も従う。
+
+逆構成で $M$ を引戻しの第二成分とする。
+$(0,y(a))$ の像は $\mathcal H$ で零なので、この対象が始域または終域のとき
+射は $\mathcal E$ 内だけで計算される。従って上の二随伴がそのまま使える。
+$RU$ と単位は $\mathcal A$ のものと同じである。
+式\eqref{eq:kan}で左随伴を定義したので $R\to CL$ は同型である
+（単位は対応する恒等射に写る）。
+
+残る twist を調べる。$u$ の twist を $T_A$、左随伴を $L_A$ とすると、
+$uR_A\to1\to T_A$ の左随伴を取って
+$T_A^{-1}a\to a\to u L_A a$ を得る。これに反変加群 $M$ を施すと
+\[
+ M(u L_A a)\longrightarrow M(a)\longrightarrow M(T_A^{-1}a).
+\]
+左端は $\mathcal P(L_A a,R_E M)=\mathcal A(a,uR_E M)$ で、
+第一射は $yu\dashv R_E$ の余単位の評価である。従って
+$\mathcal E$ の twist は $M\mapsto M\circ T_A^{-1}$ である。
+$T_Au\simeq uC[1]$ なので、この自己同値とその逆は表現可能性条件を保つ。
+商では $1\to T$ が同型なので、引戻しでの twist はこれと
+$\mathcal Q$ の恒等関手を貼った自己同値となる。
+
+射については引戻しの定義と上の商の公式により、
+$\mathcal B_J/\mathcal A\to\mathcal Q$ は完全忠実である。
+実際、$\mathcal E$ の射から $\mathcal H$ の射への写像のファイバーは
+先のテンソル項であり、引戻しでも同じである。
+任意の $q$ に対し $J(q\oplus q[1])$ は先の冪等射の議論で
+$\mathcal E$ に持ち上がるから、商の冪等完備化で全射性を得る。
+第二射影が制限 Yoneda であることから $J$ も回収される。
+\end{proof}
+
+\begin{remark}
+$\mathcal E$ は $\mathcal P$ 上の随伴 monad $R_Au$ の加群の圏でもある。
+実際 $\operatorname{Ind}(\mathcal A)$ から $\operatorname{Ind}(\mathcal P)$ への
+$u^*$ は全余極限を保ち、生成により保守的である。左随伴は表現可能加群を
+$u$ で移す余極限拡張なので、Barr--Beck による比較を台が
+$\mathcal P$ に属する対象に制限すればよい。自由加群の厚閉包が
+$\mathcal A$ に当たる。この表現には整合的な積が必要である。
+\end{remark}
+
+Gao \cite[Proposition 2.11, Theorems 2.15, 1.1]{GaoFormal} は
+制限 Yoneda の像による圏的完備化を扱い、滑らかで固有な全圏に対する商の公式と、
+非退化性・full stop・stop 除去の条件下での負の巻きによる幾何的表示を与える。
+ここで使う $\mathcal E$ は制限の表現可能性で定めた全加群であり、
+その中の $F$ の像と初めから同一視しない。
+
+この定理が幾何で要求する追加データは明確である。stop 除去が商を与えるとき、
+除去後の各対象を、境界で表現可能な加群の圏において cup を法として
+比較する関手が要る。cap 核はその関手の核しか記録しない。
+また $\mathcal A$ の生成対象の射は $\mathcal P(x,RUy)$ であり、
+合成には随伴から来る monad の積とその高次整合性が要る。
+定理\ref{thm:failure}は、その入力を単なる錐の式に置き換える危険を示す。
+\par

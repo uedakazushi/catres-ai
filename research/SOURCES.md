@@ -1,16 +1,30 @@
 # 一次資料と適用範囲
 
-2026-12-14 / v0.2。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+2026-12-15 / v0.4。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
 
 ## 主目標の固定出典
 
 **Gammage, Mirror symmetry for Berglund–Hübsch Milnor fibers.** arXiv:2010.15570v3（2024-03-01）、Advances in Mathematics 443 (2024),109563、doi:10.1016/j.aim.2024.109563。https://arxiv.org/html/2010.15570v3 。今回、一次HTMLのTheorem 1.8、Examples 1.10–1.11、Conjecture 1.13、§4.3のConjecture 4.21・Lemmas 4.22/4.24、§4.4、§5末尾Theorem 5.21、Appendix Aの次数の論点を確認。PDFのp.3とp.26の画像を照合した。全証明の独立再監査ではない。
 
-一般のTheorem 1.8/5.21は4.21を入力とする2周期版。4.22はconservative capとcup像、4.24はX=X°の極端例。核心はcap核とcup像の混合部分を全対象について比較すること。4.21は穿孔した全圏と実際の円板計数からの曲率を入力とし、monadだけからの任意圏の復元を主張しない。非対角というだけで既知の無条件例の外とは言えない。Gammage自身が整数次数の整合を本文で行わない点と、一般充填の予想依存を分ける。
+一般の Theorem 1.8/5.21 は 4.21 を入力とする2周期版。v3 Definition 2.1(3)、(1.15)–(1.16)、Proposition 3.9、§4.3 p.26 と §5 の爆発を再検討した。反例は穿孔した全圏を固定し、p.26 の指定する s から作る曲率を対象とする。4.22 の第一主張で用いる monad の積、5.19 の通常の爆発上での O(1) の解釈を独立に点検する。全円板計数を用いる他の変形、予想1.13、後続の表現や訂正まで否定しない。
 
 **Lekili–Ueda, Homological mirror symmetry for Milnor fibers via moduli of A-infinity-structures.** J.Topol.15 (2022),1058–1106、doi:10.1112/topo.12248、arXiv:1806.04345。主目標Hは公刊本文Conjecture 1.4（Gammage Conjecture 1.13の引用）であり、本研究の新予想ではない。今回は一次掲載の該当予想・既知範囲を照合した。LG模型そのものの有向HMS予想とMilnor fibreのwrapped予想を区別する。全証明の監査は未実施。
 
-**後続結果の確認範囲。** Lekili–Uedaの公刊論文 *Rabinowitz Fukaya categories as cluster categories*, C.R.Math.364 (2026),563–582、doi:10.5802/crmath.791（2026-09-16公開）の一次掲載を確認。double suspensionとnon-CY BPの範囲を参照する。主稿のLU2024は固定arXiv:2406.15915v1の題名・本文を参照するため保持した。公刊版との全番号照合、全invertible型に関する2026年までの後続研究の完全調査は未了。「一般予想に既に証明がない」と網羅的に保証していない。CloudのR0で追加調査し、既知部分を外してなお意味のある関手的強化を選ぶ。
+**後続結果の確認範囲。** Lekili–Uedaの公刊論文 *Rabinowitz Fukaya categories as cluster categories*, C.R.Math.364 (2026),563–582、doi:10.5802/crmath.791（2026-09-16公開）の一次掲載を確認。double suspensionとnon-CY BPの範囲を参照する。主稿のLU2024は固定arXiv:2406.15915v1の題名・本文を参照するため保持した。arXiv:2406.15915v2 の Conj.3.2、(3.13)、Prop.4.4 直後、Gammage–Jeffs 2210.03227v2 Thm.4.3.6 も照合。非 log-CY の BP や仮定のある補集合の結果の射程に注意する。公刊版との全番号照合、全 invertible 型に関する後続研究の完全調査は未了。
+
+## 境界充填と順像の比較に使う一次資料
+
+下記は本文の該当箇所の限定点検。識別子は特記以外 arXiv。独立担当による照合を含み、証明全体の再検証や世界初の判定を意味しない。
+
+| 論点 | 照合箇所 | 限界と本稿での扱い |
+|---|---|---|
+| stop と移送 | GPS 1809.03427v4 Thms.1.10, 1.13, 1.20, 1.28, Ex.1.30、1809.08807v3 Thm.1.1, §4.4 (4.9)、Sylvan 1908.02317v1 Prop.3.6 と証明、Thm.1.3、Seidel math/9903049v2 §2d | 曲面、microlocal stalk、隣接弧の次数。高次元の swappability や stop 除去は別途必要。 |
+| 巡回積 | Nadler 1306.0070v2 Def.2.4、Dyckerhoff–Kapranov 1306.2545v3 Ex.2.1.3, Thm.2.3.6, Prop.2.4.6、Dyckerhoff 0904.4713v5 Thm.5.8、BSW 2512.16354v1 §5.1, Prop.5.4, Thm.6.1 | 円板の全周積、行列因子化と部分充填。既知模型を使い、指定された線形式と比較。 |
+| 球面随伴 | Christ 2010.05294v3 Props.1.11, 4.5, §4.1 Exs.4.7–4.10、Anno–Logvinenko 1309.5035v2 Thm.5.1 | monad の積を落とす危険は既知。Kleisli 像を越える拡張と幾何的反例が本稿の問い。 |
+| 商と形式近傍 | Drinfeld, DG quotients §1.3、Efimov 1711.00756v1 Thms.2.14, 3.2、Gao 2409.14966v1 Prop.2.11, Thms.2.15, 1.1 | 制限 Yoneda 像と全加群を区別。負の巻きの幾何的表示では非退化性、full stop 等が必要。 |
+| 連接降下 | Gaitsgory–Rozenblyum [IV.4 A.1.2](https://people.mpim-bonn.mpg.de/gaitsgde/Book/algebroids.pdf)、Drinfeld–Gaitsgory 1108.5351v3 Thm.3.3.5、GS 1707.02959v3 Thm.7.4.1 の証明 | 閉被覆の順像と座標層の爆発。特異な境界への有界引戻しは仮定しない。 |
+| ポテンシャル | Preygel 1101.5834v1 Construction 3.1.5、Hirano 1602.04769v3 Thms.3.6, 4.2、Toda 1907.09076v4 Thm.2.3.3, Lem.2.4.7 | Hirano 4.2 には平坦性等の仮定がある。本稿では二作用素の変換と局所化を用いる。 |
+| 二変数の既知 HMS | Habermann 2101.12178v4 Thms.1–3, (3)–(4), Rem.1.2, §6、Cho–Choa–Jeong 2410.14678v1 Thms.1.3, 1.4, 1.9 | 全圏の整数次数付き同値、Auslander と局所化、商 orbifold のポテンシャルを参照。quantum cap と stop の右随伴は別。両側の個々の cup を同一の指標で比較する。 |
 
 ## 元の模型の入力（v0.1時の限定確認を保持）
 
@@ -25,7 +39,7 @@
 
 ## 調査を進める順序
 
-R0ではGammageの実際のsectorの混合性と後続研究を先に調べる。Nadler、microlocal sheaves、sectorial descent、曲率付き圏の接着の近接結果について、仮定・具体的構成を比較する。HではMaslovデータと最大対角群の指標の対応、Fでは解消・局所化・衝突の自然変換を照合する。題名検索だけで新規性を断定しない。
+三変数への適用では [未完の照合](DOUBLE_COVER.md) の各仮定、特に cup の実装と trace の不変性を調べる。球面随伴の引戻しと形式的完備化に関する既存定理との重なり、Gammage の別版と訂正、部分充填の標識に関する先行性も引き続き確認する。
 
 ## Cloudと成果水準（数学の証明入力ではない）
 

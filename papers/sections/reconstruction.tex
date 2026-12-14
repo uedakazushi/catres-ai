@@ -22,11 +22,11 @@ $x_0$への作用は$\chi/(t_1\cdots t_n)$とする。
 
 Gammageの\cite[Theorems 1.8, 5.21]{Gammage2024}は、一般の場合には
 同論文のConjecture 4.21を仮定する2周期版の結果である。
-同論文のExamples 1.10--1.11では特別な場合が無条件であり、
+同論文のExamples 1.10--1.11は特別な場合を無条件と記し、
 整数次数の問題はConjecture 1.13とAppendix Aで区別されている。
 したがって、既知の対角型を計算し直すこと、2周期同値から整数次数付き同値を
 自動的に結論することは目標の達成ではない。
-2026年12月14日に確認した一次資料のこの範囲を出発点とする。
+本稿の反例は上記の条件付き議論の入力に関わる。個々の HMS の真偽は別問題である。
 後続文献の完全な監査は未了であり、一般形の現在の未解決性を断定しない。
 
 \subsection{capが検出しない部分を含む再構成}
@@ -42,8 +42,13 @@ GammageのConjecture 4.21は、適切な圏と2周期化の規約の下で
 自然変換から得られる曲率データであり、任意のHochschild類を代入するのではない。
 同論文のLemma 4.22はcapがconservativeな場合とcup像を扱い、
 Lemma 4.24は消失するfiberの極端な場合を扱う。
-主たる難所は、内部で消滅する部分と無限遠へ失われる部分が共存する場合の、
-\emph{両者の間の射と高次積}を含む比較である。
+本稿ではまず前者の線形な式自体を検証する。随伴が球面的であれば、
+cup 像と cap 核は両方向に直交する。実際、
+$T=\operatorname{cofib}(\mathrm{cup}\,\mathrm{cap}\to1)$ が自己同値なら
+$1\to T$ は核で同型、cup 上で零なので、自然性と忠実性から
+核から cup への射は消える。逆は随伴による。
+従って両者だけを対象とする最小模型には混合積もない。
+これは全圏の生成を保証しない（補題\ref{lem:annulus}）。
 
 \begin{lemma}[随伴のmonadだけでは核を復元できない]\label{lem:monad-kernel}
 安定圏の随伴$L:\mathcal D\rightleftarrows\mathcal C:R$に対し、
@@ -66,7 +71,8 @@ $\ker(\mathrm{cap})$とcup像を知っただけで半直交分解があるとも
 
 \begin{problem}[関手的な境界充填]\label{prob:functorial-filling}
 invertible多項式のMilnor fibreに必要な局所sectorの族に対し、
-capのconservativityを仮定せず式\eqref{eq:filling-target}を証明せよ。
+capのconservativityを仮定せず、多重度ごとの高次変換を含む充填式を構成せよ。\par
+目標は第\ref{sec:descent}節の $D^L(Y,p^*W^T)$ と両側の関手の同定である。
 局所同値はcoverの交叉上で一致し、全対象の生成とcompactnessを保つことを要求する。
 さらにMaslov次数と$\Gamma$の指標を同じ局所模型で照合し、
 sectorial descentから式\eqref{eq:lu-target}を得よ。

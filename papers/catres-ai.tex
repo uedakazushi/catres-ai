@@ -32,28 +32,59 @@
 \DeclareMathOperator{\thick}{thick}
 \title{境界充填と特異点の関手的ミラー対称性}
 \author{}
-\date{2026年12月14日\quad v0.2（研究中の原稿）}
+\date{2026年12月15日\quad v0.4（研究中の原稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
-invertible多項式のMilnor fibreの整数次数付きホモロジー的ミラー対称性を、
-境界充填・圏的解消・局所化と両立する形で構成する問題を扱う。
-一般的な境界充填と関手付きHMSは未証明であり、Gammageの再構成予想における
-cap関手の核を含む接着を主要課題として定式化する。
-証明済みの準備結果として、一般指数行列の積単項式変形のトーラス臨界点、
-転置重みによる臨界値分割、三変数対角型の全12型と同変分離障害を記述する。
-これらの初等的な命題について新規性は主張しない。
-E12の一対象追加と四次の16対象追加の構想は、一般理論の具体的試験として保持する。
+境界充填を一周の自然変換から復元する式について、$z\mapsto z^r$、
+$r\ge2$ が反例を与えることを示す。失われる情報を巡回する cup 上の
+高次積で測り、多項式曲率が充填を与えるための必要十分条件を求める。
+球面随伴の全圏を、商圏と境界で表現可能な加群の圏の引戻しで表し、逆構成を与える。
+さらに座標境界の原点爆発に対する指標付き順像の押出しを証明し、
+二変数で分岐点を分ける切断の両側の関手を整数次数込みでこの図式に対応させる。
+高次元での充填と一般の関手的ミラー対称性は未解決である。
 \end{abstract}
 
 \section{Introduction}
 
-本稿の中心問題は、境界を除いて理解できるFukaya圏から、境界を埋めた圏を
-高次積と関手を含めて復元することである。任意変数のinvertible多項式について
-既存のLekili--Ueda予想を解くことと、同じ機構を圏的解消・stop除去・変形に
-適合させることを主目標とする。以下の準備命題はその主目標の解決ではない。
-カスプとBrieskorn--Phamの間のMorse束、特にE12と四次は、一般機構が保存すべき
-接着と同変性を検出する例として用いる。
+本稿で問うのは、穿孔を埋めるとき何が変わり、どのデータがその変化を決定するかである。
+\cite[Conjecture 4.21]{Gammage2024} の式には、穿孔した全圏と
+時計回り monodromy から恒等関手への自然変換 $s$ が入る。
+定理\ref{thm:failure}の例では、この変換が消えるにもかかわらず固有性が変わる。
+これは同論文の整数次数付き HMS 予想の反例ではない。
+抽象的な球面随伴では、切断から monad の積が決まらないことは既に
+Christ \cite[\S4.1, Examples 4.7--4.10]{ChristSpherical} にある。
+ここでの反例は実際の LG sector で穿孔圏も固定した式に対するものである。
+円盤の link の高次積には Nadler \cite[Definition 2.4]{NadlerCyclic}、
+巡回箙の一周と行列因子化には Dyckerhoff--Kapranov
+\cite[Example 2.1.3, Theorem 2.3.6, Proposition 2.4.6]{DK} の模型がある。
+一変数の係数と高次積の関係は \cite[Theorem 5.8]{Dyckerhoff}、
+曲面の部分充填と全周に沿う曲率は \cite[\S5.1, Proposition 5.4, Theorem 6.1]{BSW}
+とも関連する。本稿はこれらの模型の存在に先取性を主張しない。
+ここでは線形な式の適用限界を決定し、全ての巡回積を座標変換で分類して、
+局所の高次積だけからは分からない他の根の寄与まで判定する
+（定理\ref{thm:cycle}）。
+
+生成にも独立の問題がある。球面随伴では cup と cap 核の間の射が両方向に消えても、
+両者を合わせた厚閉包の外に対象が残る。定理\ref{thm:extension}は球面関手を、像の厚閉包、商圏、
+および商圏からの一つの関手を使って両方向に構成する。
+巡回型では定理\ref{thm:gluing}が
+その不足を Laurent 級数体上の関手で記述する。
+代数側では、特異空間からの引戻しの非有界性を避け、導来零点の順像で
+\cite[Lemmas 5.15, 5.17]{Gammage2024} に対応する押出しを構成する
+（定理\ref{thm:graded-descent}）。変数の追加は導来 Koszul 双対の一例であり、
+\cite[Theorem 2.3.3, Lemma 2.4.7]{TodaDT} と比較されたい。
+
+二変数の商 orbifold 上の円板ポテンシャルと monodromy による比較には
+Cho--Choa--Jeong \cite[Theorems 1.3, 1.4, 1.9]{CCJCurve} がある。
+その quantum cap と本稿の stop の右随伴とは区別する。
+二変数の整数次数付き wrapped HMS と局所化の先行結果は
+Habermann \cite[Theorems 1--3, \S6]{HabNodal} による。
+定理\ref{thm:seams}では、二つの単項式の分岐値を分ける切断を選ぶ。
+各シートの切断弧、両方の cup、これらの商を指標付きの順像と同時に照合し、
+部分充填も同じ証明で扱う。三変数への障害は第\ref{sec:power}節で調べる。
+以下に続くカスプと Brieskorn--Pham の比較は、高次元でどの接着を保つべきかを
+検討するための試験である。
 
 KeatingはカスプのMilnor fibreに特別なLefschetz fibrationを構成し、
 その有向圏、fiberのコンパクトFukaya圏、全空間のwrapped圏を、
@@ -85,6 +116,12 @@ Lekili--Uedaの結果がある\cite{LU2022,LU2024}。
 第\ref{sec:categorical}節では元の圏的解消の候補を具体的試験として定式化する。
 
 \input{sections/reconstruction}
+\input{sections/ramification}
+\input{sections/extension}
+\input{sections/gluing}
+\input{sections/descent}
+\input{sections/seams}
+\input{sections/chain}
 \input{sections/matrix-packets}
 
 \section{トーラス上のMorse束}\label{sec:packet}
@@ -389,7 +426,7 @@ smooth proper compact圏への埋込みと取り違えない。
 
 \section{残る問題}
 
-主目標は問題\ref{prob:functorial-filling}の非conservativeな境界充填と、
+主目標は問題\ref{prob:functorial-filling}の多重度を保つ高次元の境界充填と、
 式\eqref{eq:lu-target}の整数次数付き同値である。さらに、圏的解消・stop除去・
 臨界値の衝突に対する同じ比較の自然性を求める。
 一般指数行列のMorse束と転置重み、対角型12例、同変分離障害の証明は、

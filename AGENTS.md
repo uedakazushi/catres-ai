@@ -1,6 +1,6 @@
 # Research agent instructions
 
-2026-12-15 / v0.3（研究運用指示。数学原稿はv0.2を維持）
+2026-12-15 / v0.4
 
 ## Highest-priority research directive: maximize mathematical value
 
@@ -14,7 +14,7 @@ At a material change, briefly state the mathematical reason, what has been resol
 
 Read `00_research_plan.md` first, then this file, `research/RECONSTRUCTION.md`, `research/TASKS.md`, and the relevant manuscript/notes. Read applicable research-hub instructions on resumption when access is available. This repository is public. Do not import unpublished private mathematics without explicit publication permission. In particular, `catres` and `catres-ai` are distinct; the former is not an implicit dependency.
 
-The current starting target is nonconservative boundary reconstruction (R), then the existing all-invertible, all-dimensional Z-graded Lekili--Ueda conjecture (H), strengthened by functorial resolution/localization/deformation compatibility (F). Start TASKS R0 unless the value assessment above justifies revising that choice. Do not wait for the E12 reduced-centre calculation or the 12 diagonal cases before working on the general mechanism. These remain valuable independent tests, not prerequisites. A non-diagonal example is not automatically outside known results: verify the actual auxiliary LG sector and its cap kernel.
+The current starting target is nonconservative boundary reconstruction (R), then the existing all-invertible, all-dimensional Z-graded Lekili--Ueda conjecture (H), strengthened by functorial resolution/localization/deformation compatibility (F). Start TASKS R0 unless the value assessment above justifies revising that choice. Do not wait for the E12 reduced-centre calculation or the 12 diagonal cases before working on the general mechanism. These remain valuable independent tests, not prerequisites. A non-diagonal example is not automatically outside known results: verify the actual auxiliary LG sector and its cap kernel. The v3 linear filling formula already fails in ramified disks. Compute the coherent monad and the quotient functor J of the spherical extension theorem, including any objects missed by the cup and cap kernel. Check the spherical hypotheses in each concrete sector.
 
 Work as a mathematician, not merely a maintainer. Produce a theorem with proof, an explicit obstruction, or a reduction that strictly shrinks the remaining problem. Reformatting, numerical tables, and restating conjectures are not research substitutes. Reassess the strategy after a decisive obstruction. Tests do not certify HMS. Do not present the existing Lekili--Ueda or Gammage conjecture as a new conjecture of this project.
 

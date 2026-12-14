@@ -1,8 +1,8 @@
 # catres-ai — 特異点の関手的ミラー対称性
 
-2026-12-15 / 研究運用v0.3、数学原稿v0.2。公開研究プロジェクト。主要な再構成定理・HMS・圏的解消は未証明。
+2026-12-15 / v0.4。公開研究プロジェクト。高次元の幾何的充填、一般の HMS、解消・変形の自然性は未証明。
 
-**最初に [研究方針](00_research_plan.md) を読む。** 次に [AGENTS.md](AGENTS.md) と [優先課題](research/TASKS.md)。Cloud初回指示は [CLOUD_CODEX.md](CLOUD_CODEX.md)。正本はmain。
+**最初に [研究方針](00_research_plan.md) を読む。** 次に [AGENTS.md](AGENTS.md) と [優先課題](research/TASKS.md)。Cloud再開指示は [CLOUD_CODEX.md](CLOUD_CODEX.md)。正本はmain。
 
 **最優先は研究全体の数学的価値の最大化。** 以下のR/H/FとR0は野心的な出発点であり、固定目標ではない。数学的重要性、新規性、理解の深化、応用可能性、正確性、実現可能性を総合し、研究の進展・障害・反例・先行研究・より有望な着想に応じて、目標そのもの・優先順位・方法を柔軟に変更する。変更理由と元の問題の解決済み／未解決部分を整理し、有効な成果を保持する。具体的な運用は研究方針第0節とAGENTSの冒頭に従う。
 
@@ -10,11 +10,12 @@
 
 境界を除いた圏から、境界を埋めた特異点の圏を高次積と関手まで復元する。その一般原理で、**任意変数の非退化invertible多項式についてLekili–Uedaの整数次数付きMilnor HMS予想を解き、圏的解消・stop除去・変形との自然性へ進む。**
 
-現在の中心はGammageの境界充填予想における非conservativeなcap関手の核と混合射である。E12の一対象追加、四次の16対象追加、全12型は試験例として保持し、これらの個別完了を一般理論の着手条件にしない。既存予想の解決と独自の関手的強化を区別する。
+## [主原稿](papers/catres-ai.tex) の結果と未解決点
 
-## 現在あるもの
-
-[主原稿](papers/catres-ai.tex)には研究問題、一般指数行列のMorse束・転置重みによる臨界値分割の証明、三変数対角型の12例・同変分離障害を収録。chainと転置では同じ9点が9値／3値に分かれる。これら準備命題の新規性は主張しない。
+* [分岐円板](papers/sections/ramification.tex) では一周の自然変換が零でも、充填によって固有性が変わる。Gammage 2010.15570v3 の予想4.21の記載された式と補題4.22の第一主張への反例を示し、巡回高次積と多項式曲率を分類した。
+* [球面随伴](papers/sections/extension.tex) では cup の厚閉包と cap 核は両側直交し、[円環](papers/sections/gluing.tex) では両者が生成しない。全圏を商圏からの関手 J で復元する定理と、その逆構成を与えた。
+* [任意次元の代数側](papers/sections/descent.tex) で次数付き導来零点の順像図式を証明し、[二変数](papers/sections/seams.tex) の両側の cup と stop 除去を整数次数込みで比較した。二変数の全圏の HMS には Habermann の先行結果がある。
+* [高次元の消滅条件](papers/sections/chain.tex) を踏まえ、次は [三変数 chain の二重分岐](research/DOUBLE_COVER.md) の実際の高次積と J を求める。E12、四次、トーラス臨界値の分割、対角12型は独立した試験として保持する。
 
 一般再構成の障害と着手方法は [再構成ノート](research/RECONSTRUCTION.md)、原ノートの有用な幾何は [E12・四次ノート](research/NOTES.md)、既知範囲は [一次資料](research/SOURCES.md)。privateの別repo `catres` の成果を入力にしていない。
 
@@ -22,4 +23,4 @@
 
 Python 3.10以上の標準ライブラリで `make check`、従来の表は `make packets`。日本語LuaLaTeX・latexmk・BibTeXで `make paper` を実行すると `build/catres-ai.pdf` とSyncTeXを生成する。PDF・中間物・キャッシュは追跡しない。
 
-[検証状態](research/VALIDATION.md)に証明点検・計算・組版・未実施事項を分けて記す。研究運用v0.3は指示文の変更であり、数学原稿・計算コードとその到達点は変更していない。main保存とCloud環境の作成・タスク起動は別の操作である。
+[検証状態](research/VALIDATION.md)に証明点検・計算・組版・未実施事項を分けて記す。原稿は研究中であり、独立査読と先取性の確認は未了。main保存とCloud環境の作成・タスク起動は別の操作である。
