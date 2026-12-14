@@ -1,0 +1,336 @@
+\documentclass[a4paper,12pt,twoside]{amsart}
+%\usepackage{showkeys}
+
+\pagestyle{plain}
+\usepackage[cm]{fullpage}
+%\usepackage{typearea}
+%\typearea{15}
+
+%
+%---------- Macros by Kazushi Ueda ----------
+%
+
+\usepackage{mymacros,oitp}
+\usepackage[dvipdfm,%
+bookmarks=true,bookmarksnumbered=true,setpagesize=false,%
+colorlinks=true,%
+pdftitle={},%
+pdfsubject={},%
+pdfauthor={},%
+pdfkeywords={TeX; dvipdfmx; hyperref; color;},%
+colorlinks=false,%
+pagebackref]{hyperref}
+\newcommand{\alitem}[1]{&\parbox{.9 \linewidth}{#1}}
+\includecomment{comment}
+
+%
+%---------- only in this paper ----------
+%
+
+%
+%-------------------- title -------------------------
+%
+
+\title[]{}
+%\author[K.~Ueda]{Kazushi Ueda}
+%\address{
+%Graduate School of Mathematical Sciences,
+%The University of Tokyo,
+%3-8-1 Komaba,
+%Meguro-ku,
+%Tokyo,
+%153-8914,
+%Japan.}
+%\email{kazushi@ms.u-tokyo.ac.jp}
+\date{}
+
+%
+%-------------------- text stars --------------------
+%
+
+\begin{document}
+
+%\maketitle
+
+%\begin{abstract}
+
+%\end{abstract}
+
+%\section{Introduction}
+
+\section{$E_{12}$-singularity}
+
+\subsection{}
+
+The subvariety
+\begin{align}
+ Z \coloneqq \lc [x,y,z,w] \in \bfP(21,14,6,1) \relmid
+  x^2 + y^3 + z^7 + x y z w = 0 \rc
+\end{align}
+of the weighted projective space $\bfP(21,14,6,1)$
+(considered as a variety with quotient singularities)
+has a cusp singularity at $[x,y,z,w]=[0,0,0,1]$
+and three rational double points
+(an $A_1$-singularity at $[x,y,z,w]=[0,1,-1,0]$,
+an $A_2$-singularity at $[x,y,z,w]=[1,0,-1,0]$,
+and an $A_6$-singularity at $[x,y,z,w]=[1,-1,0,0]$)
+on the divisor
+$
+ X \coloneqq \lc w = 0 \rc \cong \bfP^1
+$
+at infinity.
+The cusp singularity can be resolved
+by the weighted blow-up
+\begin{align}
+ \bfP_{\bfP(21,14,6)}(\cO(1) \oplus \cO) \to \bfP(21,14,6,1), \quad
+ [x,y,z,w,v] \mapsto [xv, yv, zv, w]
+\end{align}
+of the ambient space at the cusp,
+which produces
+\begin{align}
+ \Ztilde \coloneqq \lc [x,y,z,w,v] \in \bfP_{\bfP(21,14,6)}(\cO(1) \oplus \cO)
+  \relmid v (x^2+y^3+z^7) + x y z w = 0 \rc.
+\end{align}
+The exceptional locus $D$ of the blow-up
+is defined by $v=0$,
+which gives $w \ne 0$ and $x y z = 0$,
+so that it is the union of three $\bfP^1$'s.
+The divisor $D$ is an anticanonical divisor of $\Ztilde$.
+The composition
+\begin{align}
+ \varphi \colon \Ztilde \to \bfP^2
+\end{align}
+of the projection
+\begin{align}
+ \Ztilde \to \bfP(21,14,6), \quad
+ [x,y,z,w,v] \mapsto [x,y,z]
+\end{align}
+and the isomorphism
+\begin{align}
+ \bfP(21,14,6) \simto \bfP^2, \quad
+ [x,y,z] \mapsto [x^2,y^3,z^7]
+\end{align}
+is a weighted blow-up
+of $\bfP^2$ at three points
+$[0,1,-1]$,
+$[1,0,-1]$, and
+$[1,-1,0]$.
+
+\subsection{}
+
+Let
+\begin{align}
+ \eZ \coloneqq \lc [x,y,z,w] \in \bP(21,14,6,1) \relmid
+  x^2 + y^3 + z^7 + x y z w = 0 \rc
+\end{align}
+be the substack of the weighted projective space $\bP(21,14,6,1)$
+considered as a smooth stack, and
+consider the blow-up
+\begin{align}
+\begin{CD}
+ D @>{\iota}>> \eZt \\
+ @V{\varpi}VV @VVV \\
+ p @>>> \eZ
+\end{CD}
+\end{align}
+at the cusp $p \in \eZ$.
+By gluing $\coh p$ and $\coh \eZt$
+along $\iota_* \circ \varpi^*$,
+one obtains a categorical resolution $\scrD$ of $\eZ$
+\cite{MR3439086}.
+By definition, it has a semiorthogonal decomposition
+\begin{align}
+ \scrDt = \la \coh \eZt, \coh p \ra,
+\end{align}
+where the gluing functor
+$
+ \coh p \to \coh \eZt
+$
+is given by $\iota_* \circ \varpi^*$.
+The quiver description of $\scrD$ is obtained
+from that of $\coh \eZt$ by adding one vertex.
+One can also write down the relations,
+which come from the inclusion of $\cO_D$ to $\coh \eZt$.
+
+\subsection{}
+
+Choose a full exceptional collection $(E_i)_{i=1}^{15}$
+on $\coh \eZt$
+such that $E_{15} = \cO_{\eZt}$,
+and let $\cA$ be the full subcategory of $\coh \eZt$
+consisting of $\lc E_i \rc_{i=1}^{15}$.
+Let further $\cB$ be the full subcategory of $\coh D$
+consisting of $F_i \coloneqq \iota^* E_i$
+for $i=1, \ldots, 15$.
+Then $\cA$ is a directed subcategory of $\cB$,
+and $\cB$ is a noncommutative anticanonical divisor of $\cA$.
+Now $\scrDt$ has a full exceptional collection
+$(E_i)_{i=1}^{16}$
+extending a full exceptional collection $(E_i)_{i=1}^{15}$
+of $\coh \eZt$.
+One has
+\begin{align}
+ \hom_{\scrDt}(E_i, E_{16})
+  &\simeq \hom_{\coh \eZt} (E_i, \iota_* \varpi^* \cO_p) \\
+  &\simeq \hom_{\coh \eZt} (E_i, \iota_* \cO_D) \\
+  &\simeq \hom_{\coh D} (\iota^* E_i, \cO_D) \\
+  &\simeq \hom_{\cB}(F_i, F_{15}).
+\end{align}
+This suggests that on the mirror side,
+the Milnor fiber of the $E_{12}$-singularity
+(=the triangle singularity of type $D_{2,3,7}$)
+should be obtained by adding one more vanishing cycle
+to the Lefschetz fibration
+on the Milnor fiber of the cusp singularity
+of type $T_{2,3,7}$.
+
+\subsection{}
+
+The analog of the above story
+in dimension one
+is the noncommutative resolution of the nodal rational curve
+described by a quiver with three vertices and two relations.
+This gives the relation between the Milnor fiber of
+the $A_2$-singularity
+defined by $x^2 + y^3$
+and the $A_1$-singularity
+defined by $x^2 + y^3 + xy$.
+
+\subsection{}
+
+According to \cite{MR3782425},
+the smooth stack $\eZt$
+(or the minimal resolution
+of the coarse moduli space of $\eZt$,
+which is derived-equivalent to $\eZt$)
+is mirror to the Milnor fiber of the cusp singularity defined by
+\begin{align}
+ x^2 + y^3 + z^7 + x y z,
+\end{align}
+equipped with a structure of
+a Lefschetz fibration
+with
+\begin{align}
+ \dim K(\eZt) = \dim K(\bP^2) + 2+3+7= 15
+\end{align}
+critical points.
+The stop removal corresponds
+to removing the anticanonical divisor $D$ from $\eZt$.
+A suitable surgery should produce a Lefschetz fibration
+with one more (=16) critical points
+on the Milnor fiber of $E_{12}$-singularity,
+whose Fukaya--Seidel category
+is quasi-equivalent to $\scrD$.
+The passage from $\scrD$ to $\coh \eZ$ should be mirror
+to the stop removal.
+
+\section{$x^4+y^4+z^4$}
+
+The blow-up of the ambient space
+of the quartic surface
+\begin{align}
+ Z \coloneqq \lc [x,y,z,w] \in \bfP^3 \relmid
+  x^4 + y^4 + z^4 + x y z w = 0 \rc
+\end{align}
+at the cusp $[x,y,z,w]=[0,0,0,1]$ is given by
+\begin{align}
+ \bfP_{\bfP^2}(\cO(1) \oplus \cO) \to \bfP^3, \quad
+ [x,y,z,w,v] \mapsto [xv, yv, zv, w].
+\end{align}
+The strict transform of $Z$ is given by
+\begin{align}
+ \Ztilde \coloneqq \lc [x,y,z,w,v] \in \bfP_{\bfP^2}(\cO(1) \oplus \cO)
+  \relmid v (x^4+y^4+z^4) + x y z w = 0 \rc.
+\end{align}
+The exceptional locus $D$ of the blow-up $\Ztilde \to Z$
+is defined by $v=0$,
+which gives $w \ne 0$ and $x y z = 0$,
+so that it is the union of three $\bfP^1$'s.
+The divisor $D$ is an anticanonical divisor of $\Ztilde$.
+The projection
+\begin{align}
+ \varphi \colon \Ztilde \to \bfP^2
+\end{align}
+is the blow-up
+of $\bfP^2$ at 12 points given by
+\begin{align}
+ \lc [x,y,z] \in \bfP^2 \relmid x^4+y^4+z^4=xyz=0 \rc.
+\end{align}
+
+Let
+\begin{align}
+ \eZ \coloneqq \ld Z / K \rd
+\end{align}
+be the stack quotient of $Z$
+with respect to the action of
+\begin{align}
+ K \coloneqq \lc [\diag(\alpha, \beta, \gamma, \delta)] \in \Aut \bP^3 \relmid
+  \alpha^4 = \beta^4 = \gamma^4 = \alpha \beta \gamma \delta = 1 \rc
+   \cong \lb \bmu_4 \rb^2,
+\end{align}
+and consider the blow-up
+\begin{align}
+\begin{CD}
+ \eD @>{\iota}>> \eZt \\
+ @V{\varpi}VV @VVV \\
+ p @>>> \eZ
+\end{CD}
+\end{align}
+at the cusp $p \in \eZ$.
+By gluing $\coh p$ and $\coh \eZt$
+along $\iota_* \circ \varpi^*$,
+one obtains a categorical resolution $\scrD$ of $\eZ$
+\cite{MR3439086}.
+By definition, it has a semiorthogonal decomposition
+\begin{align}
+ \scrD = \la \coh p, \coh \eZt \ra.
+\end{align}
+The quiver description of $\scrD$ is obtained
+from that of $\coh \eZt$ by adding $\dim K(p) = 16$ vertices.
+One can also write down the relations,
+which come from the inclusion of $\cO_{\eD}$ to $\coh \eZt$.
+
+According to \cite{MR3782425},
+the smooth stack $\eZt$
+(or the minimal resolution
+of the coarse moduli space of $\eZt$,
+which is derived-equivalent to $\eZt$)
+is mirror to the Milnor fiber of the cusp singularity define by
+\begin{align}
+ x^4 + y^4 + z^4 + x y z,
+\end{align}
+equipped with a structure of
+a Lefschetz fibration
+with
+\begin{align}
+ \dim K(\eZt) = \dim K(\bP^2) + 4+4+4= 15
+\end{align}
+critical points.
+The stop removal corresponds
+to removing the anticanonical divisor $\eD$ from $\eZt$.
+A suitable surgery should produce a Lefschetz fibration
+with 16 more (=31) critical points
+on the Milnor fiber of $A_3 \otimes A_3 \otimes A_3$-singularity,
+whose Fukaya--Seidel category
+is quasi-equivalent to $\scrD$.
+The passage from $\scrD$ to $\coh \eZ$ should be mirror
+to the stop removal.
+
+\bibliographystyle{amsalpha}
+\bibliography{bibs}
+
+\end{document}
+
+\noindent
+Kazushi Ueda
+
+Graduate School of Mathematical Sciences,
+The University of Tokyo,
+3-8-1 Komaba,
+Meguro-ku,
+Tokyo,
+153-8914,
+Japan.
+
+{\em e-mail address}\ : \  kazushi@ms.u-tokyo.ac.jp
+\ \vspace{0mm} \\
