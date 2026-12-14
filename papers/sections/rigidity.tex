@@ -60,29 +60,54 @@ $L_i\in\mathcal E$ を第 $i$ 成分に置いた指標零の自由階数一加�
 $O_i=\operatorname{End}(L_i)$、$\pi L_i$ は $K_i$ である。
 以下、テンソルは導来テンソルとし、環の $k$ 上のテンソルは完備化しない。
 
-\begin{lemma}\label{lem:two-sided}
-$\mathcal B$ が滑らかなら次が成り立つ。
-\begin{enumerate}
-\item $\mathcal H(\pi L_i,J-)$ は $O_i$ と $\mathcal Q$ の作用を持つ
-完全な双加群である。逆向きの $\mathcal H(J-,\pi L_i)$ も同様である。
-\item 次の合成写像のファイバーは $O_i\otimes_k O_j$ 上完全である。
-\[
- D_{ij}=\mathcal H(J-,\pi L_i)\otimes_{\mathcal Q}\mathcal H(\pi L_j,J-)
- \longrightarrow
- \mathcal H(\pi L_j,\pi L_i)/\mathcal E(L_j,L_i).
-\]
-右辺は $i=j$ なら $K_i/O_i$、他は零である。
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-$M_i(b)=\mathcal E(Fb,L_i)$、$N_j(b)=\mathcal E(L_j,Fb)$ と置く。
-各値は対応する $O$ 上完全である。
-$\mathcal B$ の対角を両側から $M_i,N_j$ でテンソルすると
-$P_{ij}=M_i\otimes_{\mathcal B}N_j$ は完全である。実際、表現可能加群の外積は
-値の外積に移る。一方を $\mathcal Q(q- ,x)$ または
-$\mathcal Q(x,q-)$ に替えても、対応する側に表現可能加群が残るので
-完全な双加群を得る。
+比較のために、Tamme \cite[Definition 14, Theorems 15, 26]{TammeExcision}
+は excisive square に付随する完全列と、Tor-unital な環スペクトルの射の下での
+加群の貼合せを証明する。以下の加群の引戻しの確認は同論文の定理26の
+単位の議論と同様である。ここではそれを対角の両変数に適用し、
+滑らかさを検出する四つの双加群を元の図式だけで計算する。
 
+\begin{theorem}[対角双加群による滑らかさの判定]\label{thm:smooth}
+一般に $\mathcal E$ を小さい冪等完備安定 dg 圏、
+$\pi:\mathcal E\to\mathcal H$ を冪等完備化を含む Verdier 局所化とする。
+任意の $J:\mathcal Q\to\mathcal H$ について
+$\mathcal B=\mathcal Q\times_{\mathcal H}\mathcal E$ が滑らかであるための
+必要十分条件は次の三条件である。
+\begin{enumerate}
+\item $\mathcal Q$ は滑らかである。
+\item 二つの混合双加群
+$\mathcal H(J-,\pi -)$ と $\mathcal H(\pi -,J-)$ は完全である。
+\item $e,e'\in\mathcal E$ に対する次の合成写像のファイバーが
+$\mathcal E$ の双加群として完全である。
+\[
+ \mathcal H(J-,\pi e)\otimes_{\mathcal Q}\mathcal H(\pi e',J-)
+ \longrightarrow
+ \operatorname{cofib}\big(\mathcal E(e',e)\to\mathcal H(\pi e',\pi e)\big).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$h=Jq\simeq\pi F$ と書く。$f_!$ を加群の係数拡大、$f^*$ を制限とする。
+任意の右 $\mathcal B$ 加群 $Y$ に対して
+\[
+ Y\simeq q^*q_!Y\times_{h^*h_!Y} F^*F_!Y.
+\]
+実際、表現可能加群では引戻し圏の射の公式である。
+各項は余極限を保ち、安定圏の有限極限も余極限と交換するので一般に従う。
+従って $Y$ が完全であることと $q_!Y,F_!Y$ がともに完全であることは同値である。
+順は係数拡大が表現可能加群を保つことから従う。
+逆は $\RHom(Y,-)$ を上の式と随伴で三つの係数拡大後の射複体の
+引戻しに書けばよい。$h_!Y$ も完全なのでフィルター付き余極限と交換する。
+
+この議論は反対圏でも、任意の補助圏を全項にテンソルしても成り立つ。
+体上で射複体のテンソルは引戻しを保つからである。
+従って対角の完全性は二変数に順に適用して、$q,F$ による
+四通りの係数拡大で検出できる。両側 $q$ のときは商の対角である。
+実際、商の射の公式において $\ker q$ を経由するテンソル項は
+係数拡大で消える。
+
+$\mathcal A=\ker\pi$ とし、$L_i,L_j$ をここでは $\mathcal E$ の任意の二対象とする。
+$M_i(b)=\mathcal E(Fb,L_i)$、$N_j(b)=\mathcal E(L_j,Fb)$ と書く。
 混合した積の一方について、次の自然な比較は同値である。
 \[
  M_i\otimes_{\mathcal B}\mathcal Q(x,q-)\longrightarrow
@@ -96,17 +121,55 @@ $x=qb$ のとき、商の射の公式より左辺は
 \]
 である。ここで一端が $\mathcal A$ のときは $F$ が射を保つことを使った。
 これは $\pi$ に関する同じ商の公式で右辺になる。
-直和因子に移れば任意の $x$ で従う。反対側も同様で、第一項を得る。
+直和因子に移れば任意の $x$ で従う。反対側も同様で、第二項の双加群を得る。
 
 $\mathcal B$ の対角から商の対角の制限への射を $M_i,N_j$ で挟むと、
-混合した積の同定により $P_{ij}\to D_{ij}$ を得る。
+混合した積の同定により $P_{ij}=M_i\otimes_{\mathcal B}N_j$ から
+$D_{ij}=\mathcal H(J-,\pi L_i)\otimes_{\mathcal Q}\mathcal H(\pi L_j,J-)$
+への射を得る。
 実際、商の対角の制限は
 $\mathcal Q(q- ,x)\otimes_{x\in\mathcal Q}\mathcal Q(x,q-)$ と書ける。
 合成で $\mathcal E(L_j,L_i)\to\mathcal H(\pi L_j,\pi L_i)$ に比較すると、
 両横射のファイバーはともに
 $\mathcal E(-,L_i)|_{\mathcal A}\otimes_{\mathcal A}
 \mathcal E(L_j,-)|_{\mathcal A}$ で、比較は恒等射である。
-従ってこの正方形は引戻しで、第二項のファイバーは $P_{ij}$ である。
+従ってこの正方形は引戻しで、第三項のファイバーは $P_{ij}$ である。
+\end{proof}
+
+\begin{lemma}\label{lem:two-sided}
+巡回型に戻り、$\mathcal B$ が滑らかであるための必要十分条件は
+$\mathcal Q$ が滑らかで次の二条件を満たすことである。
+\begin{enumerate}
+\item $\mathcal H(\pi L_i,J-)$ は $O_i$ と $\mathcal Q$ の作用を持つ
+完全な双加群である。逆向きの $\mathcal H(J-,\pi L_i)$ も同様である。
+\item 次の合成写像のファイバーは $O_i\otimes_k O_j$ 上完全である。
+\[
+ D_{ij}=\mathcal H(J-,\pi L_i)\otimes_{\mathcal Q}\mathcal H(\pi L_j,J-)
+ \longrightarrow
+ \mathcal H(\pi L_j,\pi L_i)/\mathcal E(L_j,L_i).
+\]
+右辺は $i=j$ なら $K_i/O_i$、他は零である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\mathcal E_i$ は、非自明指標の単純 $S_1,\ldots,S_{r_i-1}$、
+最後に $L_i$ をこの順で並べた有向系で厚生成される。
+実際、指標 $a$ の自由加群を $T_a$ とすると、$T_0=L_i$ で、
+$T_{a+1}\to T_a\to S_a$ により逆順に全ての自由加群が得られる。
+この分解から各 $S_a$ は例外対象で、単純間では隣への奇射だけが残り、
+$\mathcal E_i(L_i,S_a)=0$、逆向きは $O_i$ 上完全である。
+
+従って補助圏との双加群の完全性はこの各ブロックで検出できる。
+実際、表現可能加群の各ブロックへの制限は完全である。
+逆に右加群なら最後のブロックでの制限を誘導し、評価の錐を取る。
+これは最後で消え、他での完全性を保つ。次のブロックで繰り返しても、
+有向性により既に零の部分は零のままで、有限回で全て消える。
+左加群は順を逆にする。補助圏はこの操作の全段階でそのまま残せる。
+
+定理\ref{thm:smooth}の混合双加群は $S_a$ で零である。
+第三項のファイバーは片方でも $S_a$ なら $\mathcal E$ の射複体そのものとなり、
+該当ブロック上完全である。残る指標零の自由階数一のブロックでの条件がちょうど
+ここでの二条件である。
 \end{proof}
 
 \subsection{対角上の主要部と次元の強制}
@@ -337,3 +400,104 @@ $m=2$ から帰納して主張を得る。
 
 この条件は自己射代数についてのものであり、周囲の対象との双対性まで要する
 球面対象の条件を結論してはいない。
+
+\subsection{滑らかで固有な係数圏を持つ場合}
+
+同じ欠点に複数の成分を貼れる条件は、係数圏を入れると変化する。
+テンソル積には安定包と冪等完備化を施す。
+
+\begin{theorem}[係数圏を持つ巡回拡張の分類]\label{thm:coefficients}
+$X=\operatorname{Spec}R$ を定理\ref{thm:rigidity}と同じとし、
+$\mathcal T$ を滑らかで固有な二周期 dg 圏とする。
+$\mathcal Q=\Perf_2(X)\otimes_k\mathcal T$ とし、同じ巡回型の
+$\mathcal E,\mathcal H$ と関手 $J$ を用いる。
+全圏が滑らかであるための必要十分条件は、$X$ が曲線であり、
+次の形の表示を持つことである。
+\[
+ J_i(M\otimes T)\simeq
+ (M\otimes_R K_i)\otimes_k W_i(T).
+\]
+ここで $R\to K_i$ は定理\ref{thm:rigidity}の欠点 $p_i$ での
+一重の Laurent 展開、$W_i$ は $\mathcal T$ の完全な共変加群の圏の
+例外対象である。表示は外積上の双関手の同型とする。
+同一点を何度使ってもよいが、その点に対応する異なる添字の
+$W_i,W_j$ は両側直交しなければならない。
+\end{theorem}
+
+\begin{proof}
+まず例外対象の係数降下を確認する。体拡大 $K/k$ に対し
+$\mathcal T_K$ 上の完全な共変加群 $W$ が例外的なら、
+$k$ 上の例外対象の係数拡大である。実際、有限 twisted complex と
+冪等射、その冪等性のホモトピーに現れる係数は有限個なので、
+有限生成整域 $A\subset K$ 上の完全加群 $W_A$ に降下する。
+完全加群間の相対 Hom は $A$ 上完全で任意の導来基底変換と交換する。
+表現可能加群での固有性と有限構成から従う。
+$A$ を局所化して滑らかとし、$A\to\RHom(W_A,W_A)$ を同型にしてよい。
+実際、錐の有限生成コホモロジーは一般点で消える。
+
+$k$ 有理閉点 $x$ を取り $W_x$ をそのファイバーとする。
+$\RHom((W_x)_A,W_A)$ は $x$ で偶一次元だけを持つので、
+恒等射は $x$ の近傍に持ち上がる。詳しくは、正則局所環上の完全な二周期複体を
+有限自由模型にして単元成分を消去すると、剰余体上の次数別次元が残る自由階数になる。
+有限自由模型は、有限生成コホモロジーに自由加群から全射し、その錐で
+シジジーへ移る操作を繰り返して得る。有限大域次元により停止し、
+最後の射影コホモロジーはサイクルに持ち上がる。
+従って局所環上で持ち上げた射を分母を払って開近傍上に取れる。
+その錐の自己 Hom は $x$ で零であり、同じ議論から近傍で零になる。
+一般点を経て $K$ に移せば降下を得る。
+
+次に全圏が滑らかと仮定する。各 $i$ で $K=K_i$ とし、
+$V=J_i$ を $S=K\otimes_k R$ と $\mathcal T$ の作用を持つ共変加群とする。
+命題\ref{prop:arcs}から商は固有でなく、$n=\dim X>0$ である。
+偶自己射環が $K$ なので、再び $S$ は導来圏で一点 $p:S\to K$ を通じて作用する。
+各値のコホモロジーの台から $p$ で局所化してよい。
+パラメータの Koszul 複体を施す議論により、$V$ は
+剰余体上の $\mathcal T_K$ 加群 $W'$ を $p$ で制限した $p_*W'$ の直和因子である。
+$W'$ は各対象で完全だから、$\mathcal T$ の滑らかさによる対角の有限表示から
+完全加群である。
+
+この直和因子自身を $p_*W$ の形に取れる。実際、積込みで
+\[
+ \operatorname{Ext}^*(p_*W',p_*W')
+ \simeq \bigwedge\nolimits^* K^n\otimes_K
+             \operatorname{Ext}^*_{\mathcal T_K}(W',W')
+\]
+である。両次数を偶奇にまとめ、外積の生成元はパラメータに双対な基底とする。
+これは剰余体の Koszul 分解と $W'$ の完全性による外積公式である。
+外積次数正の項を落とした冪等射を $e_0$ とすると、
+元の冪等射 $e$ との差は冪零イデアルに入る。
+$ee_0+(1-e)(1-e_0)$ は $1$ とこのイデアルの元との和で、
+$e_0$ を $e$ へ共役する。$e_0$ を $W'$ から切り出せばよい。
+従って自己射の全次元は $2^n\dim_K\operatorname{Ext}^*(W,W)=2$。
+$n=1$ かつ $W$ は例外的となる。上の降下で $W=(W_i)_K$ と書ける。
+
+$W_i$ が消えない $T$ を選ぶと、混合双加群をこの $T$ で評価しても
+$O_i\otimes_k R$ 上完全である。これは $\mathcal T$ の固有性による。
+従って $R\to K_i$ は像を $O_i$ 内に持てない。
+この写像は曲線の欠点での正の位数の展開である。
+位数が $m>1$ なら局所座標を $z_i^m$ に取り、$m$ 乗根による非自明な回転と
+恒等写像を命題\ref{prop:arcs}の二埋込みに使う。
+二加群は同じになるから直交性に反する。
+二成分が同一点を使う場合は完備体を同一視し、同命題と先の外積公式を使えば
+対応する例外対象が両側直交することが分かる。
+
+逆にこの形の関手を与える。$\mathcal Q$ の滑らかさは対角の外積から従う。
+補題\ref{lem:two-sided}の混合双加群は曲線の場合のものと $W_i$ または
+その体上の双対との外積なので完全である。ここで曲線だけの完全性には
+定理\ref{thm:rigidity}を一点の充填に適用した。
+$W_i$ の双対の完全性には $\mathcal T$ の固有性と滑らかさを使う。
+同じく $D_{ij}$ は曲線だけのテンソルと
+$W_i^\vee\otimes_{\mathcal T}W_j$ の外積である。
+後者は $\RHom_{\mathcal T}(W_j,W_i)$ の双対で、
+$i=j$ では評価により $k$ と同型となる（双対写像は単位である）。
+従って対角では一点の充填の判定に帰着する。
+$i\ne j$ で同じ点ならこの因子が零となり、異なる点なら曲線だけの二点の
+充填の完全性とこの因子の有限性が使える。
+補題\ref{lem:two-sided}の全条件が従う。
+\end{proof}
+
+例えば $\mathcal T$ が偶奇両次数で有限な射を持ち、非零で、
+全ての対象に対し Serre 関手が奇シフトとなる滑らかで固有な圏なら、
+例外対象がないので滑らかな全圏を与えるこの型の充填は存在しない。
+反対に直交する例外対象が二つあれば同じ欠点に二成分を付加できる。
+この判定には商圏の内部での射と、その合成が使われている。
