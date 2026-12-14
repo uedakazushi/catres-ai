@@ -14,6 +14,7 @@
 \newtheorem{definition}[theorem]{定義}
 \newtheorem{conjecture}[theorem]{予想}
 \newtheorem{problem}[theorem]{問題}
+\newtheorem{example}[theorem]{例}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
@@ -29,29 +30,30 @@
 \DeclareMathOperator{\lcm}{lcm}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\thick}{thick}
-\title{カスプ変形のMorse束と圏的手術の問題}
+\title{境界充填と特異点の関手的ミラー対称性}
 \author{}
-\date{2026年12月14日\quad v0.1（研究中の原稿）}
+\date{2026年12月14日\quad v0.2（研究中の原稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
-三変数Brieskorn--Pham多項式に積単項式を加えた変形について、
-原点外の臨界点を有限対角群のtorsorとして記述する。
-臨界値ごとの束、次数差が1の全12型、および対称性を保った臨界値分離の障害を、
-初等的に証明する。これらの準備命題について新規性を主張しない。
-その上で、Morse束を残余gerbeの表現圏と接着関手まで対応させ、
-カスプのLefschetz模型から圏的解消を構成する問題を定式化する。
-E12と四次の場合を統一する関手付き手術、全空間のWeinstein同定、
-解消関手とstop除去の可換性は未証明である。
+invertible多項式のMilnor fibreの整数次数付きホモロジー的ミラー対称性を、
+境界充填・圏的解消・局所化と両立する形で構成する問題を扱う。
+一般的な境界充填と関手付きHMSは未証明であり、Gammageの再構成予想における
+cap関手の核を含む接着を主要課題として定式化する。
+証明済みの準備結果として、一般指数行列の積単項式変形のトーラス臨界点、
+転置重みによる臨界値分割、三変数対角型の全12型と同変分離障害を記述する。
+これらの初等的な命題について新規性は主張しない。
+E12の一対象追加と四次の16対象追加の構想は、一般理論の具体的試験として保持する。
 \end{abstract}
 
 \section{Introduction}
 
-カスプ特異点とBrieskorn--Pham特異点の間の変形には、原点の近傍から離れた
-有限個のMorse臨界点が現れる。本稿が目指すのは、これらの点の個数だけではなく、
-その対称性と境界への接着を使って、圏的解消に必要な追加成分を理解することである。
-とくに$(p,q,r)=(2,3,7)$での一対象の追加と、$(4,4,4)$での16対象の追加を、
-一つの関手付き構成で説明したい。
+本稿の中心問題は、境界を除いて理解できるFukaya圏から、境界を埋めた圏を
+高次積と関手を含めて復元することである。任意変数のinvertible多項式について
+既存のLekili--Ueda予想を解くことと、同じ機構を圏的解消・stop除去・変形に
+適合させることを主目標とする。以下の準備命題はその主目標の解決ではない。
+カスプとBrieskorn--Phamの間のMorse束、特にE12と四次は、一般機構が保存すべき
+接着と同変性を検出する例として用いる。
 
 KeatingはカスプのMilnor fibreに特別なLefschetz fibrationを構成し、
 その有向圏、fiberのコンパクトFukaya圏、全空間のwrapped圏を、
@@ -77,8 +79,13 @@ Lekili--Uedaの結果がある\cite{LU2022,LU2024}。
 \emph{標識付き接着と局所化の自然性}である。
 この比較に最も近い先行結果の網羅的調査は継続中である。
 
-第\ref{sec:packet}節から第\ref{sec:obstruction}節は準備命題とその証明である。
-第\ref{sec:categorical}節の圏的主張は問題と予想であり、準備命題の系ではない。
+第\ref{sec:reconstruction}節は既知予想との比較と一般的な研究問題、
+第\ref{sec:matrix-packets}節は非対角型の準備命題である。
+第\ref{sec:packet}節から第\ref{sec:obstruction}節の対角型の証明を保持し、
+第\ref{sec:categorical}節では元の圏的解消の候補を具体的試験として定式化する。
+
+\input{sections/reconstruction}
+\input{sections/matrix-packets}
 
 \section{トーラス上のMorse束}\label{sec:packet}
 
@@ -382,12 +389,13 @@ smooth proper compact圏への埋込みと取り違えない。
 
 \section{残る問題}
 
-本稿で証明したのはMorse束の初等的な構造と同変な値分離の障害である。
-主要な未解決点は、reduced centreの妥当性、
-境界を保つ接着双加群の比較、実際のWeinstein手術、局所化の自然性である。
-次数差$h>1$では式\eqref{eq:extension}が複数の臨界値を区別するため、
-$\mu_h$のmonodromyを含む拡張が考えられる。しかし、その一般化の前に
-E12と四次の写像レベルの問題を解くことが必要である。
+主目標は問題\ref{prob:functorial-filling}の非conservativeな境界充填と、
+式\eqref{eq:lu-target}の整数次数付き同値である。さらに、圏的解消・stop除去・
+臨界値の衝突に対する同じ比較の自然性を求める。
+一般指数行列のMorse束と転置重み、対角型12例、同変分離障害の証明は、
+これらの主目標とは別の準備結果である。
+E12のreduced centreの妥当性と四次の同変接着は引き続き未解決だが、
+これらを一般再構成の研究開始の前提とはしない。
 
 \begingroup
 \small

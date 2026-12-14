@@ -1,27 +1,27 @@
-# Cloud Codexで研究を開始する
+# Cloud Codexで境界再構成を研究する
 
-2026-12-14 / v0.1。リポジトリを整えることとCloudタスクを実際に起動することは別である。
+2026-12-14 / v0.2。リポジトリ整備とCloudタスクの起動は別の操作である。
 
 ## 環境
 
-Codex Cloudの環境に`uedakazushi/catres-ai`を追加し、mainから開始する。hub更新も行う環境では`uedakazushi/research-hub`への必要な権限を別に設定する。privateの`catres`はこの環境の研究入力に追加しない。公開範囲を変えない。
+`uedakazushi/catres-ai`のmainを使う。hub更新には`uedakazushi/research-hub`への必要な権限を別に設定する。privateの`catres`を研究入力に追加しない。公開範囲を変更しない。
 
-必須はGit、Python 3.10以上、make。検算にpip依存はない。セットアップの検査コマンドは `python3 --version && make check`。論文組版にはlatexmk、BibTeX、LuaLaTeX、LuaTeX-ja、日本語フォントが必要。Debian/Ubuntu系でパッケージ管理を使える環境なら`latexmk texlive-luatex texlive-lang-japanese texlive-latex-extra`を導入する。巨大なCAS・Leanを最初から導入しない。必要性のある具体的証明が生じたときに依存を追加する。
+必須はGit、Python 3.10以上、make。検算にpip依存はない。検査は`python3 --version && make check`。組版にはlatexmk、BibTeX、LuaLaTeX、LuaTeX-ja、日本語フォントが必要。Debian/Ubuntuで管理権限がある場合の候補は`latexmk texlive-luatex texlive-lang-japanese texlive-latex-extra`。CAS・Leanは具体的な数学的必要が生じてから加える。
 
-セットアップ後に`make check`と`make paper`をテストし、環境をpublishする。ネットワークは一次文献とGitHub保存に必要な範囲で許可し、秘密情報をrepoやログへ保存しない。作成権限・publish・ネットワーク・GitHub接続はアカウント設定による。権限不足を数学の失敗と報告しない。
+セットアップ後に`make check`と`make paper`を実行し、利用するCloud環境を確定する。作成・publish・ネットワーク・GitHub接続はアカウント設定に従う。一次文献と保存に必要なネットワークだけを許可し、秘密情報をrepoやログへ保存しない。別taskは未コミット変更を引き継ぐ前提にしない。
 
 ## 最初のタスクに渡す指示
 
-> mainの00_research_plan.md、AGENTS.md、research/NOTES.md、research/TASKS.mdと主稿を読んで、T1のためのG0を研究してください。E12のweighted blow-upを明示的chartで定義し、元の極大idealの引戻し、scheme-theoretic exceptional fibre Tとreduced D、KLの写像 I_p→Rf_*I_T を計算してください。一頂点接着による圏的解消を証明するか、具体的な障害と必要な修正centreを証明してください。関手の向き・shift・compact/Indの違いを固定してください。計画や数値表を増やすだけで終えず、証明可能な新しい数学的判断を出してください。既知結果との違いを一次資料で確認し、未解決箇所を正確に限定してください。可能なら別workerに反証と符号の監査を依頼してください。成果は主稿・ノート・方針へ統合しmake checkと必要な組版を行い、通常コミットでmainへ保存してください。他の変更を保持し、force pushとActionsは禁止です。その後、最新のresearch-hubのcatres-ai項目を更新し、研究保存とhub更新の成否を別々に報告してください。
+> mainの00_research_plan.md、AGENTS.md、research/RECONSTRUCTION.md、research/TASKS.mdと主稿の一般再構成節を読んで、R0から研究してください。最終目標は任意変数の全非退化invertible多項式に対する整数次数付きLekili--Ueda予想と、解消・stop除去・変形に関する関手的強化です。E12の一頂点接着の完成を待たず、Gammage arXiv:2010.15570v3のConjecture 4.21で残る非conservative capの混合部分に着手してください。まず原典のV_L、穿孔sector、cap、cup、sを具体化し、chain型x²y+y³z+z⁷等でcup像とcap核が本当に共存するかを判定してください。この例が既知の極端例に帰着すれば、その判定を証明して別の混合例を選んでください。存在する場合は両部分間の射と高次積を含む生成模型を構成し、曲率変形とsectorial接着の比較を証明してください。単なる条件付き貼合せ定理や数値一致で終えず、幾何的仮定の一つを実際に閉じるか、明示的な障害と修正を得てください。トーラス臨界点を補助LG模型の臨界点と混同せず、2周期化と整数次数、compact/Indと有限群を区別してください。後続文献を一次資料で確認して既知部分を切り分けてください。可能なら別workerに反証と関手の向きの監査を依頼してください。成果を原稿・ノート・方針へ統合し、make checkと必要な組版を行い、通常コミットでmainへ保存してください。他の変更を保持し、force pushとActionsは禁止です。続いて最新research-hubの専用項目を更新し、研究保存・hub更新・実行した検証を分けて報告してください。
 
-## 継続の運転規則
+## 分担と継続
 
-統合担当は常に一人。独立workerが使えるならG0/A0/R1を分担し、重複ファイルを同時に編集しない。別workerがなければ独立監査済みと装わない。各taskは一つの明確な数学的ゲートを進めるが、解決に必要な隣接課題へ自律的に移ってよい。研究ノートを作業日誌にしない。
+統合担当は一人。独立workerが使える場合は、R＝幾何的再構成、H＝Maslov/指標・生成、F＝関手・変形適合性、監査＝反証・先行性を分担する。最初から全員が巨大な一般定理を無関係に書かず、同じ局所模型と規約を共有する。workerがなければ独立監査済みと装わない。
 
-各節目に「何を証明したか、仮定、依存、どの証明を点検したか、何を計算したか、未解決の最小部分」を現行資料へ反映する。既存の数学を削って短くすることや、条件付き結論を無条件に書き換えることは禁止。別taskは未コミット作業を引き継がないため、切りのよいところでcommitする。
+E12のG0/G1、四次の同変性と元の12型は重要な試験として並行してよいが、一般理論を停止させる前提にしない。有限計算は具体的な証明義務と接続する。数値上限を上げるだけの継続は禁止。
 
-主要な成果が出たら、元の目標を読まずに証明の穴を探すadversarial reviewを別taskで行う。主張が崩れたら、依存する要約・方針・hubを訂正する。人間の最終精読と公表判断をCloudの成功表示で代替しない。
+各節目で証明内容・仮定・依存・監査範囲・計算・未解決の最小部分を現行資料へ置く。大きい定理が出たら別taskで反証的レビューを行い、崩れた主張は本文・方針・hubを訂正する。人間の最終精読・公表判断をCloudの成功表示で代替しない。
 
-## 認めない終了条件
+## 終了と呼ばないもの
 
-既知のHMSの再記述、12型の再列挙、Euler数一致、実装のPASS、未証明の関手を仮定した条件付き図式だけではT1/T2の完成にしない。正しい反例と修正定理は成果であるが、反例が一つの構成を否定する範囲と全ての構成を否定する範囲を区別する。
+既知HMSの再記述、12型の再列挙、Euler数一致、テストPASS、単なる2周期同値、未証明の混合接着を仮定した図式だけではR/H/Fの完成ではない。既存予想の完全な証明、またはその適用を実際に変える反例・修正定理を目指す。反例は否定する範囲を厳密に限定する。

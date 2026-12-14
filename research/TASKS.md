@@ -1,25 +1,31 @@
-# 現行課題 — 結論を出すためのゲート
+# 現行課題 — 一般再構成を先に攻める
 
-2026-12-14 / v0.1。全ゲート未完。現在の主担当は **G0**。詳細証明は主稿、探索上の知識はNOTESに統合する。この表は作業ログではない。
+2026-12-14 / v0.2。R/H/Fは研究方針の目標。現在の第一課題はR0であり、旧G0の完了待ちにしない。
 
-| ID | 具体的な操作 | 完了の判定 | 依存 |
-|---|---|---|---|
-| G0 | E12のweighted charts、元の極大idealの引戻し、reduced Dとscheme fibre Tを計算。`I_p→Rf_*I_T` と必要なcohomologyを評価する。KLの適用対象とstack版の降下を確認。 | 一頂点模型を正当化する補題の完全証明、または明示した非零coneと修正centre。単なる引用やK0一致は不可。 | KL Def.6.1, Prop.6.5, Thm.6.8 |
-| A0 | `f_λ=x^p+y^q+z^r+λxyz` のMorse束をMilnor ball内で追い、三次元LGモデルと曲面上のLFを区別する。四次の同変な値分離不能を踏まえblockの実幾何を描く。 | 候補手術のattaching locus、grading、exactness、水平境界と全空間の記述、または具体的障害。 | 主稿のpacket命題、Keating Prop.2.2 |
-| G1 | 正しい解消上に旧15対象を選び、Dへの導来制限と追加対象とのRHomをdg双加群として計算する。四次では各指標を標識する。 | 射の複体・微分・左右作用・高次積またはformalityの証明。 | G0 |
-| A1 | E12でKeatingの三穿孔トーラスの標識付きLFから実際の追加cycle/handleを構成し、総空間をBP Milnor fibreと同定する。 | 停止条件・boundary・Weinstein同値の証明と、G1に対応する全接着加群。 | A0, G1 |
-| F1 | 境界関手を保つMorita同値と、解消関手に対応するstop除去を構成。商の全核を生成関手の像として同定する。 | functor/natural transformationレベルの可換図式、単位と生成、compact/Indの正確な範囲。 | G1,A1,GPS |
-| U1 | 四次16点と残り10型を共通のG-equivariant/braided構成へ延長。正しいstackとKeatingのYの対応を各型で確認。 | 全12型を覆う仮定のない構造定理、または成立域と失敗域の判定。表だけでは不可。 | F1、四次G0/A0 |
-| R1 | 文献上の最も近い定理に主張を照合し、別workerが反証・符号・graded比較・局所化を監査する。 | 独立に再現できる証明、引用、最小証明書、公表に適した原稿。 | 各ゲートごとに並行 |
+## R0：cap核を含む局所充填の最初の無条件定理
 
-## 最初の一回で求める成果
+入力：Gammage 2010.15570v3 §4.3、特に4.21–4.24、§5の局所比較。主稿の問題functorial-fillingとRECONSTRUCTION。
 
-G0で、E12の局所式からscheme-theoretic fibreとreduced Dの差を明示し、必要なderived ideal comparisonを一つの具体的複体へ落とす。可能ならその場で是非を証明する。できなければ未計算の写像・cohomology群を正確に残す。既存のpacket表の再計算だけで終えない。
+操作：穿孔した全圏、cupの厚閉包、capの核を区別して比較関手の定義域を固定する。候補W=x²y+y³z+z⁷のMilnor fibreと論文の補助LG写像の座標境界を層別化し、核とcup像が両方非零かを先に判定する。候補が既知の場合へ還元されるなら別のchain/loopへ移る。W+λxyzの臨界点計算をこの補助LG写像の計算と取り違えない。
 
-## 分岐と停止条件
+求める成果：実際のsectorにおける混合射のA∞比較と生成を伴う無条件局所定理、または幾何学的な反例と必要な修正条件。抽象直和の例・monadの式・rank一致だけでは完了しない。両成分間の射が消えるか、どの写像で生成されるかを具体的に証明する。
 
-G0で原ノートのcentreが不適切なら、厚化・別の重み付きideal・Auslander blockの必要性を調べる。修正後の追加rankとMorse束rankが違えば数を合わせるために不要なexceptional summandを加えず、最小モデル間の変異・縮約または不可能性を証明する。
+## R1：局所計算法から任意次元へ
 
-A0/A1で値の分離が同変性を壊す場合、(i) blockを保つモデル、(ii)非同変模型からのcoherent群作用の回復、の二経路を比較する。「一般摂動でよい」で同変性を済ませない。
+R0と並行して、monomial boundaryのstrataとその交叉を使うsectorial coverを設計する。局所比較が二重交叉で一致すること、三重交叉での合成整合性、核の全対象の生成、compactnessを別々に証明する。chain/loop長や変数数に帰納可能な命題へ整理する。既知GPSの適用に必要な幾何学的仮定を証明せず「descentで従う」と済ませない。
 
-F1で標的がDbCoh(Z)でなく別の商だと判明したら、実際の標的と元の予想との差を主稿に明記する。compact Fukaya、wrapped Fukaya、Rabinowitz quotientを交換しない。h>1や高次元への拡張は核心の代用品にしない。
+## H：整数次数と全invertibleのHMS
+
+入力：LU2022 Conj.1.4、Gammage Conj.1.13とAppendix A。Rから大域比較を作り、Maslov trivialization・Γの指標・x0の作用・有限群の降下を同時に追う。全Fermat/chain/loopと直和を被覆する論理を証明する。2周期化の成功をZ次数の成功と報告しない。後続文献で既に閉じた部分は再証明を主成果にせず、関手的な差分へ集中する。
+
+## F：解消・局所化・変形を保つ比較
+
+正の次数差の範囲で特異CY compactificationと滑らかな圏的解消を構成し、同じHMSでstop除去と解消射の全核を同定する。次に臨界値衝突と二つの充填順序を比較し、二つの合成の自然同型・三重整合性を求める。parameterとbase changeは具体的な有限次元族から始める。全半普遍変形を最初から仮定しない。
+
+## G0/G1/A0/A1：元の例の試験（独立に継続）
+
+G0：E12のweighted charts、極大idealの引戻し、scheme-theoretic Tとreduced D、KLのI_S→Rf_*I_Tを計算しreduced centreを判定。G1：正しいcentreから全接着双加群を導出。A0：四次の同値臨界値をblockとして扱うか、非同変morsification後のcoherent群作用を構成。A1：実際の16-thimble/31-thimble全空間とstopを同定。失敗時は必要な修正を明示する。この一組を全研究の直列ボトルネックにしない。
+
+## 並行監査と終了基準
+
+統合担当一人、可能ならRの一般証明・非Fermat模型・反証と次数・元の解消例を分担する。独立workerなしに独立監査済みとしない。各節目に主張・仮定・依存・証明の所在・検証状態を現行資料へ統合。一般機構に寄与しない追加列挙、整理だけのtask、条件付き言い換えだけの完了を避ける。新しい無条件部分定理は独立公表できる形にし、全計画の完了待ちにしない。

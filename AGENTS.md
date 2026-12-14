@@ -1,31 +1,35 @@
 # Research agent instructions
 
-2026-12-14 / v0.1
+2026-12-14 / v0.2
 
 ## Read and act
 
-Read `00_research_plan.md` first, then this file, `research/NOTES.md`, `research/TASKS.md`, and the relevant part of `papers/catres-ai.tex`. Read the applicable instructions in `uedakazushi/research-hub` on resumption when access is available. This repository is public. Do not read/import unpublished private-repository mathematics as input without explicit permission to publish it. In particular, `catres` and `catres-ai` are distinct; the former is not an implicit dependency.
+Read `00_research_plan.md` first, then this file, `research/RECONSTRUCTION.md`, `research/TASKS.md`, and the relevant manuscript/notes. Read applicable research-hub instructions on resumption when access is available. This repository is public. Do not import unpublished private mathematics without explicit publication permission. In particular, `catres` and `catres-ai` are distinct; the former is not an implicit dependency.
 
-Work as a mathematician, not merely as a repository maintainer. Attack the highest-value open gate in TASKS. Produce a theorem with proof, an explicit counterexample/obstruction, or a precise reduction with a strictly smaller remaining problem. Reformatting, adding numerical cases, and restating a conjecture are not substitutes for research. Reassess the strategy when a decisive obstruction is found. Do not claim success because a test suite passes.
+The central target is nonconservative boundary reconstruction (R), then the existing all-invertible, all-dimensional Z-graded Lekili--Ueda conjecture (H), strengthened by functorial resolution/localization/deformation compatibility (F). Start TASKS R0. Do not wait for the E12 reduced-centre calculation or the 12 diagonal cases before working on the general mechanism. These remain valuable independent tests, not prerequisites. A non-diagonal example is not automatically outside known results: verify the actual auxiliary LG sector and its cap kernel.
+
+Work as a mathematician, not merely a maintainer. Produce a theorem with proof, an explicit obstruction, or a reduction that strictly shrinks the remaining problem. Reformatting, numerical tables, and restating conjectures are not research substitutes. Reassess the strategy after a decisive obstruction. Tests do not certify HMS. Do not present the existing Lekili--Ueda or Gammage conjecture as a new conjecture of this project.
 
 ## Mathematical controls
 
-Distinguish proved, conditional, incomplete, conjectural, and computational statements. State the base field, enhancements, gradings, compactness, marking, group action, and closure convention. Check all higher products or prove why they vanish. Keep `Perf`, bounded coherent, wrapped, compact, directed, and Rabinowitz categories distinct. A rank computation does not prove a functor, a kernel description, or Weinstein equivalence. A polynomial on C^3 is not the Lefschetz fibration on its complex-surface fibre. A critical-point G-torsor is not canonically the character set of G.
+Distinguish proved, conditional, incomplete, conjectural, and computational statements. State field, enhancements, gradings, compactness, marking, group action, and closure conventions. Check higher products or prove why they vanish. Keep Perf, bounded coherent, wrapped, compact, directed and Rabinowitz categories distinct. Two-periodic equivalence does not automatically lift to Z-gradings. A monad does not recover a nonconservative adjunction's kernel. Knowing the kernel and cup image does not imply an orthogonal or semiorthogonal decomposition; mixed morphisms and generation must be proved.
 
-Verify primary literature with theorem numbers and hypotheses; record limitations in SOURCES. No invented citations. Existing theorems and elementary recalculations are not new results. For a major result, obtain a separate adversarial proof review when the environment offers a separate worker; otherwise report that independent review was unavailable. Do not simulate another reviewer or claim a human/Lean check.
+A rank computation proves neither a functor nor a kernel nor a Weinstein equivalence. A polynomial on C^n is not the auxiliary Lefschetz fibration on its fibre. The matrix-packet proposition concerns only torus critical points, not all critical points or local Milnor numbers. Primal and transpose weights must not be interchanged. A critical-point torsor is not canonically a character set.
+
+Verify primary sources with theorem numbers and hypotheses; record limitations in SOURCES. No invented citations, novelty claims, or independent reviews. Obtain a separate adversarial review when a separate worker is actually available; otherwise report its absence. Do not simulate human or Lean validation.
 
 ## Current artifacts and build
 
-The main publication manuscript MUST be `papers/catres-ai.tex`, in Japanese LuaLaTeX, with actual mathematical text and an empty author field until authorship is settled. Notes are current knowledge, not chronological logs. Update the existing text, not endless appendices. Preserve useful valid proofs, counterexamples, and reproducible input when reorganizing. Consult research-hub's paper template, papers/README, .latexmkrc and .vscode configuration when changing the build.
+The main publication manuscript is `papers/catres-ai.tex`, Japanese LuaLaTeX with actual mathematical text and an empty author field until authorship is settled. Fragments live in papers/sections with correct root directives. Notes are current knowledge, not chronological logs. Integrate results into the right section, preserving valid proofs, counterexamples and reproducible inputs. Consult research-hub's paper template, papers/README, .latexmkrc and .vscode configuration when changing build settings.
 
-Run `make check`; run `make paper` for manuscript changes if TeX is installed. Inspect references, citations, overfull boxes and rendered PDF pages. Keep exact certificates, not regenerable large outputs. Do not add CI or GitHub Actions, secrets, dependency caches, old bundles, logs, or tracked PDFs. Keep the project self-contained from main.
+Run `make check`; run `make paper` for manuscript changes when TeX is installed. Inspect references, citations, overfull boxes and rendered pages. Preserve exact certificates, not regenerable large outputs. Do not add CI/Actions, secrets, caches, old bundles, logs or tracked PDFs. Main must suffice to restart.
 
 ## Saving and coordination
 
-Normal commits and pushes to main are authorized without further approval, subject to actual branch permissions. Never force push, rewrite history, discard another worker's changes, or change repository visibility. Re-read remote main before integration. Use separate worktrees/branches for concurrent workers and integrate only reviewed, nonconflicting changes; there is one integration owner per task. If branch protection prevents main updates, preserve the branch/commit and report the exact limitation rather than bypassing it.
+Normal commits and pushes to main are authorized without further approval, subject to actual permissions. Never force push, rewrite history, discard others' changes or change visibility. Re-read remote main before integration. Use separate worktrees/branches for parallel workers and one integration owner. If branch protection blocks main, preserve the work and report the limitation rather than bypassing it.
 
-Save at meaningful research boundaries (during long work roughly every 15–30 minutes), not just at task termination. GitHub main is canonical. Do not routinely duplicate to Library or make ZIPs. Library is only an authorized emergency fallback when push fails or separately requested; never delete existing Library files without an explicit request.
+Save at meaningful research boundaries, during long tasks roughly every 15--30 minutes. GitHub main is canonical. No routine Library duplication or ZIP; Library is an emergency fallback when push fails or explicitly requested. Never delete existing Library files without permission.
 
-After saving this repo, read the latest research-hub and update its catres-ai overview/entry: result status, core obstacle, next step, dependencies, canonical restart path and actual verification date. Do not change the private catres entry or other projects. Preserve parallel hub changes and use normal commits on main. Target-repo save and hub update must be checked and reported separately. If the hub is inaccessible, record the pending summary in the final response; do not claim it was updated.
+After saving this repo, read the latest research-hub and update `research-groups/catres-ai.md`: results/status, obstacle, next step, dependencies, restart path and actual verification date. Preserve other projects and concurrent edits. Do not change the private catres entry. Check and report target save and hub update separately. If the hub is inaccessible, report the pending summary.
 
-A Cloud task must leave committed mathematical state, not rely on chat memory or an uncommitted VM. Never claim a Cloud run or environment deployment merely from writing this file.
+A Cloud task must leave committed mathematical state, not depend on chat memory or an uncommitted VM. Writing instructions does not create/publish an environment or start a Cloud run.

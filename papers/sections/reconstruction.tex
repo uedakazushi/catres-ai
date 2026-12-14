@@ -1,0 +1,95 @@
+% !TeX root = ../catres-ai.tex
+\section{境界充填と関手的ミラー対称性}\label{sec:reconstruction}
+
+\subsection{主目標と既知結果の境界}
+
+$W=\sum_{i=1}^n\prod_{j=1}^n x_j^{e_{ij}}$を、原点に孤立臨界点を持つ
+非退化invertible多項式とし、$W^T$を指数行列の転置で定める。
+$M_W=W^{-1}(1)$のLiouville completionを考える。
+主目標の一つは、Lekili--Uedaの既存の予想
+\cite[Conjecture 1.4]{LU2022}である
+\begin{equation}\label{eq:lu-target}
+ \mathcal W(M_W)\simeq
+ \operatorname{MF}^{\Gamma_{W^T}}
+ (\mathbb A^{n+1},W^T+x_0x_1\cdots x_n)
+\end{equation}
+を、任意変数の非退化invertible多項式について、整数次数を保って証明することである。
+ここで$\Gamma_{W^T}$は$W^T$を半不変にする最大対角群、$\chi$はその半不変指標であり、
+$x_0$への作用は$\chi/(t_1\cdots t_n)$とする。
+右辺はこの指標を用いた次数付き行列因子化圏の冪等完備化、
+左辺も対応するperfect envelopeを取る。
+式自体は本研究の新予想ではなく、既存予想を研究目標に採用したものである。
+
+Gammageの\cite[Theorems 1.8, 5.21]{Gammage2024}は、一般の場合には
+同論文のConjecture 4.21を仮定する2周期版の結果である。
+同論文のExamples 1.10--1.11では特別な場合が無条件であり、
+整数次数の問題はConjecture 1.13とAppendix Aで区別されている。
+したがって、既知の対角型を計算し直すこと、2周期同値から整数次数付き同値を
+自動的に結論することは目標の達成ではない。
+2026年12月14日に確認した一次資料のこの範囲を出発点とする。
+後続文献の完全な監査は未了であり、一般形の現在の未解決性を断定しない。
+
+\subsection{capが検出しない部分を含む再構成}
+
+LG模型$(X,f)$の唯一の臨界値が0である状況で、
+$\mathring X=X\setminus f^{-1}(0)$とする。
+GammageのConjecture 4.21は、適切な圏と2周期化の規約の下で
+\begin{equation}\label{eq:filling-target}
+ \mathcal W(X,f)\simeq
+ \operatorname{MF}\bigl(\mathcal W(\mathring X,f|_{\mathring X}),\widetilde s\bigr)
+\end{equation}
+という境界充填を提案する。$\widetilde s$はcup--cap随伴に付随する
+自然変換から得られる曲率データであり、任意のHochschild類を代入するのではない。
+同論文のLemma 4.22はcapがconservativeな場合とcup像を扱い、
+Lemma 4.24は消失するfiberの極端な場合を扱う。
+主たる難所は、内部で消滅する部分と無限遠へ失われる部分が共存する場合の、
+\emph{両者の間の射と高次積}を含む比較である。
+
+\begin{lemma}[随伴のmonadだけでは核を復元できない]\label{lem:monad-kernel}
+安定圏の随伴$L:\mathcal D\rightleftarrows\mathcal C:R$に対し、
+$RL$というmonadだけから$\mathcal C$は一般には復元できない。
+\end{lemma}
+\begin{proof}
+任意の安定圏$\mathcal K$に対して
+$L'=(L,0):\mathcal D\to\mathcal C\oplus\mathcal K$、
+$R'=R\circ\operatorname{pr}_{\mathcal C}$は随伴対であり、単位と積を含めて
+$R'L'=RL$である。しかし$\ker R'=\ker R\oplus\mathcal K$となる。
+例えば$\mathcal C=\mathcal D=\Perf(\C)$、$L=R=\mathrm{id}$、
+$\mathcal K=\Perf(\C)$では、二つの全圏の$K_0$の階数は1と2で異なる。
+\end{proof}
+
+この初等的注意の新規性は主張しない。また、式\eqref{eq:filling-target}には
+穿孔した全圏が入力されているので、本補題はGammageの予想の反例ではない。
+$\ker(\mathrm{cap})$とcup像を知っただけで半直交分解があるとも言っていない。
+研究課題は、実際のsectorial coverとその交叉から核を含む圏を構成し、
+その接着と曲率変形が両立することを示すことである。
+
+\begin{problem}[関手的な境界充填]\label{prob:functorial-filling}
+invertible多項式のMilnor fibreに必要な局所sectorの族に対し、
+capのconservativityを仮定せず式\eqref{eq:filling-target}を証明せよ。
+局所同値はcoverの交叉上で一致し、全対象の生成とcompactnessを保つことを要求する。
+さらにMaslov次数と$\Gamma$の指標を同じ局所模型で照合し、
+sectorial descentから式\eqref{eq:lu-target}を得よ。
+\end{problem}
+
+この問題の解決をE12のreduced centre判定の完了に従属させない。
+逆に、E12と四次の模型は一般構成が何を保持すべきかを検出する試験例である。
+単に「局所同値と接着適合性を仮定すれば大域同値」とする形式的命題ではなく、
+これらの仮定を実際の幾何で閉じることを求める。
+
+\subsection{圏的解消・変形への強化}
+
+式\eqref{eq:lu-target}の解決を越える目標は、同じ比較をstop、解消関手、
+臨界値の衝突と移動について自然にすることである。
+正の次数差を持ち適切な特異Calabi--Yauコンパクト化を構成できる範囲で、
+滑らかな圏$\cR_W$と関手$q_W$を幾何から構成し、
+Lefschetz模型のstop除去と同じ比較で対応させる。
+$\cR_W$の存在と特定の$D^b\Coh$や行列因子化圏への局所化を分け、
+全型で同じreduced centreや充満例外列を仮定しない。
+
+族については、まず識別した有限個の臨界値の衝突と二つの充填順序を扱い、
+その交換を与える自然同型と三重の合成整合性を求める。
+必要ならこれをperverse schoberの言葉で記述するが、名前を付けるだけで
+構成済みとしない。全半普遍変形や全特異点への拡張は、この具体的な関手的機構の
+射程を調べる最終目標であって、本稿で証明した結論ではない。
+\par

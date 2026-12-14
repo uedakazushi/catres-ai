@@ -1,0 +1,84 @@
+% !TeX root = ../catres-ai.tex
+\section{一般指数行列と転置重み}\label{sec:matrix-packets}
+
+本節は主目標の解決ではなく、非対角型へ進むための初等的な準備である。
+$E\in M_n(\Z_{\geq0})$、$\det E\ne0$、$e=(1,\ldots,1)^t$とし、
+$q=E^{-1}e$と$q^\vee=E^{-t}e$の全成分が正と仮定する。
+$\delta=1-e^tq>0$とおく。$e^tq=e^tq^\vee$である。
+$q^\vee=b/d^\vee$は最小の共通分母による表示とし、
+$h^\vee=d^\vee-\sum b_i=d^\vee\delta$とおく。
+また$B=E-ee^t$、$t=\prod_jx_j$、
+\[
+ W_E=\sum_i x^{E_i},\qquad F_\lambda=W_E+\lambda t,\quad \lambda\in\C^*
+\]
+とする。$E_i$は行ベクトルである。
+本節ではトーラス上の臨界点のみを扱い、座標超平面上の特異点は別に調べる。
+
+\begin{proposition}[一般行列のMorse束]\label{prop:matrix-packet}
+$F_\lambda$の$(\C^*)^n$上の臨界点集合は
+\[
+ m=|\det E|\delta=|\det B|
+\]
+点からなる非退化な$H=\ker\Phi_B$-torsorである。
+ここで$\Phi_B(x)=(x^{B_i})_i$である。
+$G_E=\{\alpha:\alpha^{E_i}=1\ (\forall i),\ \prod_j\alpha_j=1\}$とすると
+\begin{equation}\label{eq:matrix-extension}
+ 1\longrightarrow G_E\longrightarrow H
+ \xrightarrow{\ \prod\alpha_j\ }\mu_{h^\vee}\longrightarrow1
+\end{equation}
+は完全である。相異なる非零臨界値は$h^\vee$個、各値の上は
+位数$|\det E|/d^\vee$の$G_E$-torsorである。
+\end{proposition}
+\begin{proof}
+$u_i=x^{E_i}$とおく。対数微分による臨界点方程式は
+$E^tu+\lambda t e=0$、すなわち
+\[
+ u=-\lambda t q^\vee,\qquad \Phi_B(x)=(-\lambda q_i^\vee)_i
+\]
+である。行列式補題から$\det B=(\det E)\delta\ne0$となるため、
+トーラス準同型の有限エタール性から$m$点のtorsorを得る。
+臨界値は$F_\lambda=\lambda\delta t$である。
+臨界点における対数Hessianは
+\[
+ -\lambda t\bigl(E^t\diag(q^\vee)E-ee^t\bigr)
+\]
+で、その行列式は
+\[
+ (-\lambda t)^n(\det E)^2\Bigl(\prod_iq_i^\vee\Bigr)\delta\ne0
+\]
+である。実際、行列式補題の補正因子は
+$1-(q^\vee)^t\diag(q^\vee)^{-1}q^\vee=\delta$である。
+トーラス上では通常のHessianも非退化となる。
+
+$H$の指標群は$\Z^n/B^t\Z^n$で、積指標は$e$の類に対応する。
+$B^tb=h^\vee e$より$B^{-t}e=b/h^\vee$である。
+$E^tb=d^\vee e$と共通分母の最小性から$\gcd(b_1,\ldots,b_n)=1$。
+従って積指標の位数は正確に$h^\vee$であり、その核は$G_E$となる。
+各臨界値の点数は$m/h^\vee=|\det E|/d^\vee$である。
+具体的には、臨界点方程式を$b_i$乗して掛けると
+\begin{equation}\label{eq:matrix-values}
+ t^{h^\vee}=\prod_i(-\lambda q_i^\vee)^{b_i}
+\end{equation}
+を得る。この右辺は非零である。
+\end{proof}
+
+\begin{remark}
+$h^\vee$は元の多項式ではなく\emph{転置多項式の原始重みによる次数差}である。
+対角型では両者が同じなので区別が現れない。
+命題は指数格子と行列式からの導出であり、新規性は未確認で主成果とはしない。
+これを臨界点の座標超平面成分、局所Milnor数、Fukaya圏の生成やHMSの証明に
+読み替えてはならない。
+\end{remark}
+
+\begin{example}[転置で変わる束の分割]\label{ex:chain}
+$W=x^2y+y^3z+z^7$では
+\[
+ E=\begin{pmatrix}2&1&0\\0&3&1\\0&0&7\end{pmatrix},\quad
+ q=\frac1{14}(5,4,2)^t,\quad q^\vee=\frac1{42}(21,7,5)^t.
+\]
+従って$\delta=3/14$、$m=9$、$h^\vee=9$で、9点は9個の相異なる臨界値を持つ。
+転置$W^T=x^2+xy^3+yz^7$では同じ9点が3個の臨界値に各3点ずつ分かれる。
+これは両Milnor fibreの圏が同値であるという主張ではない。
+前節の整数次数と有限群を照合する際、転置の向きを検出する試験となる。
+\end{example}
+\par

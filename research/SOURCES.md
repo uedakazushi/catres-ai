@@ -1,22 +1,33 @@
 # 一次資料と適用範囲
 
-2026-12-14 / v0.1。これは限定的な立上げ調査であり、網羅的な新規性調査の完了宣言ではない。本文の数学的証明と、原典の内容確認を区別する。書誌はpapers/references.bib。
+2026-12-14 / v0.2。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
 
-| 資料 | 固定参照と今回の確認 | 使用範囲／残る確認 |
+## 主目標の固定出典
+
+**Gammage, Mirror symmetry for Berglund–Hübsch Milnor fibers.** arXiv:2010.15570v3（2024-03-01）、Advances in Mathematics 443 (2024),109563、doi:10.1016/j.aim.2024.109563。https://arxiv.org/html/2010.15570v3 。今回、一次HTMLのTheorem 1.8、Examples 1.10–1.11、Conjecture 1.13、§4.3のConjecture 4.21・Lemmas 4.22/4.24、§4.4、§5末尾Theorem 5.21、Appendix Aの次数の論点を確認。PDFのp.3とp.26の画像を照合した。全証明の独立再監査ではない。
+
+一般のTheorem 1.8/5.21は4.21を入力とする2周期版。4.22はconservative capとcup像、4.24はX=X°の極端例。核心はcap核とcup像の混合部分を全対象について比較すること。4.21は穿孔した全圏と実際の円板計数からの曲率を入力とし、monadだけからの任意圏の復元を主張しない。非対角というだけで既知の無条件例の外とは言えない。Gammage自身が整数次数の整合を本文で行わない点と、一般充填の予想依存を分ける。
+
+**Lekili–Ueda, Homological mirror symmetry for Milnor fibers via moduli of A-infinity-structures.** J.Topol.15 (2022),1058–1106、doi:10.1112/topo.12248、arXiv:1806.04345。主目標Hは公刊本文Conjecture 1.4（Gammage Conjecture 1.13の引用）であり、本研究の新予想ではない。今回は一次掲載の該当予想・既知範囲を照合した。LG模型そのものの有向HMS予想とMilnor fibreのwrapped予想を区別する。全証明の監査は未実施。
+
+**後続結果の確認範囲。** Lekili–Uedaの公刊論文 *Rabinowitz Fukaya categories as cluster categories*, C.R.Math.364 (2026),563–582、doi:10.5802/crmath.791（2026-09-16公開）の一次掲載を確認。double suspensionとnon-CY BPの範囲を参照する。主稿のLU2024は固定arXiv:2406.15915v1の題名・本文を参照するため保持した。公刊版との全番号照合、全invertible型に関する2026年までの後続研究の完全調査は未了。「一般予想に既に証明がない」と網羅的に保証していない。CloudのR0で追加調査し、既知部分を外してなお意味のある関手的強化を選ぶ。
+
+## 元の模型の入力（v0.1時の限定確認を保持）
+
+| 資料 | 固定参照と確認 | 使用範囲／留保 |
 |---|---|---|
-| Keating, Homological mirror symmetry for hypersurface cusp singularities | arXiv:1510.08911v2、§1.2、Prop.2.2、§4–6、Cor.5.2、Thm.6.3。本文テキストとp.4画像を確認。Selecta Math.24 (2018),1411–1452、doi:10.1007/s00029-017-0334-6。 | 三穿孔トーラスのLF、N=p+q+r+3、有向圏・境界・開曲面の比較。stack quotientやBPへの追加手術をこの定理の結論に含めない。figure/cycleの全符号監査は未了。 |
-| Kuznetsov–Lunts, Categorical resolutions of irrational singularities | arXiv:1212.6170v1、Def.1.3、Prop.4.9、Def.6.1、Prop.6.5、Thm.6.8、Rem.6.10。該当本文を確認。IMRN2015(13),4536–4625、doi:10.1093/imrn/rnu072。 | nonrational centreのideal比較と厚化・Auslander blockを重視。reduced pやstack版への適用は未証明。PDF画像取得はこの実行では失敗し、本文読解による確認。公刊版との番号照合は未了。 |
-| Ganatra–Pardon–Shende, Sectorial descent for wrapped Fukaya categories | arXiv:1809.03427v4、§1.5–1.6、Cor.1.17、Thm.1.20、Example1.23。本文とp.16画像を確認。 | mostly Legendrian等の仮定の下の生成・局所化。具体的stopとcup像の構成、核の識別は本研究の証明義務。一般定理を再証明することは目標でない。 |
-| Futaki–Ueda, Homological mirror symmetry for Brieskorn–Pham singularities | arXiv:0912.0316、一次掲載の題名・概要を確認。 | BP有向HMSの先行性。全文・grading・本研究のLFとの関係は今後の確認。通常のBPのμ個の有向模型と、本研究の曲面上のμ+4個の模型を同一視しない。 |
-| Lekili–Ueda, Homological mirror symmetry for Milnor fibers via moduli of A-infinity-structures | arXiv:1806.04345、一次概要を確認。J.Topol.15 (2022),1058–1106、doi:10.1112/topo.12248。 | A∞変形・Milnor fibreの既知HMSとの比較。今回、全定理の仮定と証明を監査していない。 |
-| Lekili–Ueda, Homological mirror symmetry for Rabinowitz Fukaya categories of Milnor fibers of Brieskorn–Pham singularities | arXiv:2406.15915v1、§1の圏の定義、§3–4の記述とThm.4.1を一次HTMLで確認。 | compact/wrapped/stable/RabinowitzとMFの範囲を区別する。既知の非CY BPの同値を新規と呼ばない。接着関手との全比較は未了。 |
+| Keating, Homological mirror symmetry for hypersurface cusp singularities | arXiv:1510.08911v2、§1.2、Prop.2.2、§4–6、Cor.5.2、Thm.6.3。本文とp.4画像。Selecta Math.24 (2018),1411–1452、doi:10.1007/s00029-017-0334-6。 | 三穿孔トーラスのLF、N=p+q+r+3、有向・境界・開曲面の比較。stack商やBPへの追加手術は結論に含めない。全符号監査未了。 |
+| Kuznetsov–Lunts, Categorical resolutions of irrational singularities | arXiv:1212.6170v1、Def.1.3、Prop.4.9、Def.6.1、Prop.6.5、Thm.6.8、Rem.6.10の本文。IMRN2015(13),4536–4625、doi:10.1093/imrn/rnu072。 | nonrational centre、厚化とAuslander block。reduced pointやstackへの適用は未証明。v0.1でPDF画像取得失敗、公刊版番号照合未了。 |
+| Ganatra–Pardon–Shende, Sectorial descent for wrapped Fukaya categories | arXiv:1809.03427v4、§1.5–1.6、Cor.1.17、Thm.1.20、Example1.23。本文とp.16画像。 | mostly Legendrian等の仮定付き生成・局所化。具体的sector交叉、stop、cup像、全核の構成が本研究の義務。 |
+| Futaki–Ueda, Homological mirror symmetry for Brieskorn–Pham singularities | arXiv:0912.0316、一次掲載の題名・概要。 | BP有向HMSの先行性。全文・grading照合未了。μ対象の通常模型と曲面上μ+4対象の別LFを混同しない。 |
+| Lekili–Ueda, Milnor fibers via moduli | 上記2022論文。v0.1では一次概要、v0.2で目標予想を照合。 | A∞変形自体を新しい研究方針と称さず、一般充填と関手適合性を特定する。 |
+| Lekili–Ueda, Rabinowitz Fukaya categories of Milnor fibers of Brieskorn–Pham singularities | arXiv:2406.15915v1、§1、§3–4、Thm.4.1の一次HTML。 | compact/wrapped/stable/RabinowitzとMFを区別。既知非CY BPの同値は新成果でない。接着関手との全比較未了。 |
 
-## 次の文献調査
+## 調査を進める順序
 
-G0ではnonrational centre、weighted blow-up、同変categorical resolutionの最も近い構成を調べる。A0/A1ではcusp adjacencyのvanishing cycles、同値臨界値を持つequivariant LF、boundary-marked HMSを調べる。F1ではcategorical compactification、cup/stop localization、nodal Auslander模型を一次資料で照合する。各新定理を公表する前に、題名検索だけでなく、近い結果の仮定・結論・証明中の構成を対比する。
+R0ではGammageの実際のsectorの混合性と後続研究を先に調べる。Nadler、microlocal sheaves、sectorial descent、曲率付き圏の接着の近接結果について、仮定・具体的構成を比較する。HではMaslovデータと最大対角群の指標の対応、Fでは解消・局所化・衝突の自然変換を照合する。題名検索だけで新規性を断定しない。
 
-## Cloudと成果水準の参照（数学の証明入力ではない）
+## Cloudと成果水準（数学の証明入力ではない）
 
-OpenAI, Sharing AI progress in mathematics (2026-10-06, update 2026-10-15), https://openai.com/index/sharing-ai-progress-in-mathematics/ 。公開原稿・改訂引用規則・一部Lean形式化の記述を確認。個々の全結果の正しさを保証する基準としては用いない。
-
-OpenAI Help Center, Using Codex Cloud, https://help.openai.com/en/articles/20001545-using-codex-cloud （2026-12-14確認）。環境を作成・publishし選択してtaskを開始すること、別taskが未コミット変更を継承しないことを確認。画面や利用可否はアカウント・workspaceの設定に従う。
+OpenAI, Sharing AI progress in mathematics (2026-10-06, update 2026-10-15), https://openai.com/index/sharing-ai-progress-in-mathematics/ 。公開研究成果の水準を示す参照であり、本研究の正しさを保証しない。
+OpenAI Help Center, Using Codex Cloud, https://help.openai.com/en/articles/20001545-using-codex-cloud 。v0.1で環境設定・別taskの未コミット変更に関する記述を確認。アカウント依存の権限・画面・利用可否、実際の起動は別に確認する。
