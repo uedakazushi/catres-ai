@@ -1,0 +1,599 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=25mm,vmargin=20mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\scl}{scl}
+\DeclareMathOperator{\srl}{srl}
+\DeclareMathOperator{\stl}{stl}
+\DeclareMathOperator{\rl}{rl}
+\DeclareMathOperator{\Pc}{Pc}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Coxeter 群の壁と安定交換子長のスペクトルギャップ}
+\author{}
+\date{2026年12月15日\quad 研究稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+有限ランクの任意の Coxeter 群で、整数係数の鎖の正の安定交換子長に
+群だけに依存する下界を与える。実係数の鎖では零空間が共役、冪、
+可換な積から来る関係で生成され、放物部分群の包含は正値性を保つ。
+特に安定交換子長と安定反射長が正となる元は一致し、
+Fournier-Facio、Lotz、Marquis の安定反射長のギャップに関する問いが肯定的に解ける。
+証明の要点は、木の軸の有限区間から放物閉包を復元し、
+二つの軸が十分長く重なるときに交換子が自明になることを示す点にある。
+\end{abstract}
+
+\section{主結果}
+
+$(W,S)$ を有限ランク $r=|S|$ の Coxeter 系とする。
+$W$ の元を基底とする実ベクトル空間を $C_1(W)$ と書き、
+$g\in W$ に対応する基底元を $[g]$ と書く。鎖は常に有限和とする。
+Chen--Heuer \cite[Definition 2.4]{CH} に従い、部分空間 $E(W)$ を
+\begin{equation}\label{eq:E}
+ [xgx^{-1}]-[g],\qquad [g^n]-n[g],\qquad
+ [gh]-[g]-[h]\quad(gh=hg)
+\end{equation}
+で張る。ただし $x,g,h\in W$、$n\in\Z$ である。
+整数係数の鎖については、負号を逆元に置き換え、重複を許して
+$c=\sum_i[g_i]$ と表示し、$\scl_W(c)$ を次の規約で測る
+\cite[Definition 2.1]{CH}。各 $g_i$ を分類空間 $BW$ 内のループで表す。
+コンパクト有向曲面 $\Sigma$ から $BW$ への写像で、境界上の制限が
+これらのループの非交和を経由し、各ループへの境界の総次数が
+共通の正整数 $n$ であるものを考える。このとき
+\[
+ \scl_W(c)=\inf\frac{-\chi^-(\Sigma)}{2n},\qquad
+ \chi^-(\Sigma)=\sum_{\Sigma_i\in\pi_0(\Sigma)}\min\{0,\chi(\Sigma_i)\}.
+\]
+アーベル化が有限なので全ての鎖は実係数で零ホモロジーであり、
+有理係数へ斉次に、さらに有限次元部分空間ごとに連続に延長すれば、
+安定交換子長 $\scl_W$ は $C_1(W)$ 上の半ノルムとなる。
+
+\begin{theorem}\label{thm:gap}
+$H\triangleleft W$ を捩れのない有限指数正規部分群とし、$N=[W:H]$ とする。
+このとき
+\[
+ \ker\scl_W=E(W),\qquad
+ \scl_W(c)\ \ge\ \frac{1}{12N(r+2)}
+ \quad\bigl(c\in\Z[W]\setminus E(W)\bigr).
+\]
+さらに任意の放物部分群 $Q\le W$ と任意の $c\in C_1(Q)$ について
+$\scl_Q(c)>0$ と $\scl_W(c)>0$ は同値である。
+\end{theorem}
+
+このような $H$ は Coxeter 群の線形性と Selberg の補題から存在する。
+正値性についての最後の主張は、包含による半ノルムの値そのものの保存より弱い。
+
+反射とは $S$ の元の共役である。元 $w$ を反射の積に書く最小個数を
+$\rl_W(w)$ とし、$\srl_W(w)=\lim_{n\to\infty}\rl_W(w^n)/n$ とおく。
+任意の有限位数元を使って同様に安定化した長さを $\stl_W$ と書く。
+群の元を鎖と見るときは角括弧を省略することもある。
+
+\begin{corollary}\label{cor:srl}
+任意の $w\in W$ について、$\scl_W(w),\stl_W(w),\srl_W(w)$ は
+同時に零となるか、または
+\[
+ \srl_W(w)\ \ge\ \stl_W(w)\ \ge\ 2\scl_W(w)\
+ \ge\ \frac{1}{6N(r+2)}
+\]
+を満たす。零の場合、$\rl_W(w^n)$ は $n$ によらず有界である。
+\end{corollary}
+
+Fournier-Facio--Lotz--Marquis \cite[Question 1.17]{FLM} は
+$\srl$ のギャップを問い、一般の Coxeter 群では $\scl$ のギャップも
+未知であると述べている。系\ref{cor:srl}は両方の長さに下界を与える。
+同論文の Theorem A は反射長の冪に沿った有界性を分類し、
+Corollary 3.5 は既約不定型で元の放物閉包が全群のときの
+$\scl$ と $\srl$ の消滅条件を同定した。
+一般の放物部分群から全群に移ったときの $\scl$ の正値性については
+同論文 Remark 1.14 を参照されたい。
+
+直角 Coxeter 群の整数係数の鎖については
+Chen--Heuer \cite[Theorem 6.16, Corollary 6.18]{CH} が
+定義グラフを用いた下界を与えている。
+本稿でも同論文の Theorem 4.1 と同様に、長い区間が逆向きに現れることを
+障害とみなす。一般の Coxeter 群では有限指数部分群が作用する複数の木を使い、
+区間に対応する反射の放物閉包を比較する。
+木の構成は \cite[\S3]{Py}、木の区間を数える擬準同型は
+\cite[\S6]{CFL} に基づく。
+以下では特に、異なる放物閉包をもつ項を含む鎖に対しても
+一つの木から全群上の擬準同型を得る方法を示す。
+
+\section{放物閉包と共役}
+
+$W_I=\langle I\rangle$（$I\subset S$）の共役を放物部分群という。
+放物部分群のランクは $|I|$ である。任意の部分集合 $B\subset W$ を含む
+最小の放物部分群を $\Pc_W(B)$ とし、単元集合では $\Pc_W(g)$ と略記する。
+添字は明らかな場合に省く。
+放物部分群の共通部分は各々の群の中でも放物部分群であり、
+真の包含ではランクが増加する
+\cite[Lemma 3.1 とその直後]{CMi}。したがって $B\subset Q$ で $Q$ が
+放物部分群なら $\Pc_Q(B)=\Pc_W(B)$ である。
+
+標準放物部分群は Coxeter 図の連結成分に沿って既約群の直積となる。
+既約で有限でもアフィン型でもない群を不定型と呼ぶ。
+ここで無限二面体群もアフィン型に含める。
+次の諸事実を使う。
+
+\begin{lemma}\label{lem:par}
+$P$ を無限既約放物部分群とする。
+\begin{enumerate}
+\item $B\le P$ が無限放物部分群で $\Pc_P(N_P(B))=P$ なら $B=P$。
+\item $\Pc_P(z)=P$ なら $z$ は無限位数であり、
+任意の $n\ne0$ について $\Pc_P(z^n)=P$ である。
+さらに $P$ が不定型なら $[C_P(z):\langle z\rangle]<\infty$。
+\item $P,P'\le Q$ が放物部分群 $Q$ に含まれ、
+$xPx^{-1}=P'$ を満たす $x\in W$ があるとする。
+このときある $y\in Q$ について $xpx^{-1}=ypy^{-1}$ が
+全ての $p\in P$ に対して成り立つ。
+特に二つの無限既約標準放物部分群が共役なら両者は等しい。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) は \cite[Lemma 4.2 の証明]{CMi} で用いられる正規化群の性質である。
+確認のため証明を記す。$P$ の中で $B$ を標準の位置に置き、
+$B_\infty$ をその無限既約成分の積とする。
+$B$ の正規化群の各元は $B$ の元を右から掛けると
+$B$ の単純生成系を置換する元になる。実際、剰余類 $xB$ 内で
+最短の元を取ればよい \cite[Lemma 4.5]{Mar}。
+従って $N_P(B)$ は $B_\infty$ を正規化する。
+$B_\infty=W_I$ と書くと、$P$ の単純生成系の中で $I$ と可換な
+$I$ 外の生成元の集合を $I^\perp$ として
+\[
+ N_P(B_\infty)=W_I\times W_{I^\perp}
+\]
+である \cite[Lemma 2.1]{CMa}。
+右辺は放物部分群なので仮定から $P$ に等しい。
+$I$ は空でなく $P$ は既約なので $B_\infty=P$ を得る。
+
+(2) は \cite[Lemmas 4.2, 4.3]{CMi} である。
+有限位数元は有限放物部分群に入る。
+また $z$ は $\Pc_P(z^n)$ を正規化するので、冪についての主張は (1) からも従う。
+
+(3) では $Q$ を標準の位置に置き、$Q$ の中で $P,P'$ をそれぞれ
+$W_I,W_J$ に共役してよい。$xW_I$ 内で最短の元 $d$ は
+$d I d^{-1}=J$ を満たす \cite[Lemma 4.5]{Mar}。
+$I$ は非球面的既約なので $J=I$ であり、
+$N_W(W_I)=W_I\times C_W(W_I)$ である
+\cite[Lemma 3.3(i),(ii)]{CMi}。
+従って $x$ の共役作用は $W_I$ 上では $W_I$ の元の共役作用である。
+初めの共役を戻せばよい。
+\end{proof}
+
+\section{壁の軌道から得られる木}
+
+Davis 複体の反射 $s$ の固定集合を壁と呼び、壁 $E$ に対応する一意な反射を
+$s_E$ と書く。壁の $H$ 軌道を色と呼ぶ。
+色は有限個で、$W$ は $H$ を正規化するので色を置換する。
+同じ色の異なる二壁は交わらない。実際、$E$ と $hE$ が交わると
+$s_Es_{hE}=s_Eh s_Eh^{-1}$ は点の安定化群に属し、従って有限位数をもつ。
+同時に $H$ に属するので自明である。
+
+各色 $A$ の全ての壁を除いた補集合の連結成分を頂点とし、
+色 $A$ の壁を辺としてその両側の成分を結ぶ。これが木 $T_A$ を与える
+\cite[Proposition 1, \S3 の Lemma 3 直前]{Py}。
+実際、各壁が空間を二分するので各辺は分離辺である。
+各室から対応する頂点への写像を $p_A:W\to T_A$ とする。
+$H$ は各木に作用し、$x\in W$ は $T_A\to T_{xA}$ の同型を誘導する。
+辺の長さは $1$ とする。辺の反転がある場合は中点を加えて考えるが、
+区間の長さと辺数は元の辺を単位とする。
+
+$u\in H$ の $T_A$ での並進長を $\ell_A(u)$ とし、
+$\lambda(u)=\max_A\ell_A(u)$ とおく。色がない場合は $0$ とする。
+各木で楕円的なら積上で固定点をもつ。積上の作用は自由なので
+\cite[Lemma 3]{Py}、$u\ne1$ なら $\lambda(u)>0$ である。
+また
+\begin{equation}\label{eq:lambda}
+ \lambda(xu^n x^{-1})=|n|\lambda(u)
+ \qquad (x\in W,\ n\in\Z).
+\end{equation}
+$\ell_A(u)>0$ のとき、その軸を $L_A(u)$ と書き、$u$ の進行方向を正とする。
+
+\begin{lemma}\label{lem:axis}
+$u\in H$ が $T_A$ に軸をもつとき、
+軸上の任意の辺 $E$ に対し $s_E\in\Pc_W(u)$ である。
+\end{lemma}
+\begin{proof}
+$\Pc_W(u)=xW_Ix^{-1}$ と書く。十分大きい $n$ に対して
+$p_A(u^{-n}x)$ と $p_A(u^n x)$ は辺 $E$ の両側にある。
+二室 $u^{-n}x,u^nx$ はともに $xW_I$ に属し、
+この中で隣接する室の列で結べる。列のどこかで壁 $E$ を横切る。
+$xb$ と $xbi$（$b\in W_I,\ i\in I$）の間の壁の反射は
+$xbi b^{-1}x^{-1}$ であり、主張を得る。
+\end{proof}
+
+\begin{proposition}[軸の有限区間]\label{prop:finite}
+$u\in H$ とし、$P=\Pc_W(u)$ は無限既約、$d=\rk P$、
+$\ell=\ell_A(u)>0$ とする。
+$L_A(u)$ の長さ $d\ell$ の任意の区間で、両端が頂点であるものを $J$ とする。
+その辺に対応する反射の集合を $R_J$ と書くと
+\[
+ \Pc_W(R_J)=P.
+\]
+さらに $P$ が不定型なら $H\cap P$ のうち $J$ を点ごとに固定する部分群は自明である。
+\end{proposition}
+
+\begin{proof}
+正の向きで $J$ の最初の辺を $E$ とし、
+$B_k=\Pc_W(\{s_{u^i E}:0\le i<k\})$ とおく。
+補題\ref{lem:axis}より $B_k\le P$ である。
+$B_k=B_{k+1}$ なら $uB_ku^{-1}\le B_k$ で、ランクが同じなので等号となる。
+従って以後 $B_j$ は一定である。$\rk B_1=1$ かつ $\rk B_k\le d$
+なので、遅くとも $B_d$ で安定する。
+$B_d$ は相異なる無限個の反射を含み、$u$ により正規化されるから
+補題\ref{lem:par}(1) により $B_d=P$。
+$E,uE,\ldots,u^{d-1}E$ は全て $J$ に含まれるので前半を得る。
+
+後半を示す。$1\ne h\in H\cap P$ が $J$ を各点で固定すると、
+$h$ は $R_J$ の全ての反射と可換である。
+従って $R_J$ は $B=\Pc_P(h)$ を正規化する。
+$h$ は無限位数であり、前半と補題\ref{lem:par}(1) から $B=P$ となる。
+補題\ref{lem:par}(2) により $\langle h\rangle$ は $C_P(h)$ の有限指数部分群である。
+$J$ の異なる二辺の反射を $s,t$ とすると、$st\in C_P(h)$ は
+$H$ の非自明な元なので無限位数である。
+従って $(st)^a=h^b\ne1$ となる正整数 $a$ と整数 $b$ がある。
+ところが $s$ による共役は左辺を逆元に移し、右辺を固定する。これは矛盾である。
+\end{proof}
+
+全軌道の反射の放物閉包については \cite[Proposition 2.10]{CMa}、
+十分離れた二壁については同論文 Corollary 2.12 がある。
+命題\ref{prop:finite}では元を動かすため、必要な軌道の長さを
+並進の周期数で一様に抑えた。
+
+\begin{lemma}[軸の重なり]\label{lem:overlap}
+$u,v\in H$ が $T_A$ に軸をもち、
+$P=\Pc_W(u)$ が既約不定型であるとする。
+\[
+ \rk\Pc_W(v)\le\rk P,\qquad
+ 0<\ell_A(v)\le\ell_A(u)=\ell
+\]
+と仮定する。二軸の共通部分が $(r+2)\ell$ 辺を含めば、
+$\Pc_W(v)=P$ かつ $uv=vu$ である。
+特に $v^a=u^b$ となる $a>0,\ b\ne0$ が存在し、
+$b$ の符号は共通区間で向きが一致すれば正、逆なら負である。
+\end{lemma}
+
+\begin{proof}
+共通の $(r+2)\ell$ 辺からなる区間を取る。
+補題\ref{lem:axis}と命題\ref{prop:finite}により
+$P\le\Pc_W(v)$ となり、ランクから等号である。
+共通区間を $u$ の正の向きに $[0,(r+2)\ell]$ と同一視し、
+$v$ の符号付き移動量を $t$ とする。
+交換子 $uvu^{-1}v^{-1}$ を右から順に作用させたときの変位の候補は
+\[
+ D=\{0,-t,-t-\ell,-\ell\},\qquad
+ \max D-\min D=\ell+|t|\le2\ell
+\]
+である。従って $p\in[-\min D,(r+2)\ell-\max D]$ とすれば、
+作用の各段階で $p$ の像は共通区間にとどまり、最後に $p$ に戻る。
+この部分区間の両端は頂点で、長さは $r\ell$ 以上である。
+交換子は $H\cap P$ に属するので命題\ref{prop:finite}により自明である。
+補題\ref{lem:par}(2) を $C_P(u)$ に適用すると共通冪が得られ、
+その作用する軸は同一である。並進方向から符号が従う。
+\end{proof}
+
+\section{鎖の分解}
+
+無限位数元 $g,h$ に対し、ある $a,b\in\Z\setminus\{0\}$ で
+$g^a$ と $h^b$ が $W$ 内で共役なら $g\sim h$ と書く。
+これは同値関係である。また $g^m$ が $g^{-m}$ に共役となる
+$m\ge1$ が存在するとき $g$ を非キラル、そうでないときキラルと呼ぶ。
+この性質は同値類内で一定である。実際、冪をさらに共通の倍数乗にして
+共役を移せばよい。補題\ref{lem:par}(2) によれば、放物閉包が無限既約である
+二元が同値なら両者の放物閉包は共役である。
+
+以下、$[g]$ を $C_1(W)/E(W)$ における像にも用いる。
+有限位数元および非キラルな元の像は \eqref{eq:E} から零である。
+商空間における計算に必要な有限指数部分群の議論を記しておく。
+
+\begin{lemma}\label{lem:transfer}
+$A$ を群 $G$ の有限指数アーベル正規部分群とする。
+$G$ による共役で不変な準同型 $f:A\to V$（$V$ は実ベクトル空間）は
+$G$ 上の準同型に延長する。
+\end{lemma}
+\begin{proof}
+$G/A$ の各元 $i$ の代表 $t_i$ を選ぶ。$m=[G:A]$ として
+\[
+ \widetilde f(g)=\frac1m\sum_{i\in G/A} f(t_{gi}^{-1}g t_i)
+\]
+とおく。$t_{ghi}^{-1}gh t_i=(t_{ghi}^{-1}g t_{hi})(t_{hi}^{-1}h t_i)$ と
+$i\mapsto hi$ が置換であることから加法性が従う。
+$g\in A$ なら全ての項が $f(g)$ に等しい。
+\end{proof}
+
+\begin{proposition}\label{prop:reduction}
+全ての実係数の鎖 $c$ は $E(W)$ を法として
+\begin{equation}\label{eq:reduced}
+ c\equiv\sum_{j=1}^k a_j[g_j],\qquad a_j\ne0
+\end{equation}
+と書ける。ここで $g_j$ は放物閉包が既約不定型であるキラルな元で、
+相異なる添字に対し $g_i\not\sim g_j$ とする。$k=0$ を許す。
+$c$ が整数係数なら $a_j$ も整数に取れる。
+\end{proposition}
+\begin{proof}
+各項 $w$ について $\Pc_W(w)=P_1\times\cdots\times P_s$ と既約分解し、
+$w=w_1\cdots w_s$ を対応する積とする。
+$\Pc_W(w_i)=P_i$ である。実際、ある成分をその真の放物部分群に
+縮められるなら、他の成分との積が $w$ を含む真の放物部分群になる。
+可換性から $[w]=\sum_i[w_i]$ である。
+
+有限成分の寄与は零である。アフィン成分 $G$ は有限指数の
+アーベル正規部分群 $A$ をもつ。写像 $a\mapsto [a]$ は $A$ 上で加法的かつ
+$G$ による共役で不変なので、補題\ref{lem:transfer}より
+$G$ 上の準同型に延びる。$G$ のアーベル化は有限だから延長は零であり、
+$G$ の各元はある正冪が $A$ に入るので、$G$ の全ての元の像が零となる。
+非キラルな項も捨てる。
+
+残った項を $\sim$ の同値類ごとに分け、一つの類を取る。
+その代表を $z$ とし、各項を共役して $y_i^{p_i}=z^{q_i}$
+（$p_i>0,\ q_i\ne0$）とする。補題\ref{lem:par}(2) より
+$\Pc_W(y_i)=\Pc_W(z)=P$。全ての $|q_i|$ の公倍数 $M>0$ を取れば
+$y_i$ は $G=C_P(z^M)$ に属する。
+$A=\langle z^M\rangle$ は $G$ の中心に含まれる有限指数部分群である。
+$z^M\mapsto1$ を補題\ref{lem:transfer}で $\rho:G\to\R$ に延長すると
+$\rho(G)\subset [G:A]^{-1}\Z$ である。
+任意の $y\in G$ に対し $y^n=(z^M)^b$ となる $n>0$ と $b\in\Z$ があるから
+\[
+ [y]=\rho(y)[z^M],\qquad \rho(y)=b/n .
+\]
+$\rho(G)$ の正の生成元を $\rho(g)$ とする $g\in G$ を取る。
+すると $g$ は $z$ と非零の共通冪をもち、$\Pc_W(g)=P$ である。
+実際、$\Pc_W(g)$ は $P$ に含まれ、かつ $z$ のある非零冪を含む。
+各 $[y_i]$ は $[g]$ の整数倍なので、類全体が一項にまとまり、
+整数係数も保たれる。係数が零になった類を除いて \eqref{eq:reduced} を得る。
+\end{proof}
+
+\section{区間を数える擬準同型と全群への移行}
+
+群 $G$ 上の実数値関数 $f$ について
+$D(f)=\sup_{g,h\in G}|f(gh)-f(g)-f(h)|$ が有限のとき
+$f$ を擬準同型、$D(f)$ をその欠損と呼ぶ。
+斉次化 $\bar f(g)=\lim_{n\to\infty}f(g^n)/n$ は存在し、
+$D(\bar f)\le 2D(f)$ かつ $\bar f(g^m)=m\bar f(g)$（$m\in\Z$）となる。
+斉次擬準同型は共役不変で可換な積上加法的である。
+実際、共役による値の変化は一様有界であり、可換な積では
+$(gh)^n=g^nh^n$ なので、いずれも冪を取り $n$ で割れば従う。
+従って鎖に線形に延長すると $E(G)$ を消す。
+
+$W$ では実係数の鎖に対する Bavard 双対性により
+\begin{equation}\label{eq:bavard}
+ \scl_W(c)=\sup_\phi\frac{|\phi(c)|}{2D(\phi)}
+\end{equation}
+となる。$\phi$ は正の欠損をもつ全ての斉次擬準同型を動き、
+そのようなものがない場合の右辺を零とする。斉次化の評価と双対性には
+\cite[Proposition 2.10, Theorem 2.11]{CH} を用いた。
+
+\begin{lemma}\label{lem:count}
+$T=T_A$ 上の向き付き非退化区間 $\gamma$ を固定し、$x,y\in T$ に対し
+$[x,y]$ の中の $\gamma$ の $H$ による移動像のうち、
+向きが一致し、互いに正の長さの重なりをもたないものの最大個数を
+$c_\gamma(x,y)$ とする。
+\[
+ F(x,y)=c_\gamma(x,y)-c_\gamma(y,x).
+\]
+このとき $F$ は $H$ 不変、反対称で、
+\[
+ |F(x,y)+F(y,z)+F(z,x)|\le3 .
+\]
+特に $o\in T$ について $f(h)=F(o,ho)$ は $H$ 上の欠損 $3$ 以下の
+擬準同型で、$\bar f$ は $o$ によらない。
+\end{lemma}
+
+\begin{proof}
+$y\in[x,z]$ なら $c_\gamma(x,z)-c_\gamma(x,y)-c_\gamma(y,z)$ は
+$0$ または $1$ である。実際、両側の配置を結合でき、
+全体の配置のうち $y$ を内部に含む区間は高々一つである。
+逆向きでも同様だから $F$ の区間分割による誤差は絶対値で高々 $1$。
+三点の中央値で三辺を分けると各枝は逆向きに二度現れ、主張を得る。
+$H$ 不変性から $o,ho,hko$ の三点に適用すれば欠損の評価が従う。
+また $o,o',h^no',h^no$ の四点に三点の評価を二度使えば
+$|F(o,h^no)-F(o',h^no')|\le6$ であり、斉次化は基点に依存しない。
+\end{proof}
+
+この数え上げは木の区間に関する標準的な構成である
+\cite[Definition 6.4, Theorem 6.6]{CFL}。
+ここでは全群に移す前の欠損を小さく保つため基点からの区間で定義し、
+全群への移行後に一度だけ斉次化する。
+
+\begin{proposition}[一つの同値類の検出]\label{prop:separation}
+\eqref{eq:reduced} の条件を満たす $g_1,\ldots,g_k$（$k>0$）を取る。
+$m_j$ を有限群 $W/H$ における $g_jH$ の位数とし、$u_j=g_j^{m_j}$ とおく。
+順序を入れ替えて
+$(\rk\Pc_W(u_1),\lambda(u_1))$ が辞書式順序で最大であるとする。
+このとき $W$ 上の斉次擬準同型 $\phi$ で
+\[
+ D(\phi)\le6N,\qquad
+ \phi(g_1)\ge\frac{1}{r+2},\qquad
+ \phi(g_j)=0\quad(2\le j\le k)
+\]
+を満たすものがある。
+\end{proposition}
+
+\begin{proof}
+$u=u_1$ とし、$\ell=\ell_A(u)=\lambda(u)>0$ となる色 $A$ を取る。
+$L_A(u)$ 上の正の向きの $(r+2)\ell$ 辺からなる区間を $\gamma$ とし、
+補題\ref{lem:count}の $f$ を用いる。
+
+まず $x\in W$ に対し $x^{-1}u_jx$ の $T_A$ 上の作用を考える。
+楕円的なら固定点を基点に選べるので $\bar f(x^{-1}u_jx)=0$。
+双曲的で、その軸上にいずれかの向きで $h\gamma$（$h\in H$）があるとする。
+$v=h^{-1}x^{-1}u_jxh$ とおけば、$L_A(v)$ は $\gamma$ を含む。
+補題\ref{lem:axis}と命題\ref{prop:finite}により
+$\Pc_W(u)\le\Pc_W(v)$。ランクの最大性から等号であり、
+ここで初めて第二成分の最大性から
+\[
+ \ell_A(v)\le\lambda(v)=\lambda(u_j)\le\ell
+\]
+を得る。補題\ref{lem:overlap}より $v^a=u^b$（$a>0,\ b\ne0$）である。
+従って $g_j\sim g_1$ なので $j=1$ である。
+さらに $j=1$ のとき \eqref{eq:lambda} より $a=|b|$ であり、
+$b<0$ なら $u^a$ が $u^{-a}$ に共役となってキラル性に反する。
+従ってこの出現は必ず正の向きである。
+
+軸上に基点を取って数えると、以上から
+\[
+ \bar f(x^{-1}u_jx)=0\quad(j>1),\qquad
+ \bar f(x^{-1}ux)\ge0 .
+\]
+特に $u$ 自身では $\gamma$ の始点を基点に選び、
+$u^{(r+2)i}\gamma$（$0\le i<\lfloor n/(r+2)\rfloor$）を使うと
+$\bar f(u)\ge 1/(r+2)$ となる。
+
+最後に $W/H$ の各元 $i$ について代表 $t_i$ を選ぶ。
+ここで $0\le a<m_1$ については $t_{g_1^aH}=g_1^a$ とする。
+$W$ 上で
+\[
+ B(w)=\sum_{i\in W/H} f(t_{wi}^{-1}w t_i),\qquad \phi=\bar B
+\]
+とする。補題\ref{lem:transfer}の証明と同じ積の分解を使うと
+$D(B)\le N D(f)\le3N$ なので $D(\phi)\le6N$ である。
+各 $u_j\in H$ は $W/H$ 上自明に作用するため
+\[
+ m_j\phi(g_j)=\phi(u_j)=\sum_{i\in W/H}\bar f(t_i^{-1}u_j t_i).
+\]
+$j>1$ なら右辺の全ての項が零である。
+$j=1$ なら全ての項が非負であり、$g_1^a$ は $u$ と可換なので
+指定した $m_1$ 個の代表からそれぞれ $\bar f(u)$ が得られる。
+従って $m_1\phi(g_1)\ge m_1/(r+2)$ となる。
+\end{proof}
+
+\section{主結果の証明}
+
+\begin{proof}[定理\ref{thm:gap}の証明]
+斉次擬準同型は $E(W)$ を消すので、\eqref{eq:bavard} から
+$E(W)\subset\ker\scl_W$ である。
+逆に命題\ref{prop:reduction}で得た表示 \eqref{eq:reduced} が空でなければ、
+命題\ref{prop:separation}の順序と $\phi$ を用いて
+\[
+ |\phi(c)|=|a_1|\phi(g_1)\ge\frac{|a_1|}{r+2}.
+\]
+$W$ のアーベル化は有限なのでこの $\phi$ の欠損は正である。
+従って \eqref{eq:bavard} より
+\[
+ \scl_W(c)\ge\frac{|a_1|}{12N(r+2)}>0 .
+\]
+これで零空間の記述が従い、整数係数なら $|a_1|\ge1$ に取れて所望の下界となる。
+
+次に $Q$ を放物部分群とする。
+$E(Q)$ の像は $E(W)$ に含まれるので $\scl_Q(c)=0$ なら $\scl_W(c)=0$。
+$\scl_Q(c)>0$ なら $Q$ の中で \eqref{eq:reduced} を作ると空ではない。
+各項の放物閉包は $W$ で計算しても変わらない。
+$W$ の元が二項の非零冪を互いに共役するなら、補題\ref{lem:par}(2) より
+その元は各項の放物閉包も互いに共役する。
+従って補題\ref{lem:par}(3) により同じ共役を $Q$ 内で実現できる。
+同一項の正冪と負冪の比較でも同様である。
+よってこの表示は $W$ の中でもキラル性と類の相異性を保つ。
+先の評価により $\scl_W(c)>0$ を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:basis}
+放物閉包が既約不定型であるキラルな元の各 $\sim$ 類から一つずつ代表を選ぶと、
+それらの像は $C_1(W)/E(W)$ の実ベクトル空間としての基底をなす。
+\end{corollary}
+\begin{proof}
+同じ類の二元の像は \eqref{eq:E} により有理数倍の関係にあるので、
+命題\ref{prop:reduction}から生成性を得る。
+非自明な有限一次結合には命題\ref{prop:separation}が適用できるので独立である。
+\end{proof}
+
+\begin{proof}[系\ref{cor:srl}の証明]
+$\Pc_W(w)=P_1\times\cdots\times P_s$、$w=w_1\cdots w_s$ と
+命題\ref{prop:reduction}のように分解する。
+異なる不定型成分に属する二項の非零冪は共役にならない。
+実際、補題\ref{lem:par}(2) より共役なら $P_i,P_j$ が共役となるが、
+$\Pc_W(w)$ を標準の位置に置けばこれは補題\ref{lem:par}(3) に反する。
+従って系\ref{cor:basis}より $\scl_W(w)=0$ であるための必要十分条件は、
+不定型成分の各項が非キラルなことである。
+
+この条件のもとでは $\rl_W(w^n)$ は有界である。
+有限型とアフィン型では反射長自体が有界である
+\cite[Lemma 1.12 直前]{FLM}。また非キラルな元 $z$ について
+$xz^m x^{-1}=z^{-m}$（$m>0$）とすれば
+\[
+ z^{2mk}=z^{mk}xz^{-mk}x^{-1},\qquad
+ \rl_W(z^{2mk})\le2\rl_W(x).
+\]
+残余の有限個の冪も考慮すれば全ての冪で有界となる。
+各成分の反射は $W$ の反射であり、成分は可換なので、
+成分ごとの上界を足せば十分である。
+最後に $2\scl_W(w)\le\stl_W(w)\le\srl_W(w)$
+\cite[Lemma 1.15]{FLM} と定理\ref{thm:gap}を用いる。
+\end{proof}
+
+\begin{example}[レトラクトでない放物部分群]\label{ex:branches}
+$k\ge2$ とし、単純生成系 $S=\{s,x_1,y_1,\ldots,x_k,y_k\}$ に対して
+\[
+ m_{s x_i}=m_{s y_i}=3,\qquad m_{x_i y_i}=\infty
+\]
+とし、異なる添字に属する生成元の間では $m=2$ とする。
+この群は $x_1y_1,x_2y_2$ が生成する $\Z^2$ を含む。
+各 $P_i=W_{\{s,x_i,y_i\}}$ は既約不定型である。
+実際、表示から二つの位数 $6$ の二面体群を $\langle s\rangle$ に沿って
+貼り合わせた融合積であり、融合積の標準形から
+$sx_i,sy_i$ は位数 $3$ の巡回群二つの自由積を生成する。
+従って $P_i$ は有限指数のアーベル部分群をもたない。
+
+$W$ から $P_i$ へのレトラクションは存在しない。
+もし存在すれば $j\ne i$ に対する $x_j$ の像は
+$P_i$ 内で $W_{\{x_i,y_i\}}$ と可換であるから、
+\cite[Lemma 3.3(i)]{CMi} により自明である。
+すると $(sx_j)^3=1$ から $s^3=1$ となり矛盾する。
+一方、$P_i$ の Coxeter 図は奇サイクルである。
+従って $z_i=sx_iy_i$ は $P_i$ を放物閉包とし、その冪の反射長は有界でない
+\cite[Theorem B, \S4 冒頭]{FLM}。系\ref{cor:srl}の証明より $z_i$ は
+$P_i$ でキラルであり、補題\ref{lem:par}(3) より $W$ でもキラルである。
+相異なる $P_i$ は共役でないので、系\ref{cor:basis}により
+\[
+ \scl_W\Bigl(\sum_{i=1}^k a_i[z_i]\Bigr)>0
+ \qquad\bigl((a_1,\ldots,a_k)\in\R^k\setminus\{0\}\bigr).
+\]
+\end{example}
+
+定理\ref{thm:gap}で用いた $N$ は壁を互いに交わらない族に分け、
+各族での数え上げを全群に移す際に現れる。
+異なる Coxeter 系にわたる一様な下界や、
+$\srl$ の有理性 \cite[Question 1.18]{FLM} はここからは従わない。
+
+\begin{thebibliography}{99}
+\bibitem{CMa}
+P.-E. Caprace and T. Marquis,
+\emph{Open subgroups of locally compact Kac--Moody groups},
+\arxiv{1108.4934v2}.
+\bibitem{CMi}
+P.-E. Caprace and A. Minasyan,
+\emph{On conjugacy separability of some Coxeter groups and parabolic-preserving automorphisms},
+\arxiv{1210.4328v1}.
+\bibitem{CH}
+L. Chen and N. Heuer,
+\emph{Stable commutator length in right-angled Artin and Coxeter groups},
+\arxiv{2012.04088v3}.
+\bibitem{CFL}
+M. Clay, M. Forester and J. Louwsma,
+\emph{Stable commutator length in Baumslag--Solitar groups and quasimorphisms for tree actions},
+\arxiv{1310.3861v2}.
+\bibitem{FLM}
+F. Fournier-Facio, M. Lotz and T. Marquis,
+\emph{Stable reflection length in Coxeter groups},
+\arxiv{2504.00229v1}.
+\bibitem{Mar}
+T. Marquis,
+\emph{Structure of conjugacy classes in Coxeter groups},
+\arxiv{2012.11015v3}.
+\bibitem{Py}
+P. Py,
+\emph{Coxeter groups and K\"ahler groups},
+\arxiv{1211.1493v3}.
+\end{thebibliography}
+\end{document}

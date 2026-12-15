@@ -1,0 +1,406 @@
+% !TeX root = ../catres-ai.tex
+\section{充填の商、cap の核と係数の特殊化}\label{sec:axis}
+
+完全充填で cup が生成するか、cap が保守的か、係数を零にする操作が
+圏の底変換であるかは三つの異なる問題である。
+式\eqref{eq:lu-target}の右辺と定理\ref{thm:graded-descent}の
+爆発上の圏でこれらを考える。左辺との同定は仮定しない。
+
+\subsection{座標軸による生成判定}
+第\ref{sec:descent}節の圏、指標、シフト、冪等完備化の規約を使う。
+変数を $z_1,\ldots,z_N$、$N\ge3$ とし、$f=\prod_i z_i$、
+$g=\sum_i M_i$ を正の重みを持つ非退化 invertible 多項式とする。
+特に指数行列は可逆で $g$ の臨界点は原点だけとする。
+係数 $q_i$ は重み零、$t=x_0$ とし、
+\[
+ g_q=\sum_i q_i M_i,\qquad \Phi_q=g_q+tf,\qquad
+ \mathcal C_q=D^L(\mathbb A^{N+1},\Phi_q),\qquad
+ \mathcal B_q=D^L(Y,p^*g_q).
+\]
+$\Gamma$ は $g$ の最大対角群、$L$ はその指標群とする。
+各 $M_i$ の重みは $\chi$、$t$ の重みは $\chi-\sum e_i$ である。
+係数が零になっても群を拡大しない。
+$Y$ は $X=V(f)$ の狭義変換、$j:E\to Y$ は零切断とする。
+cup を $j_*:D^L(E,0)\to\mathcal B_q$、cap を $j^!$ と書く。
+導来零点の間でも零切断は有限 Tor 次元で、右随伴は導来制限に法線束を掛け
+$[-1]$ したものである。零切断の二項分解を導来底変換すれば
+この公式と、両関手が第\ref{sec:descent}節の商に降りることが分かる。
+
+\begin{theorem}\label{thm:axis-fill}
+$\Lambda=V(z_1,\ldots,z_N)$ を $t$ 軸とする。次の同値と判定が成り立つ。
+\begin{align*}
+ Q_B(q):=\mathcal B_q/\thick(\operatorname{im} j_*)
+ &\simeq \mathcal C_q/\thick\{k_\lambda[t]:\lambda\in L\},\\
+ Q_B(q)=0 &\ \Longleftrightarrow\
+ \operatorname{Sing} V(\Phi_q)\subset\Lambda .
+\end{align*}
+特に全係数が非零なら $j_*$ の像が厚生成し、$j^!$ は保守的で、
+商からの接着関手は零である。
+さらに各単項式が
+\begin{equation}\label{eq:arrows}
+ M_i=z_i^{d_i}\quad\text{または}\quad M_i=z_i^{d_i}z_{s(i)},
+ \qquad d_i\ge2,\quad s(i)\ne i
+\end{equation}
+の形であれば、$Q_B(q)=0$ は $\prod_i q_i\ne0$ と同値である。
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:graded-descent}の押出しの原点の頂点をさらに零圏に押し出す。
+余極限の結合則より、片側では $j_*$ の像を殺し、
+他方では原点からの順像を殺すことになる。
+原点の $D^L(\{0\},0)$ は全指標の $k_\lambda$ で生成され、
+変数追加はそれらを $k_\lambda[t]$ に移す。
+この議論では $p_*$ が単独で局所化であることを必要としない。
+
+以下の台は通常のスキーム上で特異圏の対象の局所化が非零な点の集合をいう。
+超曲面の任意の行列因子化で、微分の二乗の式を微分すると各偏導関数の
+乗法は重みの移動を伴って零ホモトピックである。
+射影加群でも自由加群の接続を射影して使え、指標を揃えるには斉次成分を取ればよい。
+従って特異点が $\Lambda$ 上だけなら、各 $z_i$ の十分高い冪が
+特異圏で零作用する。各冪の乗法の錐を順に取ると元の対象はシフトを除きその直和因子になる。
+商に移る前のこの Koszul 複体のコホモロジー層は $\Lambda$ 上に台を持つので、
+座標イデアルの冪で濾過し、残った $k[t]$ 上で有限斉次射影分解を取ればよい。
+冪等因子もこれで尽くす。
+
+逆に、特異点の既約成分が軸の外に出れば、その被約な閉集合の
+$\Gamma$ 軌道の和の構造層を取る。成分の置換は有限である。
+軸外の一般閉点ではこの層の局所環は正則で、超曲面の局所環上では完全でない。
+もし完全ならその剰余体も超曲面上で有限射影次元となるからである。
+一方、軸上の全生成対象はその点への局所化で消える。これで逆も従う。
+
+全係数が非零なら指数行列の可逆性から変数の倍率変更で $g_q$ を $g$ に移せる。
+特異点では $\partial_t\Phi_q=f=0$ であり、対数偏微分により
+\begin{equation}\label{eq:monomial-crit}
+ 0=z_j\partial_j\Phi_q=\sum_i (\deg_{z_j} M_i)q_i M_i
+ \quad\Longrightarrow\quad q_i M_i=0\quad(\forall i).
+\end{equation}
+零座標が一つだけなら、その座標は全単項式の共通因子となる。
+$g=z_j h$ なら $h(0)=0$ で $V(z_j,h)$ は次元 $N-2$ 以上の臨界集合となり矛盾する。
+零座標が二つ以上なら $df=0$ で $dg_q=0$ となるので原点しか残らない。
+これは Lekili--Ueda, \href{https://arxiv.org/abs/2406.15915v2}{arXiv:2406.15915v2},
+Lemma 3.1 の特異集合の計算を分類によらず行ったものである。
+最後に式\eqref{eq:arrows}で $q_i=0$ なら $z_i$ 軸上では
+他の全単項式の一階微分が零であり、$df$ も零である。
+よって $t$ を任意として軸外の特異点がある。
+\end{proof}
+
+\subsection{商が残るときの保守性}
+
+重みを $\deg\chi=1$ として有理数に直し、
+$w_i=\deg e_i>0,\ w_0=1-\sum_i w_i$ と置く。
+$z\ne0$ に対し $w(z)=\min_{z_i\ne0}w_i$ とする。
+
+\begin{theorem}\label{thm:cap-slope}
+$\ker j^!\ne0$ の必要十分条件は、
+\[
+ (z,t)\in\operatorname{Sing}V(\Phi_q),\qquad
+ z\ne0,\quad t\ne0,\quad w_0+Nw(z)<0
+\]
+を満たす点があることである。
+\end{theorem}
+
+\begin{proof}
+$P=\mathbb P^{N-1}$、$S=\operatorname{Tot}_P\mathcal O(-1)$ とする。
+$S$ のチャート $i$ で $\rho_i=z_i$、$l_i=1,\ z_j=\rho_i l_j$ と書き、
+$Y$ を切る式を $F_i=\prod_j l_j$ とする。
+$S$ の上に新たな線束の全空間 $T$ を取り、
+\[
+ \Psi=g_q(\rho_i l)+s_i F_i,\qquad
+ s_j=l_j^N s_i,\qquad s_i=t\rho_i^N\quad(\rho_i\ne0)
+\]
+となるように貼る。$l_j$ はこの式ではチャート $i$ での座標である。
+$s_i$ の指標は $\chi-\sum e_j+N e_i$ である。
+$T_E$ は $T$ で $\rho=0$ とした空間とする。
+変数追加によって、次の正方形を得る。
+\[
+\begin{array}{ccc}
+ D^L(E,0)&\xrightarrow{j_*}&D^L(Y,p^*g_q)\\
+ \downarrow\wr&&\downarrow\wr\\
+ D^L(T_E,\Psi|_{T_E})&\xrightarrow{i_*}&D^L(T,\Psi).
+\end{array}
+\]
+実際、定理\ref{thm:graded-descent}の第二の同値の構成で
+$f$ を線束の切断 $F$ に替える。奇変数を局所方程式と同じ遷移で貼れば
+$\eta+s_i\epsilon_i$ は大域的であり、零切断からの順像とも可換である。
+完全忠実性は式\eqref{eq:graded-loc}と有限アフィン被覆の交叉上での
+同定から従う。被覆の各交叉はアフィンで、有限の交代 \v Cech 複体と
+帰納極限、指標成分への射影は交換できる。
+本質的全射性も同じく、$F\ne0$ で超曲面が滑らかなので
+各局所代表の恒等射を十分高い $F$ の冪が消す。
+大域的にはその冪を局所自明化ごとに共通に取ると乗法は射の
+\v Cech 濾過を一段上げるため、被覆の個数だけ反復すれば零になる。
+ここでは線束の捻りを入れた射について積と整合する濾過を用いた。
+従って $F=0$ 上の層で生成される。この閉部分は $V(F,g_q)$ 上の線束である。
+線束に無限遠切断を加えた射影直線束の相対対角分解により、
+底からの連接複体の引戻しで厚生成される。
+同変な連接延長には、開埋込みの準連接順像を同変な連接部分層の和で書き、
+開集合上で生成する有限部分を取ればよい。実際この射影束には基底の
+同変豊富束と相対 $\mathcal O(1)$ から同変豊富束があり、
+その負冪からの切断を有限個の指標成分に分けられる。
+以上は下段左についても同様である。
+
+ゆえに右随伴は $i^!$ に移る。その核は特異圏での台が $T_E$ と交わらない対象に等しい。
+実際 $i_*Li^*$ は $\rho$ の乗法の錐であり、$i^!$ は $Li^*$ の可逆な捻りである。
+錐が零なら $\rho$ は局所的に可逆作用するが、台の $\rho=0$ の点では
+局所自己射加群の有限性と中山の補題に反する。
+ここで局所射は同変性を忘れた行列因子化間の二周期複体のコホモロジーで有限生成である。
+逆に $T_E$ に沿って消えていれば制限も局所的に零である。
+局所消滅から大域消滅へは上と同じ有限濾過を恒等射の冪に使う。
+この議論は冪等因子に対しても成り立ち、台は閉で $\Gamma$ 不変である。
+
+$T_E$ の外では $\Psi$ は $\Phi_q$ そのものである。
+台の点 $(z,t)$ で $w_i=w(z)$ となる非零座標を選ぶ。
+分母を払った重みの一径数部分群を零へ動かすと、
+$l_j$ は全て有限の極限を持ち、$\rho_i$ は零に行く。
+$t=0$ または $w_0+Nw_i\ge0$ なら $s_i$ も有限の極限を持つ。
+閉性から台が $T_E$ と交わるので、条件は必要である。
+
+逆に不等式を満たせば、正整数 $d>Nh$、$h>0$ を
+$d e_i+h(\chi-\sum e_j)=0$ となるように取れる。
+$L$ の階数は一で、捩れは共通倍数で消せるからである。
+すると $z_i^d t^h$ は $T$ 上で正則な不変関数であり、各チャート $j$ で
+$l_i^d\rho_j^{d-Nh}s_j^h$ と表され $T_E$ 上で消える。
+指定点での非零値を保つ閉レベルと特異集合との交わりに、
+被約構造を入れた構造層を取る。定理\ref{thm:axis-fill}の一般点での議論により、
+これは特異圏で非零であり、しかも $T_E$ を避ける。
+\end{proof}
+
+\begin{corollary}\label{cor:cap-chain}
+$g=U^a+UV^b+VW^c$、$a,b,c\ge2$ のとき、
+\[
+ Q_B(q)=0\ \Longleftrightarrow\ q_xq_yq_z\ne0,\qquad
+ \ker j^!=0\quad\text{は全ての }q\text{ で成立する。}
+\]
+一方、$g=z_1^d+z_2^2+z_3^2+z_4^2$ で第一係数だけを零とすると、
+$\ker j^!\ne0$ は $d>6$ と同値である。
+\end{corollary}
+\begin{proof}
+三変数では各重みが $1/2$ 以下なので、最小の重みを $w$ とすれば
+$w_0+3w\ge2w>0$ である。四変数の例では第一軸で
+$w_0+4/d=-1/2+3/d$ を得る。$2\le d\le6$ では他の軸もこれ以上である。
+\end{proof}
+
+\subsection{単項式の係数を特殊化したときの像}\label{subsec:monomial-base}
+
+添字集合 $I\subset\{1,\ldots,N\}$ を選び、$i\in I$ の係数だけを
+$U=\mathbb A^I$ 上で独立に動かす。残りの係数 $a_i$ は零でもよい定数とし、
+\[
+ g_*=\sum_{i\notin I}a_iM_i,\qquad
+ \Phi_U=tf+g_*+\sum_{i\in I}q_i M_i,\qquad
+ D_I=V(f,M_i\ (i\in I))\subset\mathbb A^{N+1}
+\]
+とする。多項式写像 $T=\mathbb A^m\to U$ による代入を $\Phi_T$ と書き、
+$T$ 上の全空間で
+\[
+ \mathcal C_T=D^L(T\times\mathbb A^{N+1},\Phi_T),\qquad
+ \mathcal A_T=\thick\{k[T][t]\langle\lambda\rangle:\lambda\in L\},
+ \qquad \mathcal Q_T=\mathcal C_T/\mathcal A_T
+\]
+と置く。係数空間への群作用は自明とする。$T$ が点 $q$ なら
+$\mathcal Q_T\simeq Q_B(q)$ である。
+
+\begin{proposition}\label{prop:monomial-base}
+導来底変換による比較関手
+\begin{align*}
+ \mathcal C_U\otimes_{\Perf(U)}\Perf(T)&\longrightarrow\mathcal C_T,\\
+ \mathcal Q_U\otimes_{\Perf(U)}\Perf(T)&\longrightarrow\mathcal Q_T
+\end{align*}
+はいずれも完全忠実である。第一の像は台が $T\times D_I$ に含まれる
+対象の充満部分圏であり、第二の像はこの部分圏の $\mathcal A_T$ による商である。
+両関手が同値となる条件は共通で、
+\begin{equation}\label{eq:monomial-surj}
+ \operatorname{Sing}V(\Phi_T)\subset T\times D_I
+\end{equation}
+である。左辺は $T$ 方向の微分も用いる全空間の特異集合である。
+\end{proposition}
+
+連接層の相対外積の完全忠実性は \cite[Proposition B.1.1]{PreygelTS}、
+その像を特異台で指定する一般定理は
+Ben-Zvi--Nadler--Preygel,
+\emph{A spectral incarnation of affine character sheaves},
+\href{https://arxiv.org/abs/1312.7163v2}{arXiv:1312.7163v2},
+Proposition 2.1.9 にある。後者で滑らかな底を $U$、二つの準滑らかな
+スタックを $[V(\Phi_U)/\Gamma]$ と $T$ に取る場合に当たる。
+超曲面の非零の余法線方向では、元の全空間の特異点であるために
+$\partial_{q_i}\Phi_U=M_i$ が消えなければならない。
+以下では指標を保ったまま、特異圏とその商で使う形を直接示す。
+
+\begin{proof}
+$S=k[U]$、$R=k[T]$、$H_U=S[z_1,\ldots,z_N,t]/(\Phi_U)$ とする。
+$t$ を最優先する辞書式順序で先頭項 $tf$ はモニックなので、
+これで割り切れない単項式が $S$ 上の基底となる。
+従って $H_T=H_U\otimes_S R$ は導来底変換でもある。
+底変換はまず $S\to S\otimes_k R$ で変数を追加し、次に写像のグラフの
+方程式 $q_i-b_i=0$（$b_i\in R$）で割る操作に分けられる。
+後者は正則列で、$H_U$ の平坦性により超曲面上でも正則列となる。
+従って引戻しは有界連接性と完全性を保つ。
+
+有界連接複体の間の導来 Hom はこの底変換と交換する。
+実際、変数追加では第一変数の各次数有限な斉次自由分解と
+第二変数の有界代表を使う。各次数で有限和しか現れず、重み零部分も
+平坦拡大と交換する。グラフへの制限では、引戻しの随伴により
+第二変数にグラフの有限自由 Koszul 分解を掛ければよく、
+この操作は Hom の外に出せる。式\eqref{eq:graded-beta}は引戻しと可換なので、
+式\eqref{eq:graded-loc}の帰納極限を取っても同じ結論を得る。
+アフィン底上の圏のテンソル積では、元の対象同士の射複体を
+$-\otimes_S^{\mathbf L} R$ で拡大して安定化、冪等完備化すればよい。
+これは元の $S$ 線形 dg 圏の導来係数拡大の完全加群を取る記述であり、
+$\Perf(T)$ が $R$ で厚生成されることによる。
+従って第一の関手は完全忠実で、像は引戻しの厚閉包である。
+
+$H_U$ では $f$ または $M_i$（$i\in I$）を可逆にすると
+$t$ または $q_i$ を消去でき、その局所化は正則になる。
+従って引戻しの台は $T\times D_I$ に含まれる。
+逆にこの台条件を満たす対象には $f$ と各 $M_i$ の十分高い冪が
+指標をずらした射として零作用する。実際、全重みの
+式\eqref{eq:graded-loc}で恒等射を局所化すればよい。
+これらの冪の Koszul 複体を掛けると、対象は結果の直和因子に現れる。
+もとの対象が連接複体の像の冪等因子であれば、同じ Koszul 複体を
+その連接複体に掛けたものの像の直和因子になる。
+得られた複体のコホモロジーをイデアル $(f,M_i\ (i\in I))$ の冪で濾過すると、
+\[
+ R\otimes_k C,\qquad
+ C=k[z_1,\ldots,z_N,t]/(f,M_i\ (i\in I),g_*)
+\]
+上の斉次連接加群の順像で十分と分かる。
+
+$R\otimes_k C$ 上のこれらの加群は、$C$ 上の斉次連接加群 $F$ の拡大
+$R\otimes_k F$ で厚生成される。定理\ref{thm:graded-descent}の証明末尾の
+相対射影直線の対角分解を、$T$ の各変数について繰り返せばよい。
+$R\otimes_k F$ は $S$ 上平坦な $H_U$ 加群 $S\otimes_k F$ の引戻しである。
+特に全係数を動かすときは $g_*=0$ で、$C$ の定義イデアルは単項式イデアルとなる。
+この場合は被約化の各座標部分空間の構造層とその指標シフトだけで足りる。
+実際、冪零根による濾過の後、各成分のイデアルを順に掛けて濾過すれば、
+それらの積は零で、各商には対応する正則な成分上の有限射影分解が使える。
+
+$\mathcal A_U$ の生成対象は $\mathcal A_T$ の生成対象に移る。
+圏のテンソル積は余ファイバーと交換するから、第二の関手は第一の像の
+$\mathcal A_T$ による商を $\mathcal Q_T$ に入れる関手である。
+共通の厚部分圏によるこの商は完全忠実性を保つ。
+実際、Verdier 商の分母の錐が $\mathcal A_T$ に入れば、
+射の一端が第一の像にあるとき他端もそこにある。
+さらに商を取ると第一の像で $\mathcal C_T$ を割ったものが残るので、
+二つの本質的全射性は同値である。
+特異点が指定の台の外にあれば、定理\ref{thm:axis-fill}の証明と同じく
+その点を含む特異成分の軌道の和の被約構造層が、外の一般点で非完全となる。
+これと正則点での特異圏の消滅から式\eqref{eq:monomial-surj}を得る。
+\end{proof}
+
+\subsection{指数行列による特殊化の判定}
+
+$M_i=z^{E_i}$ と書き、$E_i$ は指数行列の第 $i$ 行とする。
+$\operatorname{supp}E_i$ はその正の成分の添字集合である。
+次の計算は行の一次独立性だけを使い、ある変数に一次の項が複数あっても成り立つ。
+
+\begin{theorem}\label{thm:monomial-incidence}
+$T$ を点 $q$ とし、$A=\{i:q_i\ne0\}$ とする。非空な零座標集合
+$Z\subset\{1,\ldots,N\}$ に対し、次の条件を課す。
+\begin{enumerate}
+ \item $i\in A$ なら $\operatorname{supp}E_i\cap Z\ne\varnothing$。
+ \item $|Z|\ge2$ なら、各 $r\in Z$ について
+ \[
+  R_r(Z)=\{i\in A:E_i|_Z=\boldsymbol\epsilon_r\}
+  \quad\text{が}\quad |R_r(Z)|\ne1
+ \]
+ を満たす。ここで $\boldsymbol\epsilon_r$ は $Z$ 上の第 $r$ 単位ベクトルである。
+\end{enumerate}
+この二条件は、$z_j=0$ となる添字がちょうど $Z$ である特異点が
+$V(\Phi_q)$ に存在するための必要十分条件である。
+従って命題\ref{prop:monomial-base}の両関手が同値となるのは、
+上の条件を満たす全ての $Z$ が各 $i\in I$ に対し
+$\operatorname{supp}E_i$ と交わるとき、かつそのときに限る。
+\end{theorem}
+
+\begin{proof}
+$\partial_t\Phi_q=0$ より $Z\ne\varnothing$ であり、
+式\eqref{eq:monomial-crit}から第一条件を得る。逆にこの条件の下では、
+$\Phi_q$ 自身と $Z$ の外の変数に関する偏微分は消えている。
+$Z=\{r\}$ なら $\partial_r f\ne0$ なので
+$t=-\partial_r g_q/\partial_r f$ と一意に決められる。
+
+$|Z|\ge2$ なら $df=0$ で、$t$ は任意である。
+$Z$ の外の座標を $u\in(\Gm)^{Z^c}$ と書くと、残りの方程式は
+\[
+ \sum_{i\in R_r(Z)}q_i u^{E_i|_{Z^c}}=0
+ \qquad(r\in Z)
+\]
+となる。一項だけなら解はない。各空でない群から添字 $i_r$ を一つ選び、
+その項で割る。現れる差 $E_i-E_{i_r}$（$i\in R_r(Z)\setminus\{i_r\}$）
+は $Z$ 上零であり、全ての $r$ を合わせても一次独立である。
+実際、群が互いに素なので、元の行の一次関係に戻したとき
+$i_r$ 以外の各行の係数がその差の係数に等しい。
+従ってこれらの差を指数とするトーラス間の写像は全射である。
+これは整数行列を Smith 標準形にすれば、$\C^\times$ 上の
+非零冪写像の全射性に帰着する。
+ゆえに各群の残りの項の比を独立に指定でき、二項以上の群では
+比の和を $-1$ とできる。これで十分性が従う。
+最後の主張は式\eqref{eq:monomial-surj}を書き直したものである。
+\end{proof}
+
+\begin{corollary}\label{cor:monomial-chain}
+全係数を独立に動かす。式\eqref{eq:arrows}で $s$ が定義域上単射とし、
+$H_r=\{i:r\in\operatorname{supp}E_i\}$ と置く。$N\ge4$ なら、
+点 $q$ で両比較関手が同値になる条件は
+\[
+ A\cap\operatorname{supp}E_i\ne\varnothing\quad(\forall i),
+ \qquad A\not\subseteq H_r\quad(\forall r)
+\]
+である。三変数で、係数空間の記号 $U$ をここから座標に転用すると、
+\[
+ g_q=q_x U^a+q_y UV^b+q_z VW^c,\qquad a,b,c\ge2
+\]
+では両比較関手が同値になる条件は $q_x q_z\ne0$ である。
+特に $q_xq_z\ne0,\ q_y=0$ のとき、底変換で商も正しく得られるが
+$Q_B(q)$ は非零である。
+\end{corollary}
+
+\begin{proof}
+$|Z|\ge2$ では定理\ref{thm:monomial-incidence}の二条件は $A\subset Z$ と同値である。
+実際、$i\in A\setminus Z$ があれば第一条件により $s(i)\in Z$ であり、
+単射性と $d_j\ge2$ により $R_{s(i)}(Z)=\{i\}$ となる。
+逆に $A\subset Z$ なら全ての $R_r(Z)$ は空である。
+$N\ge4$ なら各 $\operatorname{supp}E_i$ の補集合は二元以上を持つので、
+ある単項式を避けるこのような $Z$ が存在するのは
+$A$ がその台を避けるときと同値である。
+$Z=\{r\}$ が許されるのは $A\subseteq H_r$ のときであり、
+$|H_r|\le2<N$ なのでそのとき必ずいずれかの単項式を避ける。
+
+三変数の表示では、$q_xq_z\ne0$ なら一元の $Z$ は許されず、
+二元以上の $Z$ は $U,W$ を含むので全単項式の台を横切る。
+$q_x=0$ なら $Z=\{V,W\}$ が $U^a$ を避け、
+$q_z=0$ なら $Z=\{U\}$ が $VW^c$ を避ける。
+商の非消滅は定理\ref{thm:axis-fill}に従う。
+\end{proof}
+
+\subsection{相対比較で保存すべき部分圏}
+
+一点 $q$ を固定し、$I$ の外の係数をその点の値に保つ。
+命題\ref{prop:monomial-base}の第一の像を $\mathcal L_I(q)$ と書く。
+これは $I$ 方向に同時に延長する対象の\emph{厚閉包}であり、
+各対象自身に平坦な延長を指定するという条件より弱い。
+\begin{corollary}\label{cor:face-square}
+全ての $I,J$ について
+\[
+ \mathcal L_{I\cup J}(q)=\mathcal L_I(q)\cap\mathcal L_J(q).
+\]
+従って任意の順序で一変数ごとの条件を課せる。
+この等式は $\mathcal A_q$ で割った後も、$\mathcal Q_q$ の充満部分圏として成立する。
+\end{corollary}
+\begin{proof}
+第一の等式は台の共通部分を取ればよい。商で冪等因子が増え得るので、
+商の各対象を直接判定する。$\mathcal A_q$ は台が $\Lambda$ に入る対象の
+全体である。これは定理\ref{thm:axis-fill}と同じ Koszul 複体の議論による。
+従って $f,M_i\ (i\in I)$ をそれぞれ可逆化する関手は商にも降りる。
+その共通の核が $\mathcal L_I(q)/\mathcal A_q$ の像となる。
+実際、商の対象 $D$ とそのシフトの和 $D\oplus D[1]$ は冪等完備化前の
+商から来る。$D$ を切り出す冪等元を $e$ とすれば $1-e$ の錐だからである。
+この和の代表に局所化による判定を用い、最後に直和因子を取ればよい。
+\end{proof}
+
+例えば三変数で $q=0$ とすると、$U^a$ が可逆な座標開集合では
+全係数族の底変換は零だが、特殊ファイバーには $V=W=0$ 上の
+特異点がある。従って相対 HMS で全ての部分充填の圏を比較するには、
+固定した一つの全空間の圏の導来係数拡大だけでは足りない。
+各面で新たに圏を取り、異なる面から来る像とその交わりも比較する
+定式化なら、この障害を明示できる。これは A 側での交叉数の正値性や
+高次の整合性を保証するものではない。

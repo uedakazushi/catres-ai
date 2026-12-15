@@ -1,6 +1,8 @@
 # Research agent instructions
 
-2026-12-15 / v0.22
+2026-12-15 / v0.23
+
+The central comparison now concerns relative HMS over coordinate strata. Sections 29 and 30 compute generation, the cap kernel criterion, base change, the full normal operations and direct factors on the algebraic side. The remaining priority is geometric generation in Section 10, see research/HANDLES.md and research/STABILIZED.md, then research/RELATIVE.md. Check each comparison independently. A single family of categories need not recover the singular special fibres by base change. The Coxeter gap manuscript is independent.
 
 ## Highest-priority research directive: maximize mathematical value
 

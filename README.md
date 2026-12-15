@@ -1,6 +1,6 @@
 # catres-ai — 特異点の関手的ミラー対称性
 
-2026-12-15 / v0.22。公開研究プロジェクト。高次元の幾何的充填、一般の HMS、解消・変形の自然性は未証明。
+2026-12-15 / v0.23。公開研究プロジェクト。高次元の幾何的充填、一般の HMS、解消・変形の自然性は未証明。
 
 **最初に [研究方針](00_research_plan.md) を読む。** 次に [AGENTS.md](AGENTS.md) と [優先課題](research/TASKS.md)。Cloud再開指示は [CLOUD_CODEX.md](CLOUD_CODEX.md)。正本はmain。
 
@@ -9,6 +9,10 @@
 ## 現在の出発点として何を解くか
 
 境界を除いた圏から、境界を埋めた特異点の圏を高次積と関手まで復元する。その一般原理で、**任意変数の非退化invertible多項式についてLekili–Uedaの整数次数付きMilnor HMS予想を解き、圏的解消・stop除去・変形との自然性へ進む。**
+
+当面の中心は**各部分充填とその間の関手を含む相対 HMS** である。[第29節](papers/sections/axis.tex)で、完全充填の代数模型では零切断からの順像が厚生成すること、部分充填での cap の核の重み判定、係数の特殊化で失う部分を証明した。[第30節](papers/sections/normal.tex)は転置単項式から全高次積を構成し、可除族の直積因子と試験対象への射影を計算する。対応する [A 側の生成](research/HANDLES.md) と [相対的な比較](research/RELATIVE.md) は未証明である。
+
+別稿 [Coxeter 群の壁と安定交換子長のスペクトルギャップ](papers/coxeter-gap.tex) は有限ランクで整数鎖の正の安定交換子長を一様に下から評価し、安定反射長に関する Fournier-Facio–Lotz–Marquis の Question 1.17 に答える。放物部分群での正値性も扱う。HMS の主張とは独立である。
 
 ## [主原稿](papers/catres-ai.tex) の結果と未解決点
 

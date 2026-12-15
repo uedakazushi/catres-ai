@@ -1,0 +1,385 @@
+% !TeX root = ../catres-ai.tex
+\section{特異な射影境界の零切断と整数次数付きの積}\label{sec:normal}
+
+第\ref{sec:descent}節の順像のうち、例外因子側の随伴を計算する。
+一変数のポテンシャルと高次積の関係自体は
+\cite[Theorem 5.8]{Dyckerhoff}と第\ref{sec:ramification}節にある。
+ここでは係数の空間が節点を持ち、その上で完全でない層も必要となる。
+また、計算するのは正規方向の積である。境界の射複体をさらに最小模型に
+移せば、境界自体の高次積と組み合わされる。
+
+\subsection{零切断に沿う演算}
+$E=\partial\mathbb P^{d-1}$、$\mathcal N=\mathcal O_E(-l)$、$l\ge1$ とし、
+$Y_l=\operatorname{Tot}_E\mathcal N$、$j:E\to Y_l$ を零切断とする。
+座標に対角的に作用する対角化可能群と $\mathcal N$ の線形化を取り、
+指標群 $L$、重み $\chi$、圏 $D^L$ は第\ref{sec:descent}節の規約を使う。
+局所ファイバー座標を $\tau$ とし、重み $\chi$ の関数を
+\[
+ w=\sum_{r\ge1}F_r\tau^r,\qquad
+ F_r:\mathcal N^{\otimes r}\langle\chi\rangle\longrightarrow\mathcal O_E
+\]
+と書く。和は有限である。局所座標 $\tau$ が重み $d_0$ なら
+$\mathcal N$ の局所基底は重み $-d_0$ である。
+$\beta$ は次数 $2$、重み $-\chi$ の周期変数とする。
+
+\begin{theorem}\label{thm:normal-algebra}
+$\mathcal D=D^L(E,0)$、$\mathcal B=D^L(Y_l,w)$ と置く。
+$V_B=j_*:\mathcal D\to\mathcal B$ の右随伴は
+$R_B=Lj^*(-)\otimes\mathcal N[-1]$ であり、
+単位の三角はテンソル作用で
+\[
+ \mathcal N[-2]\xrightarrow{\beta F_1}\mathcal O_E
+ \longrightarrow R_BV_B\longrightarrow\mathcal N[-1]
+\]
+となる。ここで $\mathcal N[-2]\simeq\mathcal N\langle\chi\rangle$ である。
+monad の積は次の狭義単位的な $A_\infty$ 代数のテンソル作用で表せる。
+台は微分を除いて $\mathcal O_E\oplus\mathcal N[-1]$、第二項の
+局所基底を $v$ とし、次数を一つ下げる懸垂を $s$ とすると
+\begin{equation}\label{eq:normal-operations}
+ b_r(sv,\ldots,sv)=\beta F_r\,s1\qquad(r\ge1).
+\end{equation}
+符号規約は dg 代数で $b_1(sx)=-s(dx)$、
+$b_2(sx,sy)=(-1)^{|x|}s(xy)$ とする。
+単位三角の第一射では第二項の基底に対して符号を選んでいる。
+\end{theorem}
+
+\begin{proof}
+導来零点の間の射にも同じ $j$ を使う。これは零切断の導来底変換なので、
+二項分解の双対から $j^!=Lj^*(-)\otimes\mathcal N[-1]$ を得る。
+順像とこの右随伴はどちらも元の空間からの導来引戻しの像を保つ。
+従って商にも随伴が降りる。
+
+まず局所で乗法を含む射複体を作る。$A=\mathcal O_E$、
+$S=A[\tau]$、$B=S[\eta]$、$|\eta|=-1$、$d\eta=w$、
+$h=w/\tau$ と書く。
+$E$ 上の有界連接複体 $M$ に対し、$\eta$ が零作用する対象の順像の表示は
+\[
+ P_M=M\otimes_A S\otimes\Lambda(e),\qquad
+ |e|=-1,\quad de=\tau,\quad \eta\cdot{}=h e\wedge{} .
+\]
+$e$ の重みは $\tau$ と同じである。
+$\tau=e=0$ と置く増大写像は $B$ 線形な擬同型である。
+$M$ に射影性を仮定せずとも、多項式拡大上で $\tau$ は非零因子だからである。
+
+$M$ の上に有界な有限階数局所自由分解を $M'$ とし、
+\[
+ C_M=(B\otimes_S P_{M'})[z],\qquad
+ |z|=-2,\quad \mathrm{wt}(z)=\chi
+\]
+を使う。テンソル積微分に $(\eta_{\mathrm{left}}-h e\wedge{})\partial_z$ を
+加える。第\ref{sec:descent}節と同じく $z$ 次数の濾過で導来 Hom に使える
+分解となる。実際、$\eta_{\mathrm{left}}$ を $\eta_{\mathrm{left}}-h e\wedge{}$ に
+取り替えて $P_{M'}$ を係数とする外積変数と見れば、
+$z$ とこの変数が収縮する。アフィン上では各濾過商が上に有界な
+射影複体からの誘導である。
+
+外積 $e\wedge{}$ を $L_e$、収縮を $I_e$ と書く。
+二つの分解間の $S$ 線形な係数写像を $B$ 線形に延ばし、
+$\beta=-\partial_z$ を作用させる。周期変数の符号はここで固定する。
+係数写像と $\beta$ の有限和は合成で閉じ、微分は係数複体の微分と
+次の dg 代数 $\mathcal A$ の微分を合わせたものになる。
+\[
+ \begin{gathered}
+ \mathcal A=S[\beta]\langle L_e,I_e\rangle/
+ (L_e^2,I_e^2,L_eI_e+I_eL_e-1),\\
+ |L_e|=-1,\quad |I_e|=1,\qquad dL_e=\tau,\quad dI_e=\beta h.
+ \end{gathered}
+\]
+実際、外積代数側の微分は $\tau I_e+\beta h L_e$ との次数付き交換子である。
+この奇作用素の平方は中心元 $\beta w$ である。
+
+$Q=(h-F_1)/\tau$、$v=-I_e+\beta QL_e$ と置くと
+\[
+ dv=-\beta F_1,\qquad v^2=-\beta Q,\qquad vL_e+L_ev=-1.
+\]
+台を $D+L_eD'$、$D=f(\tau)+g(\tau)v$ と書く。
+$D'$ も同じ形であり、係数に $\beta$ を許す。
+$1,v$ の張る $A[\beta]$ 上の部分複体への射影 $p$ と
+ホモトピー $H$ を
+\[
+ p(D+L_eD')=D(0),\qquad
+ H(D+L_eD')=L_e\frac{D(\tau)-D(0)}{\tau}
+\]
+で定める。包含 $i$ と合わせて $dH+Hd=1-ip$、
+$Hi=pH=H^2=0$ である。$v$ は $I_e$ と同じ変換則を持ち、
+$L_e$ と $\tau$ の変換則は等しいので全て貼り合わさる。
+
+ここで多項式による表示が、特異な $E$ 上でも正しいことを確かめる。
+二つ目の対象を $N$ とし、まず上の係数写像において
+$N'$ を有界な代表 $N$ に増大する。これは擬同型を与える。
+実際、上の収縮を適用すると、比較する複体は
+$\underline{\operatorname{Hom}}_A(M',N')[\beta]$ と
+$\underline{\operatorname{Hom}}_A(M',N)[\beta]$ からそれぞれ
+$\beta F_1$ の錐を取ったものになる。アフィン上で $M'$ は上に有界な
+射影複体であり、直和も擬同型を保つ。
+ここで分解の間の「有限和」は
+$\underline{\operatorname{Hom}}_A(M',N')\otimes_A\mathcal A$
+を意味し、まず $A$ 上の写像を取り、次に多項式変数を加える。
+
+一方、$C_M$ から $P_N$ への全ての $B$ 線形写像の複体は、
+この増大後の係数写像の複体そのものである。
+$z^j/j!$ 上の値を取れば $(-1)^j$ を除いて $\beta^j$ の係数になる。
+$N$ は有界で $M'$ は上に有界だから、各次数で該当する $j$ も
+$M'$ の項も有限個であり、$\tau$ の次数についても一様な有限和で済む。
+$C_N\to P_N$ は擬同型なので、合成を保つ最初の表示が導来 Hom を計算する。
+$E$ 上で $w=0$ として外積因子を除いた同じ分解を用いると、
+$V_B$ は係数写像に $1\in\mathcal A$ を掛ける関手になる。
+実際 $C_M$ から $E$ 上の分解の順像に $\tau=e=0$ で写すと、
+この同定と可換である。
+
+大域的には同変な十分負の直線束の指標シフトから全射を繰り返して
+分解を選べる。射複体は有限な標準アフィン被覆の交わりで上の写像複体を取り、
+順序付き Čech 複体で全化する。合成は添字列を一点で分けるカップ積と
+複体の符号を使う。これが大域の導来 Hom を与えるのは、
+各交わりで始域の分解が導来 Hom を計算し、終域の Čech 分解への写像を
+随伴で各交わりの写像に移せるためである。対角での添字列の分割は
+増大を保ち、反復では列を二点で分けるから合成とも整合する。
+非有界な分解の間では各アフィン上の全重みの写像のうち斉次写像の直和を
+使う。各重みで先の比較が成立し、最後に重み零を取る。
+式\eqref{eq:graded-loc}によって $\beta$ を可逆化するが、
+この操作も有限の全化と交換する。
+$\eta$ が零作用する対象から厚生成されるので、これで
+$\mathcal D$ 全体での関手とその像の間の射および合成を得た。
+特に双加群としての表示は上の収縮によって二項となる。
+随伴でこの射双加群を表現する関手が $R_B V_B$ で、
+単位と積はそれぞれ $V_B$ による写像と像の間の合成に対応する。
+
+最後に $\mathcal A$ の積を収縮に沿って移す。
+懸垂後の二項積を二分木の各頂点に置き、根には $p$、
+他の出力には $sHs^{-1}$ を付ける。これは懸垂微分に対する
+ホモトピーが $-sHs^{-1}$ であるための符号である。
+移送の式は各内辺の $dH+Hd=1-ip$ を展開すれば、
+$1$ の項が結合律で消え、$ip$ の項が移した積の合成になることから従う。
+単位を含む三項以上では $Hi=pH=H^2=0$ で消える。
+入力が全て $sv$ なら、左部分木が二葉以上の項は左端に $L_e$ を持ち、
+$H$ と $p$ の双方で消える。残る木で二葉の出力は射影前に
+$s(\beta Q)$、次からは $-vL_e=1+L_ev$ により
+係数 $Q$ を順に $(Q(\tau)-Q(0))/\tau$ に置き換える。
+根で定数項を取ると式\eqref{eq:normal-operations}を得る。
+この収縮は係数複体と可換で、移送した式は制限および Čech の積にも適用できる。
+\end{proof}
+
+\subsection{三変数 chain の一つの剰余類への商}
+式\eqref{eq:divisible}を仮定し、$m=(b+1)/a$、$n=(c+1)/a$ とする。
+$g=U^a+UV^b+VW^c$ の最大対角半不変群を $\Gamma$ とし、
+指標は加法的に書く。すなわち
+\[
+ L=\langle e_U,e_V,e_W,\chi\mid
+ ae_U=e_U+be_V=e_V+ce_W=\chi\rangle .
+\]
+スカラー $\mu_a\subset\Gamma$ は $E=\partial\mathbb P^2$ 上自明に作用する。
+$\bar\Gamma=\Gamma/\mu_a$、$\bar L=\ker(L\to\Z/a)$ とする。
+$\mathcal O_E(-1)$ の点を $\rho(U,V,W)$ と書き、$\tau=\rho^a$ により
+$\pi:Y_1\to Y_a$ を得る。$Y_a$ のポテンシャルは
+\begin{equation}\label{eq:normal-chain}
+ w=\tau U^a+\tau^m UV^b+\tau^n VW^c .
+\end{equation}
+ここで射影座標は局所自明化ごとに用いる。
+$\mathcal D=D^{\bar L}(E,0)$、$\mathcal B=D^{\bar L}(Y_a,w)$ と置く。
+
+\begin{proposition}\label{prop:normal-quotient}
+$\pi_*^{\mu_a}$ は $D^L(Y_1,\pi^*w)$ から $\mathcal B$ への Verdier 商で、
+核は $E$ 上の $\mu_a$ 指標が非零の部分の零切断順像で厚生成される。
+指標零の順像は $V_B$ に移り、$\mathcal B$ はその像で厚生成される。
+従って $R_B$ は保守的で、$\mathcal B$ は定理\ref{thm:normal-algebra}の
+積に対する安定 Kleisli 圏の冪等完備化である。
+\end{proposition}
+\begin{proof}
+導来零点で $\pi$ は有限平坦で、$\pi_*^{\mu_a}\pi^*=1$ である。
+余単位 $\pi^*\pi_*^{\mu_a}M\to M$ の錐は $\rho=0$ に台を持つ。
+実際 $\rho$ が可逆なら各剰余類の成分は指標零の成分から
+$\rho$ の冪で得られる。この錐のコホモロジー層の不変部分は零であり、
+零切断のイデアルの冪で濾過すると各商も不変部分を持たない。
+各商は零切断上の層である。従って導来零点の連接圏で主張の核を得る。
+二つの関手は元の空間からの導来引戻しと交換し、商にも上の随伴が降りる。
+余単位の錐の記述も直和因子まで保たれる。残りは
+定理\ref{thm:axis-fill}を $Y_1$ に適用し、零切断の順像を商に移せば従う。
+\end{proof}
+
+\subsection{因子と試験対象}
+射影座標の頂点を $P_U,P_V,P_W$ と書く。
+以下 $\mathbf1_{m=1}$ などは条件の指示関数である。
+
+\begin{theorem}\label{thm:normal-factors}
+$\mathcal B$ の直既約な直和因子の個数は
+$1+c\mathbf1_{m=1}+\mathbf1_{n=1}$ である。
+$m=1$ なら $W=0$ 上の $U^b+V^b=0$ の軌道に対応する
+$c$ 個の $\Perf(\C)$ が最大の固有直和因子をなし、$m>1$ では
+非零な固有直和因子はない。前者で各因子の生成対象 $\Delta_i$ と
+$\mathcal D$ の軌道上の層 $K_i$ を次のように選べる。
+\[
+ R_B\Delta_i=K_i,\qquad
+ \operatorname{pr}_i V_B M=\mathcal D(K_i,M)[1]\otimes\Delta_i,
+ \qquad V_B K_i=\Delta_i\oplus\Delta_i[1].
+\]
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:normal-algebra}の射複体は $F_1$ が可逆な所で消える。
+従って $V_B M$ の間の射の計算は $F_1=0$ を含む開近傍への制限で変わらない。
+実際、補集合側を $F_1\ne0$ として有限被覆の Čech 計算を使えばよい。
+零点集合が互いに素な不変閉集合に分かれるときには、
+各閉集合以外の零点を除く開集合に制限して計算すれば、射と積は成分ごとの
+直積になる。各対象の恒等射が対応する直交冪等元に分かれ、
+命題\ref{prop:normal-quotient}により全圏も分解する。
+
+$F_1=U^a+\mathbf1_{m=1}UV^b+\mathbf1_{n=1}VW^c$ の零点集合は、
+$n>1$ で直線 $U=0$、$n=1$ で二頂点 $P_V,P_W$ を含み、
+これ以外には $m=1$ のときの上記軌道しかない。
+この軌道では $U=1$、$z=V/U\ne0$、$F_1=1+z^b$ である。
+$b=a-1$ なので $e_V-e_U$ は位数 $b$ を持ち、根全体は一軌道となる。
+安定化群の指標群は
+\[
+ \langle\chi,\lambda\mid(n-1)\chi+c\lambda=0\rangle,
+ \qquad \lambda=e_W-e_U .
+\]
+実際 $e_V=e_U$ を課し、スカラーに自明な指標だけを取ればよい。
+接線の作用は自明である。$\chi$ は無限位数であり、これで割ると
+$\lambda$ が生成する位数 $c$ の群になる。
+
+$0\le i<c$ に対し $K_i$ を軌道の構造層の $i\lambda$ 捻り、
+$\Delta_i$ を $V_B(\mathcal O_E\langle i\lambda\rangle)$ の
+この成分への射影とする。単位三角の錐から $R_B\Delta_i=K_i$ である。
+従って $\mathcal B(\Delta_j,\Delta_i)$ は $i=j$ のときだけ
+次数零に $\C$ を持つ。これらで成分を生成することも分かる。
+実際、$V_B M$ のこの成分への射影は、軌道上の近傍での $M$ の
+有限局所自由分解から計算できる。より具体的には $z\ne0$ の
+Laurent 多項式環上で有限斉次自由加群から全射を取り、核は
+射影的である。分裂写像の重み零成分により射影性は次数付きでも成立する。
+従ってこの開集合での像は自由加群の全指標シフトから厚生成される。
+軌道上で同じ指標を与える捻りは $z$ の冪で同型になり、$\chi$ はシフトになる。
+上の制限による完全忠実性と冪等完備性から生成が従う。
+
+滑らかな曲線上の一点の二項分解より
+$\mathcal D(K_i,K_j)$ は $i=j$ なら $\C\oplus\C[-1]$、他では零である。
+また $\mathcal D(M,K_i)^\vee=\mathcal D(K_i,M)[1]$ である。
+実際、局所で自由加群を試すと、後者の次数零はファイバーと接線の
+テンソル積であり、接線は安定化群上自明である。
+この同定は分解と指標の各成分で自然で、$\chi$ による次数移動も双対で反転する。
+随伴から主張の射影公式を得る。
+
+残る成分の直既約性を確かめる。三本の座標直線上の
+$\mathcal O,\mathcal O(1)$ の順像の全指標シフトを $V_B$ で写し、
+上の軌道の成分を除けば生成系になる。
+実際、三直線のイデアルの積は零なので、イデアルを順に掛ける濾過で
+各直線上の層に帰着し、各直線では対角の二項分解を使える。
+直線の線形化は、その上で恒等的には消えない一座標を重み零にして取る。
+
+頂点近傍を $A=\C[x,y]/(xy)$ とし、枝の加群を
+$D_x=A/(y),D_y=A/(x)$ と置く。座標の重みを $\alpha,\delta$ とすると、
+$y,x$ を交互に掛ける分解で、全重みの Ext は
+\[
+ \begin{aligned}
+ \operatorname{End}_A(D_x)&=\C[x],&
+ \operatorname{Ext}^{2r}_A(D_x,D_x)&=k_{-r(\alpha+\delta)}\quad(r\ge1),\\
+ \operatorname{Ext}^{2r+1}_A(D_x,D_y)&=k_{-r(\alpha+\delta)-\delta}
+ \quad(r\ge0)
+ \end{aligned}
+\]
+となる。交換した式も成り立ち、他は零である。
+正の Ext は頂点の剰余体上にあり、$F_1$ により消える。
+従って正次数の自己 Ext の単位による像と異なる枝の間の一次 Ext は
+$V_B$ の後にも残る。これは局所の式であり、交わる二枝の間では
+全 Ext が交点に支えを持つので大域でも一次 Ext を使える。
+
+各生成対象が零でない一つの成分に属するとき、その次数零自己射環が
+局所環であることを示す。まず $U=0$ 以外の枝、および $n=1$ のときの
+$U=0$ の各頂点成分を考える。各枝で $F_1$ は頂点で有限の正の位数を持つ。
+従って自己射は、通常の自己準同型の $F_1$ による商と、正の自己 Ext、
+およびその $\mathcal N[-1]$ による移動からなる濾過を持つ。
+ここで第一項は頂点での局所 Artin 環である。
+
+周期化後の次数を確かめるため $\chi$ を $1$ に送る有理数値の重みを使い、
+$e_U,e_V,e_W$ の像を
+\[
+ u=1/a,\qquad v=(a-1)/(ab),\qquad w_0=(1-v)/c
+\]
+とする。次数 $j$、有理重み $q$ の射は、整数倍の $\chi$ の重みを持てば
+周期化後の不変部分で次数 $j+2q$ となる。
+頂点 $P_V$ では $x=U/V,y=W/V$、頂点 $P_W$ では
+$x=U/W,y=V/W$ とする。$\alpha+\delta$ の有理重みを $s_0$、
+$\tau$ の重みを $d_0$ とすると
+\[
+ (s_0,d_0)=(u+w_0-2v,av)\quad\text{または}\quad
+ (u+v-2w_0,aw_0).
+\]
+いずれも $s_0<1$、$s_0+d_0<3/2$ である。
+実際 $v\le1/a$、$w_0<1/c$ であり、$a\ge3$ なら $c\ge a-1$、
+$a=2$ なら $b,c\ge3$ である。
+よって $r\ge1$ で $2r(1-s_0)$ と $2r(1-s_0)+1-2d_0$ は正である。
+次数零は上記 Artin 環の指標零部分だけとなる。
+単位を通る射の合成は元の積なので、これは局所環である。
+
+$n>1$ では $B_0=\{U=0\}$ の枝全体が残る。
+$F_1$ はこの枝上で零であり、自己射に対する乗法も零である。
+正の層 Ext は両端点に支えを持ち、先ほどの評価がそのまま使える。
+層 Hom は $\mathcal O_{B_0}$ である。移動後の
+$H^1(B_0,\mathcal O(-a))$ は $V^{-j}W^{-(a-j)}$、$1\le j<a$ の
+Čech 表示を持ち、次数は $2-2(jv+(a-j)w_0)>0$ である。
+ここでは $n>1$ より $w_0<1/a$ を使った。
+従ってこの枝の生成対象の次数零自己射は $\C$ である。
+
+最後に各成分でこれらの生成対象が非零射で、向きを問わず連結であることを示す。
+頂点だけの成分では $\mathcal O(1)$ の捻りも頂点の座標で自明化できる。
+$P_V$ では二枝間の相互の一次 Ext により、同じ枝の指標を
+$\alpha+\delta$ だけ動かせる。$n=1$ なら $y$ の枝では
+$F_1=y^c$、$c\ge2$ なので $y$ の乗法で $\delta$ も動かせる。
+$n>1$ なら $B_0$ 上の $V,W$ の二切断によって
+$\mathcal O,\mathcal O(1)$ を結び、同時に $\delta$ だけ動かせる。
+これらの切断は $B_0$ の一般点で残る。
+$P_W$ だけの成分でも二枝間を往復し、さらに $x$ の枝の
+$F_1=x^a$ に対して $x$ の乗法を使えばよい。
+各頂点で二つの座標比の重みは $\bar L/\Z\chi$ を生成する。
+実際 $\bar L$ の残る生成元は分母の座標の重みの $a$ 倍であり、
+$ae_U=\chi$ を使って消せる。従って全ての指標シフトが連結である。
+$n>1$ では $P_W$ 側の別の枝も一次 Ext で $B_0$ に結ばれる。
+
+以上で直既約性が従う。残る各成分には頂点の正の偶数次の自己 Ext が
+無限にある。指標を $\Z\chi$ で割った群は有限なので、
+無限個の $r$ で不変部分に移り、上の次数は無限に増える。
+従ってこれらの成分は固有でない。
+\end{proof}
+
+\begin{corollary}\label{cor:normal-linear}
+$m=n=1$ とする。$b=c=a-1$、$G=\Z/(bc)$ と置くと、整数次数で
+\[
+ \mathcal B\simeq
+ \Perf(\C)^{\oplus c}\oplus
+ \Coh^G(\operatorname{Spec}\C[y]/(y^a))\oplus
+ \Coh^G(\operatorname{Spec}\C[x]/(x^{a+1}))
+\]
+となる。$G$ は指標群であり、$y,x$ の重みは順に $1,c-1$ である。
+$Z=V_E(F_1)$、$i:Z\hookrightarrow E$ とすれば、右辺は
+$D^{\bar L}(Z,0)$ であり、$V_B$ は $Li^*$ に対応する。
+\end{corollary}
+\begin{proof}
+$F_1$ は各枝において非零なので Cartier 因子を定める。
+式\eqref{eq:normal-operations}で二項以上の $v$ のみの積は全て零である。
+従って monad の代数は $\mathcal O_Z$ の Koszul 分解であり、
+$\mathcal N[-2]=\mathcal N\langle\chi\rangle=\mathcal O_E(-Z)$
+を用いると $i_*Li^*$ の積と単位に一致する。
+
+$P_V$ では $xy=0$ に $x+x^a+y^c=0$ を加えると
+局所的に $x=-y^c$、$y^{c+1}=0$ である。
+実際 $x(1+x^{a-1})=-y^c$ で括弧内は単元であり、$xy=0$ を使える。
+$P_W$ では $xy=0$ に $x^a+y=0$ を加えて $x^{a+1}=0$ を得る。
+各点の単純層は順に $y=0$ の枝と $x=0$ の枝の構造層を
+$Li^*$ で引き戻した直和因子である。それぞれ枝上では単純零点だからである。
+滑らかな軌道の部分も $Li^*\mathcal O_E$ の直和因子であり、全指標の捻りを
+合わせれば単純層が揃う。従って $Li^*$ の像は厚生成し、
+命題\ref{prop:normal-quotient}と同じ安定 Kleisli 圏から同値を得る。
+
+$\delta=e_W-e_V$ とすると $e_U-e_V=c\delta$、
+$\bar L=\Z\chi\oplus(\Z/(bc))\delta$ である。
+従って $P_V$ の変数の重みは $\delta$、$P_W$ の変数の重みは
+$(c-1)\delta$ となる。各座標環が $\chi$ 成分を持たないので、
+その成分が零の加群を取れば、周期化後もその間の射は通常の
+$G$ 次数付き加群の導来 Hom に等しく、他の成分はシフトで得られる。
+これが表示した有界連接圏を与える。
+\end{proof}
+
+定理\ref{thm:normal-factors}は定理\ref{thm:max-proper}と
+系\ref{cor:actual-structure}の試験対象の公式に対応する。
+ただし、ここでは代数側での商と随伴を計算した。
+境界の圏の同値が単位のファイバーと式\eqref{eq:normal-operations}を
+幾何側の演算に送ることは別途証明する必要がある。

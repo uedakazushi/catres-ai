@@ -1,6 +1,12 @@
 # 一次資料と適用範囲
 
-2026-12-15 / v0.22。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+2026-12-15 / v0.23。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+
+## 充填と特殊化
+
+* [Lekili–Ueda 2406.15915v2](https://arxiv.org/abs/2406.15915v2) Lemma 3.1 の軸の計算、§4、[1806.04345v5](https://arxiv.org/abs/1806.04345v5) §1.5 の相対変形。第29節は軸自体の新規性を主張しない。商と cap の判定で別の空間を用いる。非コンパクトな座標因子、連結性、停止条件と後続文献は [相対巻き](RELATIVE.md) §1 参照。
+* [Ben-Zvi–Nadler–Preygel 1312.7163v2](https://arxiv.org/abs/1312.7163v2) Prop.2.1.9、[Preygel 1101.5834](https://arxiv.org/abs/1101.5834) Prop.B.1.1。連接圏の底変換の像は既知。第29節では指標付き特異圏とその商で直接証明し、指数行列の判定に移す。正規方向の高次積は Dyckerhoff Thm.5.8 と主稿第3節も参照。
+* [Fournier-Facio–Lotz–Marquis 2504.00229v1](https://arxiv.org/abs/2504.00229v1) Remark 1.14、Question 1.17、Cor.3.5、[Chen–Heuer 2012.04088v3](https://arxiv.org/abs/2012.04088v3) Thm.6.16、Cor.6.18–19。直角型の鎖のギャップは既知。一般の壁木、放物閉包、有限指数移送と区間計数の使用箇所は[独立稿](../papers/coxeter-gap.tex)に明記した。arXiv の stable reflection length、Coxeter と stable commutator length、gap の関連検索および後続の群作用の研究で同じ一般定理は確認できなかった。網羅的先取性は未確定。Question 1.18 は扱わない。
 
 ## 主目標の固定出典
 

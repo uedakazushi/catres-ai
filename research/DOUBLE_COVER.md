@@ -1,6 +1,6 @@
 # 二重分岐の積と標識を忘れた判別
 
-2026-12-15 / v0.22。証明は [主稿第8節](../papers/sections/chain.tex) と [第10節](../papers/sections/double.tex)。係数は複素数、二周期。\(V=\{x^2y+y^3z+z^7=3\},\ h=xy^2z^4,\ f=h^2\)。有限切出しと完成、二つの stop は定理10.1に従う。
+2026-12-15 / v0.23。証明は [主稿第8節](../papers/sections/chain.tex) と [第10節](../papers/sections/double.tex)。係数は複素数、二周期。\(V=\{x^2y+y^3z+z^7=3\},\ h=xy^2z^4,\ f=h^2\)。有限切出しと完成、二つの stop は定理10.1に従う。
 
 ## 証明済みの判定
 
