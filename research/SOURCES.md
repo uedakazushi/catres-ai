@@ -1,6 +1,6 @@
 # 一次資料と適用範囲
 
-2026-12-15 / v0.21。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+2026-12-15 / v0.22。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
 
 ## 主目標の固定出典
 
@@ -79,6 +79,14 @@
 ## 局所被覆で測る充填の演算（第20節）
 
 Ganatra–Pardon–Shende, arXiv:1809.03427v4 の (1.5), Theorem 1.5, Lemma 2.2, Definitions 2.8, 2.15, Proposition 2.17, Lemma 2.18, Definition 2.20, Proposition 2.21, Definition 2.25, Lemma-Definition 2.28(ii), Remark 2.30, §7.2 (7.7)–(7.9) の記述を確認。順序付きの巻き、継続、局所化と積関手を使った。円板のリンクの関係は第3節で使用した Sylvan Proposition 3.6。これらの結果自体を新規としない。今回の比較は、局所被覆だけで積を計算し、射影後の一周を単位三角の作用と照合する。一般の被覆における wrapped 圏の降下や任意の部分領域からの充満忠実性を引用したものではない。
+
+## 自由積、分岐被覆、周辺円（第27–28節）
+
+* Avery–Chen, Stable Torsion Length, [2103.14116v2](https://arxiv.org/abs/2103.14116v2), Theorem B、§4.1、Theorem 6.6、Remark 6.7。有限群の自由積での有理性と計算可能性、二因子の積の安定値、三つの巡回群での安定値は既知。無限位数を許す場合の難点を明記している。独立稿の例6は同じ群で位数と一乗の長さと安定長が一致するのに、共通の元との積の安定長が異なる例を与える。先行論文の反例とは称しない。
+* Drake–Peters, [An upper bound for reflection length in Coxeter groups](https://doi.org/10.1007/s10801-021-01016-y), Lemma 6 は普遍 Coxeter 群の Coxeter 元の各冪で反射長を計算済み。Slutsky, [1111.1538v2](https://arxiv.org/abs/1111.1538v2) Corollary 6.4, Proposition 6.5(iii) の Graev 距離の最大性も参照。Pervova–Petronio, [math/0508434](https://arxiv.org/abs/math/0508434) Theorem 2.7, p.1964 とその直後では一つの全分岐を含む適合分岐データの実現を既知の定理として述べている。二部森による構成はこの存在結果の必要な場合を自足的に示す。指定個数の正の分解、異なる位数の有限冪、無限位数を含む双対公式、円板における実現の先取性はいずれも未確定。
+* 第28節は第20節と同じ Ganatra–Pardon–Shende 1809.03427v4 Lemma 2.2, Lemma-Definition 2.28(ii), Definition 2.25 と第16、22節のグラフ・持上げの比較を使う。多角形に指定した殻、正の巻数の下限と上三角の式の多項式による補正は主稿に論証した。既知の巻きの比較から幾何的な係数の値を仮定していない。
+
+## 単位三角と直積因子、積の族（第21–26節）
 
 第26節の原文照合と適用範囲は次の通り。
 

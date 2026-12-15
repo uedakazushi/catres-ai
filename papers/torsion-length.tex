@@ -1,0 +1,45 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=25mm,vmargin=20mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{example}[theorem]{例}
+\newtheorem{lemma}[theorem]{補題}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\title{自由積における正の共役分解と各冪の torsion length}
+\author{}
+\date{2026年12月15日\quad 研究稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+巡回群の自由積で、各生成元を一度ずつ使う語の正の冪を、指定個数の各生成元の
+共役の積に書くための必要十分条件を与える。必要性には簡約語の音節と
+色の変化を測る関数を用い、十分性には指定した分岐を持つ多項式を構成する。
+さらに、任意の群の自由積で各因子から一つずつ有限位数元を選んだ積について、
+全ての正の冪の torsion length を求める。因子数と冪を固定すると、
+長さは選んだ元の位数のうち小さい方から二つだけで決まる。
+無限位数を許すと、各元の位数、一乗の長さ、安定長が一致しても積の安定長が異なり得る。
+各冪の長さから積の安定長を与える一変数の双対公式と二因子への帰着も示す。
+\end{abstract}
+
+\section{二つの長さと分岐被覆}
+例えば $x,y$ がそれぞれ位数三の巡回群の生成元であるとき、
+自由積において $(xy)^2=x(yxy^{-1})y^2$ は有限位数元三個の積である。
+一方 $x,y$ 自身の共役だけなら各二個が必要である。
+より一般に最初の問題では各因子について個数を指定し、第二の問題では
+任意の有限位数元を使って総数を最小化する。
+両方に現れる境界は、次数 $k$ の多項式の有限分岐次数の総和 $k-1$ である。
+以下では正の分解を定理\ref{thm:word-positive}で、
+有限位数元による長さを定理\ref{thm:finite-torsion}で扱う。
+両者に共通の被覆の存在定理と、安定長や反射長に関する先行結果は末尾に記す。
+
+\input{sections/word}
+\input{sections/torsion}
+\end{document}
