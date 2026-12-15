@@ -1,10 +1,10 @@
 # 現行研究ノート
 
-2026-12-15 / v0.26。一般の再構成は[RECONSTRUCTION](RECONSTRUCTION.md)、本書は元ノートの幾何・具体的障害を保持する。完全証明は主稿を参照する。三変数 chain の無限族での整数次数付き Milnor fibre HMS については [GLOBAL](GLOBAL.md) から再開する。
+2026-12-15 / v0.27。一般の再構成は[RECONSTRUCTION](RECONSTRUCTION.md)、本書は元ノートの幾何・具体的障害を保持する。完全証明は主稿を参照する。三変数 chain の無限族での整数次数付き Milnor fibre HMS については [GLOBAL](GLOBAL.md) から再開する。
 
 ## 係数空間と HMS
 
-優先する比較は [再構成ノート](RECONSTRUCTION.md) の冒頭と [相対巻き](RELATIVE.md) に記す。[第31節](HANDLES.md)で三変数 chain の有限領域の生成を得た。[第32–35節](BRIDGE.md)で可除族について零切断との随伴の比較を得た。自由積から派生した [Coxeter 群のギャップ定理](../papers/coxeter-gap.tex) は放物閉包のランクに比例する周期数だけ壁を調べると収束することを使う。こちらは相対 HMS の仮定にも帰結にもしていない。
+[係数の分岐](RAMIFIED.md) で任意次元の代数的な全ファイバー復元を得た。優先する比較は [再構成ノート](RECONSTRUCTION.md) の冒頭と [相対巻き](RELATIVE.md) に記す。[第31節](HANDLES.md)で三変数 chain の有限領域の生成を得た。[第32–35節](BRIDGE.md)で可除族について零切断との随伴の比較を得た。自由積から派生した [Coxeter 群のギャップ定理](../papers/coxeter-gap.tex) は放物閉包のランクに比例する周期数だけ壁を調べると収束することを使う。こちらは相対 HMS の仮定にも帰結にもしていない。
 
 ## 1. 記法と確実性
 

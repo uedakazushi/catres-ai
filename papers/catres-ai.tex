@@ -32,7 +32,7 @@
 \DeclareMathOperator{\thick}{thick}
 \title{三変数 chain の Milnor fibre のミラー対称性と境界充填}
 \author{}
-\date{2026年12月15日\quad v0.26（研究中の原稿）}
+\date{2026年12月15日\quad v0.27（研究中の原稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,6 +50,12 @@ Lekili--Ueda の整数次数付き wrapped ミラー対称性を証明する。
 また一般の境界充填について、一周の自然変換を用いる既存の公式に反例を与え、
 球面随伴の像、商と接着関手からの再構成を示す。
 巡回型の滑らかな拡張に対しては非可換曲線のコンパクト化を分類する。
+さらに任意次元の転置単項式の族について、相対的な滑らかさと
+各点での底変換が全対象を尽くすことの同値を示す。
+各係数の平方根を加えてから行列因子化を取ることで、全ての座標面を
+同時に復元する相対的に滑らかな圏を構成する。
+標準的な chain と loop の直和では、滑らかな有限被覆に必要な
+最小次数は変数の個数を $N$ として $2^N$ である。
 \end{abstract}
 
 \section{Introduction}
@@ -293,6 +299,26 @@ $a\mid b+1,\ a\mid c+1$ を満たす全ての三変数 chain で、
 負の一周が与える $\mathcal O_E(-1)$ が、脚の間の法線束の作用と相殺する。
 一周の $a$ 乗の同定だけではここで必要な直線束は決まらない。
 
+第\ref{sec:relative-smooth}節では任意次元の代数側について
+二つの滑らかさを区別する。定理\ref{thm:smooth-all-atomic}は
+零切断像の厚閉包が滑らかな係数を決定する。一方、
+定理\ref{thm:relative-smooth}は係数空間上の相対対角が完全である範囲を、
+各点で全ての対象を底変換から回収できる範囲として特徴付ける。
+三変数 chain では前者が三係数の非消滅を要求するのに対し、
+後者では中央の係数は消えてよい。
+
+この障害には分岐による解消がある。定理\ref{thm:root-family}により、
+任意次元で各転置単項式の係数を $s_i^2$ としてから全空間の行列因子化圏を取ると、
+任意のアフィン空間からの多項式代入と圏の形成が可換になる。
+鍵はファイバーの臨界点で係数空間に沿う微分も消えることである。
+標準的な原子型でこの $2^N$ 重被覆は滑らかな被覆の中で最小であり、
+最小次数の Galois 被覆は原点上の形式近傍で座標変換を除き一意である
+（定理\ref{thm:minimal-cover}）。
+命題\ref{prop:root-objects}は各面上の対象から全空間の対象を構成し、
+命題\ref{prop:stack-blocks}は根の選択の群も同変性に含めた場合を扱う。
+これは相対 HMS の代数側を与える。交叉数に重みを付けるだけでは
+得られない対象を幾何側でいかに構成するかが残る。
+
 以下に続くカスプと Brieskorn--Pham の比較は、高次元でどの接着を保つべきかを
 検討するための試験である。
 
@@ -362,6 +388,8 @@ Lekili--Uedaの結果がある\cite{LU2022,LU2024}。
 \input{sections/general}
 \input{sections/allstops}
 \input{sections/global}
+\input{sections/relative-smooth}
+\input{sections/ramified-base}
 \input{sections/matrix-packets}
 
 \section{トーラス上のMorse束}\label{sec:packet}

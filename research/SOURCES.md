@@ -1,6 +1,13 @@
 # 一次資料と適用範囲
 
-2026-12-15 / v0.26。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+2026-12-15 / v0.27。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+
+## 相対滑らかさと係数の分岐
+
+* [Ballard–Favero–Katzarkov 1105.3177v5](https://arxiv.org/abs/1105.3177v5) Propositions 3.14, 3.15, 5.11、Theorem 5.15、Lemma 5.24 の証明、Lemma 5.31。体上での外積生成と対角の核の同定を用いる。指標の核が有限で対角の誘導が連接。非同変二周期版の台が開閉なら滑らかという向きは [Preygel 1101.5834v1](https://arxiv.org/abs/1101.5834v1) Theorem 8.1.1(ii)。
+* [Dao–Takahashi 1203.1955v3](https://arxiv.org/abs/1203.1955v3) Theorems 7.1(2), 7.3(6) に局所 Gorenstein と超曲面での強生成の障害。[Steen–Stevenson 1409.0645v1](https://arxiv.org/abs/1409.0645v1) Theorem 3.1 の証明、[Liu 2202.09584v1](https://arxiv.org/abs/2202.09584v1) §3.7, Proposition 3.11 に Koszul 冪と零化イデアルの方法。主稿では同変な台の開閉判定、単一の元による冪零指数の線形評価と相対対角への応用を記した。
+* [Brav–Dyckerhoff 1606.00619v1](https://arxiv.org/abs/1606.00619v1) Theorem 6.1 の押出しの対角。[Bergh–Lunts–Schnürer 1601.04465v2](https://arxiv.org/abs/1601.04465v2) Definition 3.5、Theorems 4.7, 4.9、(4.5)–(4.6) は根スタックの Perf の分解。第38節では正則列の条件を確かめ、有界連接圏と特異圏での証明も付けた。
+* [Ben-Zvi–Nadler–Preygel 1312.7163v2](https://arxiv.org/abs/1312.7163v2) Proposition 2.1.9 の特異台付き底変換がグラフの式の背景。差商での構成を与え、独立変数の二つのポテンシャルの差から相対対角へ適用した。一般の底変換定理そのものの新規性は主張しない。転置単項式族に対する平方根被覆とその最小性を同じ形で扱う先行定理は今回の調査では確認できていない。
 
 ## Milnor fibre と両側の関手
 

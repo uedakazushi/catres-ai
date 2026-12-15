@@ -1,0 +1,359 @@
+% !TeX root = ../catres-ai.tex
+\section{係数の特殊化と相対的な滑らかさ}\label{sec:relative-smooth}
+
+第\ref{sec:axis}節の像が全体に一致しないとき、その差を圏の内部で
+検出できるだろうか。単項式ごとに変数を取る族では、
+点への底変換の失敗を相対対角の非完全性で特徴付けられる。
+以下の滑らかさは、指定した底の上で対角双加群がコンパクトであることをいう。
+基礎体は $\C$ である。
+
+\begin{theorem}\label{thm:relative-smooth}
+第\ref{subsec:monomial-base}節の $U=\mathbb A^I$ と $\Phi_U$ を取る。
+$B\subset U$ を空でない主開集合とし、
+$\mathcal C_B=D^L(B\times\mathbb A^{N+1},\Phi_B)$ と書く。
+以下は同値である。
+\begin{enumerate}
+\item $\mathcal C_B$ は $B$ 上滑らかである。
+\item 全閉点 $q\in B$ で
+ $\mathcal C_B\otimes_{\Perf(B)}\Perf(q)\to\mathcal C_q$ は同値である。
+\item 全閉点 $q\in B$ でこの底変換の始域は $\C$ 上滑らかである。
+\item 全閉点 $q\in B$ でこの始域は強生成対象を持つ。
+\item 全閉点 $q\in B$ で $\operatorname{Sing} V(\Phi_q)\subset D_I$ が成り立つ。
+\end{enumerate}
+特に全係数を独立に動かす三変数 chain の相対滑らかさの最大開集合は
+$q_xq_z\ne0$ である。これは一脚の零切断像についての系\ref{cor:smooth-stratum}の
+$q_xq_yq_z\ne0$ という条件とは異なる。
+\end{theorem}
+
+以下では相対対角の構成に先立ち、必要性に使う台の判定を証明する。
+ここでの強生成は有限個の対象からシフト、有限直和、直和因子と
+回数に一様な上界のある拡大で全ての対象が得られることを指す。
+
+\subsection{閉集合を指定した行列因子化と生成段数}
+
+$X$ を滑らかなアフィン多様体、$\Gamma$ を対角化可能群、
+$L$ をその指標群とし、$\chi$ は無限位数、$L/\Z\chi$ は有限とする。
+$w$ は重み $\chi$ の正則関数で各成分で恒等的に零ではないとする。
+$\Sigma=\operatorname{Sing} V(w)$、$Z\subset X$ を不変閉集合とし、
+$\mathcal T_Z\subset D^L(X,w)$ を、同変性を忘れた特異圏での台が
+$Z$ に含まれる対象の充満部分圏とする。
+
+\begin{proposition}\label{prop:smooth-clopen}
+$\mathcal T_Z$ が滑らかであること、強生成対象を持つこと、
+$Z\cap\Sigma$ が $\Sigma$ で開かつ閉であることは同値である。
+開閉でなければ、$Z$ のイデアルの斉次生成元 $f_1,\ldots,f_s$ に対し、
+一つの同変行列因子化 $M$ と一つの $f_j$ があり、
+\[
+ K_n=M\otimes K(f_1^n,\ldots,f_s^n)\ \in\ \mathcal T_Z
+\]
+上の $f_j$ の冪零指数は、同変性を忘れても $n-c$ 以上 $n$ 以下である。
+$c$ は $n$ によらない。特に任意の固定した有限生成族からの
+$K_n$ の生成段数は少なくとも線形に増大する。
+\end{proposition}
+
+局所 Gorenstein 環での台と有限次元の関係には
+\href{https://arxiv.org/abs/1203.1955v3}{Dao--Takahashi, Theorems 7.1(2), 7.3(6)}
+がある。Koszul 複体と零化イデアルを用いた強生成の障害は
+\href{https://arxiv.org/abs/1409.0645v1}{Steen--Stevenson, Theorem 3.1 の証明}、
+\href{https://arxiv.org/abs/2202.09584v1}{Liu, \S3.7, Proposition 3.11}
+も参照されたい。ここでは同変対象を保ち、同じ一つの元の冪で
+定量的に測り、係数の特殊化に適用する。開閉なら滑らかという向きの
+非同変二周期版には \href{https://arxiv.org/abs/1101.5834v1}{Preygel,
+Theorem 8.1.1(ii)} がある。
+
+\begin{proof}
+まず全圏は滑らかである。以下
+\href{https://arxiv.org/abs/1105.3177v5}{Ballard--Favero--Katzarkov,
+arXiv:1105.3177v5} を BFK と略す。BFK, Theorem 5.15 と
+Lemma 5.24 の証明により、対角双加群は $w_1-w_2$ に対する
+\[
+       \operatorname{Ind}^{H}_{\Delta\Gamma}\Delta_*\mathcal O_X,
+       \qquad H=\Gamma\times_{\Gm}\Gamma
+\]
+に対応する。実際、$\Gamma^2$ 上の二指標の差は無限位数である。
+$\chi$ の微分は非零なので、作用を微分すれば $dw=0$ は $w=0$ を含意し、
+差の零点の特異集合は $V(w)^2$ に入る。これが台に関する仮定を与える。
+$H/\Delta\Gamma=\ker\chi$ は有限だから上の核は有限個のグラフの層の和で、
+同論文 Lemma 5.31、Proposition 3.15 によりコンパクトである。
+
+$Z\cap\Sigma$ が開閉なら、その補集合とそれぞれに台を持つ部分に
+全圏が直積分解する。実際、二つの不変閉集合を分離する関数は、
+イデアルの和が単位イデアルなので重み零に取れる。
+この関数を $u$ とすれば、各対象の上で $u^n(1-u)^n$ は十分大きい
+$n$ で零である。有限射影的な因子化の二周期自己射のコホモロジーが
+有限加群であることを使い、零ホモトピーは重み零の成分を取ればよい。
+冪等因子にも同じことが言える。互いに素な二多項式により
+各対象を二つに分ければ、一方で $u$、他方で $1-u$ が冪零で、
+両者の射は全次数で零となる。従って各因子の対角も完全である。
+
+滑らかな小さい安定圏は体上では強生成対象を持つ。
+補題\ref{lem:uniform-nilpotence}の対角の有限表示を対象で評価すれば、
+固定した有限族のシフトの任意直和から有限段の拡大と直和因子で
+各表現可能加群が得られる。ここで拡大は直和因子を最後にまとめて取れる。
+各段は同じ段数の有限和の構成の濾過余極限である。
+実際、次の層の有限部分和からの付着射はコンパクト性により
+下の層のある有限段階を経由し、そのような選択は共通の先で比較できる。
+これは有限部分和についての射空間が濾過余極限と交換することから、
+高次の同位も含めて従う。最後の表現可能加群もコンパクトなので、
+既に一つの有限段階の直和因子となる。
+
+逆に $Z\cap\Sigma$ が開閉でなければ、$Z$ に含まれず $Z$ と交わる
+既約成分 $C$ がある。$C$ の $\Gamma$ 移動の被約和の構造層を
+安定化して $M$ とする。定理\ref{thm:axis-fill}の証明と同様に
+$C$ の一般点で $M$ は零にならない。閉点 $p\in C\cap Z$ で局所化し、
+同変性を忘れ、有限射影的な代表の自己射の二周期複体を $A$ と書く。
+$R=\mathcal O_{X,p}$、$I=(f_1,\ldots,f_s)R$ として
+\[
+       P=A^0/d A^1,\qquad J=R[1_M]\subset P
+\]
+とする。ここで $J$ は恒等射の張る巡回部分加群である。
+$P$ では閉射に限定しない。$C$ の一般点での非消滅から
+$I^rJ\ne0$ が全 $r$ で成り立ち、Nakayama の補題で
+$I^rJ/I^{r+1}J\ne0$ である。従ってある $j$ について
+$f_j^e[1_M]\notin I^{e+1}J$ が全 $e$ で成り立つ。
+実際、どの生成元の初期形式も随伴次数加群の次数零の生成元を
+ある冪で殺せば、十分高い次数は全て零になる。
+
+$K_n$ には Koszul 微分が斉次となる指標を付ける。
+$f_j^n$ は標準のホモトピーで零作用する。
+もし $f_j^e1_{K_n}$ が零ホモトピックなら、そのホモトピーの
+Koszul 次数 $(0,0)$ の成分を取ると
+\[
+           f_j^e[1_M]\in J\cap I^nP\subset I^{n-c}J\quad(n\ge c).
+\]
+最初の包含は非対角の項が $f_i^n$ の倍数になるためであり、
+二つ目は Artin--Rees による。従って $e\ge n-c$ である。
+一方、$\mathcal T_Z$ の各対象では $f_j$ は同変性を忘れれば
+台の条件で冪零である。固定した有限族が $f_j^b$ で消えれば、
+それから $r$ 層の拡大で得る対象は $f_j^{br}$ で消える。
+従って $r\ge(n-c)/b$ であり、主張が従う。
+\end{proof}
+
+この段数の増大の次数は最良である。生成族に $K_1$ の
+$L/\Z\chi$ の各代表による捻りを加えれば、$s(n-1)+1$ 層で足りる。
+実際、$K(f_i^n)$ は対角に $f_i$、直上に単元を持つ $n$ 次二重対角行列の
+二項複体に同値である。冪に応じて指標をずらし、単元で消去すればよい。
+各因子の旗のテンソルに和の濾過を入れると各層は
+$K_1$ の捻りの直和で、$\chi$ の移動は次数シフトである。
+
+\subsection{相対対角と特異集合の連結性}
+
+\begin{proof}[定理\ref{thm:relative-smooth}の証明]
+まず固定した $q$ で $\Sigma_q=\operatorname{Sing} V(\Phi_q)$ が
+連結であることを示す。$t$ の重みには正値性を仮定しない。
+二座標以上の $z_j$ が零なら $df=0$ で、
+$dg_q=0$ を保ったまま $z$ の正の準斉次重みで $t$ 軸に縮められる。
+軸自身は $\Sigma_q$ に含まれる。
+
+零座標が $z_r$ のみなら式\eqref{eq:monomial-crit}により
+有効な全単項式は $z_r$ で割れる。他の変数を $u$ と書き、
+$p=\prod u_j,\ h=\partial_r g_q|_{z_r=0}$ と置けば、
+この層はトーラス上の $tp+h=0$ のグラフ全体である。
+$h(0)=0$ である。$p,h$ が互いに素ならこの多項式は既約で、
+グラフの閉包は原点を含む。共通因子 $u_j$ があれば、約分した後
+他の座標を非零に固定し $u_j\to0$ とすると $t$ は有限値に収束する。
+$h=0$ でも同じである。従ってどのグラフの閉包も二座標以上が零の部分と会う。
+
+命題\ref{prop:monomial-base}は主開集合上でも使える。
+実際、係数環の局所化と点への代入を合成すれば同じ底変換になる。
+局所化での圏の同定は、超曲面上の有限斉次表示の分母を払い、
+射には有限射影的な因子化からの射複体を使えばよい。
+従って各点の比較関手は完全忠実で、像は $\mathcal T_{D_I}$ である。
+$D_I$ は $t$ 軸を含むから、連結性と命題\ref{prop:smooth-clopen}で
+(2)--(5) が同値となる。(1) から (3) は底変換が対角の有限表示を保つためである。
+
+(5) から (1) を示す。ここで必要な対角と外積の計算を
+BFK, Propositions 3.14, 5.11 および Lemma 5.24 の証明にならって、
+共通の係数環の上で行う。一般の相対 Thom--Sebastiani 同値は仮定しない。
+
+$B=\operatorname{Spec}A$ を滑らかなアフィン開とし、
+$X=B\times\mathbb A^{N+1}$、$W=\Phi_B$ と書く。
+$\Gamma$ の指標 $\chi$ は無限位数で核は有限とする。
+$H=\Gamma\times_{\mathbb G_m}\Gamma$ とし、
+$\mathcal C_B$ の冪等完備化前の模型には成分が有限射影的な
+$\Gamma$ 同変因子化を用いる。
+$X\times_B X$ 上の差 $W_1-W_2$ の $H$ 同変連接因子化 $K$ に対し、
+次の $\mathcal C_B$ 双加群を取る。
+\[
+ \mathcal K(E,F)=
+ \operatorname{Hom}^{\bullet}_H(E\boxtimes_A F^\vee,K).
+\]
+始域の二成分は有限射影的で $H$ は対角化可能だから、
+連接因子化の短完全列を複体の各次数で完全な列に移す。
+従ってこの操作は絶対導来圏を経由する。
+$K=\operatorname{Ind}_{\Delta\Gamma}^H\Delta_*\mathcal O_X$
+を一成分だけの因子化とすれば、誘導の剰余空間は $\ker\chi$ で有限であり、
+連接性を保つ。制限と誘導の随伴、対角への引戻しにより
+\[
+ \mathcal K(E,F)=\operatorname{Hom}^{\bullet}_{\Gamma}
+   (E\otimes F^\vee,\mathcal O_X)
+ =\operatorname{Hom}^{\bullet}_{\Gamma}(E,F)
+\]
+を得る。ここで $\Delta^*$ は有限射影的な始域だけに施した。
+
+次に $T_1,T_2$ はそれぞれ $W,-W$ の消える
+$B$ との積の座標部分空間の構造層に指標シフトを施した
+一成分の因子化とする。$K=T_1\boxtimes_A T_2$ なら
+\[
+ \mathcal K(E,F)\simeq
+ \operatorname{Hom}^{\bullet}_\Gamma(E,T_1)\otimes_A
+ \operatorname{Hom}^{\bullet}_\Gamma(F^\vee,T_2).
+\]
+実際、各成分で有限射影性により内部 Hom が外積に分かれる。
+$H$ の指標群は $(L\oplus L)/\Z(\chi,-\chi)$ である。
+二つの成分の偶奇を固定して周期の指数の和を $s$ とすれば、
+$H$ で $(s\chi,0)$ に一致する重みは
+$((s-l)\chi,l\chi)$、$l\in\Z$ で重複がない。
+これで右辺の全次数の分け方を直和で漏れなく得る。
+外積は微分と符号も保つ。
+
+右辺は導来テンソルでもある。各因子の各項は $A$ 上射影的である。
+実際、$T_i$ の成分は $A$ 上自由で、内部 Hom はその有限和の直和因子、
+各重みの抽出も直和因子を取る操作である。
+$A$ の大域次元 $d$ は有限なので、非有界でも各項射影的な複体は
+$K$ 平坦である。半自由分解からの射の錐は完全列をなす射影複体で、
+各サイクルは $d$ 次シジジーだから射影的であり、従って錐は可縮である。
+$T_i$ を絶対導来圏で表す有限射影的な因子化を $P_i$ とすれば、
+右辺は $\mathcal C_B(E,P_1)\otimes_A^{\mathbf L}\mathcal C_B(P_2^\vee,F)$
+に同値である。ここでは有限射影的な始域からの射の計算と
+有限射影的な因子化の双対性だけを用いた。
+特に、安定化と相対外積との交換を仮定せずに、この双加群は完全と分かる。
+
+最後に、対角の誘導が上記の外積で厚生成されることを示す。
+$W_1-W_2$ の零点で特異な閉点では、二つの変数群について
+それぞれ底に沿う変数を固定した偏微分が全て消える。
+従って両点はそれぞれ $\Sigma_q$ に入る。
+実際、$\chi$ の微分を用いる Euler の式でそれぞれ $W_i=0$ である。
+仮定 (5) と式\eqref{eq:monomial-crit}から、両方の座標で
+全ての可変単項式と全ての非零な固定項が消える。
+すなわち、$J=I\cup\{i\notin I:a_i\ne0\}$ とすれば、特異集合は
+$B\times V(f,M_i:i\in J)^2$ に含まれる。
+
+定理\ref{thm:axis-fill}の Jacobian と Koszul 複体の議論により、
+この閉集合上の同変連接層の像が差の特異圏を厚生成する。
+ここでは $B$ の変数も含む全ての偏微分を使ってよい。
+被約な閉集合は座標部分空間の対と $B$ の積の有限和である。
+従って任意のこのような層を各積の上の層に濾過できる。
+実際、各部分空間のイデアルの積の冪が層を殺すので、順次掛ければよい。
+各積の座標環は正則で、有限斉次射影分解を取り、射影加群は
+指標をずらした有限自由加群の直和因子にできる。
+全指標は $L\oplus L$ から来て、各側で $W$ は恒等的に零である。
+ゆえに必要な構造層は全て上の $T_1\boxtimes_A T_2$ である。
+これで対角双加群が完全と分かる。三変数については系\ref{cor:monomial-chain}を用いる。
+\end{proof}
+
+\begin{example}\label{ex:smooth-nonlinear}
+点への代入を正次元の底からの代入に替えると、特異集合の連結性が崩れ得る。
+特に一般の多項式代入で「滑らかな像なら全射」とは言えない。
+六変数の転置多項式 $A^2B+B^2C+C^2+D^2+E^2+F^2$ で
+第一項と後の三項の係数を動かし、$T=\mathbb A^3_{s,u,v}$ で
+\[
+        \Phi_T=tABCDEF-(s+u+v)A^2B+B^2C+C^2+sD^2+uE^2+vF^2
+\]
+と取る。特異集合上では、対数微分と係数方向の微分から
+$C=0,\ D^2=E^2=F^2=A^2B$ である。
+$B\ne0$ なら $C$ 微分で $B^2+tABDEF=0$、
+従って $A,D,E,F$ は全て非零で、$s=u=v=0$ かつ
+$t=-B/(ADEF)$ である。例えば $A=B=D=E=F=1,\ C=s=u=v=0,\ t=-1$ が属し、$t^2A^8B=1$ より閉でもある。
+一方 $B=0$ の部分は原点を含み、ちょうど $T\times D_I$ 上の特異点である。
+従って命題\ref{prop:monomial-base}の第一の像は
+命題\ref{prop:smooth-clopen}により滑らかな真の直和因子である。
+両因子の非消滅には各成分の軌道の被約和の層を使える。
+\end{example}
+
+\subsection{任意次元での零切断像の滑らかさ}
+
+最後に、系\ref{cor:smooth-stratum}の代数的な判定を
+HMS を使わず任意次元に拡張する。第\ref{sec:descent}節の閉被覆で
+単項式が消える枝も扱う必要がある。
+\begin{proposition}\label{prop:ambient-smooth}
+$L/\Z\chi$ が有限、$\chi$ が無限位数であるとする。
+第\ref{sec:descent}節の $D^L(Y,p^*g)$ は $\C$ 上滑らかである。
+従ってスカラー $\mu_l$ で割って法線次数を $l$ で割れるとき、
+$\bar L=\ker(L\to\Z/l)$ として対応する $D^{\bar L}(Y_l,w)$ も滑らかである。
+ここで各 $e_i$ は $1\bmod l$ に、$\chi$ は $0\bmod l$ に写り、
+$\pi^*w=p^*g$、$\pi:Y_1\to Y_l$ は法線で $l$ 乗とする。
+\end{proposition}
+\begin{proof}
+まず滑らかさは有限押出しと Verdier 商で保たれる。
+押出しでの対角の公式は
+\href{https://arxiv.org/abs/1606.00619v1}{Brav--Dyckerhoff, Theorem 6.1}
+による。直接の計算も記す。押出し $\mathcal C$ の構造射を $f_i:\mathcal C_i\to\mathcal C$ とする。
+双加群 $M$ を $y\mapsto M(-,y)$ で $\mathcal C$ から
+$\operatorname{Ind}\mathcal C$ への関手と見れば、対角からの射は
+米田埋込みからの自然変換である。完全関手圏は引戻しだから、
+米田の補題でこの射複体は
+\[
+ \RHom(\Delta_{\mathcal C_i},(f_i\times f_i)^*M)
+\]
+の有限ホモトピー極限である。これはフィルター付き余極限と交換する。
+商では商関手による関手圏の制限が完全忠実なので、
+同じ計算で商を取る前の一項だけを使う。
+
+次に $R=\C[x_1,\ldots,x_r]$ 上の $D^L(\operatorname{Spec}R,w)$ を考える。
+$w\ne0$ なら命題\ref{prop:smooth-clopen}の全圏の場合を使う。
+
+$w=0$ なら次数付き有限射影分解と式\eqref{eq:graded-loc}により、
+$R\langle\lambda\rangle$ が生成し、その間の射の模型は
+$C(\lambda,\mu)^{2s}=R_{\lambda-\mu+s\chi}$、奇次数と微分は零となる。
+実際、第\ref{sec:descent}節の分解 $\Lambda(\eta)[h]$ で
+$d=\eta\partial_h$ と取ると、周期変数は係数と可換な閉作用素
+$\partial_h$ で表される。増大写像との合成で各次数の生成元となるので、
+可逆化してもこの積の模型を使える。
+$R\otimes R$ 上の $x_i\otimes1-1\otimes x_i$ による対角の Koszul 分解で
+この重みの成分を取る。
+$I$ に対応する項で $e_I=\sum_{i\in I}\mathrm{wt}(x_i)$ とすると、
+分解の次数を除いて
+\[
+ \bigoplus_s(R\otimes R)_{\lambda-\mu-e_I+s\chi}
+ =\bigoplus_{d\in L/\Z\chi} C(\lambda,d+e_I)\otimes C(d,\mu).
+\]
+実際、$d$ の代表を選べば第二因子の重みから剰余類と周期の指数が一意に決まる。
+右辺は有限個の表現可能な外積だから対角は完全である。
+
+第\ref{sec:descent}節の各 $Y_I$ の半直交分解は導来零点への引戻しと
+各成分の関手 $F_i$、右随伴 $R_i$ の交換により商にも降りる。
+実際、固有順像には導来 Cartesian 正方形での底変換、
+$j^!$ には $Lj^*(-)\otimes\mathcal O(-1)[-1]$ を使えば、
+各関手と右随伴が商で殺す部分を保つ。
+従って成分は上で示した滑らかな圏である。
+二成分 $\langle\mathcal U,\mathcal V\rangle$ なら混合射は
+$M(x,y)=\mathcal U(x,R_{\mathcal U}F_{\mathcal V}y)$ である。
+これは $\mathcal V$ の対角の一方の変数を $R_{\mathcal U}F_{\mathcal V}$
+に沿って係数拡大したものだから完全である。全対角は
+混合射の誘導から各対角の誘導の直和への二つの合成の差の錐である。
+これは両変数を二成分に制限して四通りで確かめられる。
+右端の成分を順に加えればよい。先行成分の和の包含にも、
+この和内の右から各余単位の錐を取った合成への標準射のファイバーを右随伴にできる。
+最後に同節の閉被覆の有限押出しを用い、さらに
+命題\ref{prop:normal-quotient}と同じ $\pi_*^{\mu_l}$ による商を使う。
+\end{proof}
+
+
+\begin{theorem}\label{thm:smooth-all-atomic}
+第\ref{sec:axis}節の $N\ge3$、式\eqref{eq:arrows}の下、
+各単項式の全次数が $l$ で割り切れるとする。
+最大対角群のスカラー $\mu_l$ を除き、
+$Y_l$ 上に第\ref{sec:smooth-missing}節の $w_q$ を置く。
+このとき全ての $q$ で $D^{\bar L}(Y_l,w_q)$ は滑らかであり、
+\[
+ \begin{split}
+ \thick(j_*D^{\bar L}(E,0))\text{ が滑らか}
+ &\ \Longleftrightarrow\ \thick(j_*D^{\bar L}(E,0))\text{ が強生成対象を持つ}\\
+ &\ \Longleftrightarrow\ \thick(j_*D^{\bar L}(E,0))=D^{\bar L}(Y_l,w_q)\\
+ &\ \Longleftrightarrow\ \prod_i q_i\ne0 .
+ \end{split}
+\]
+\end{theorem}
+\begin{proof}
+全圏には命題\ref{prop:ambient-smooth}を使える。
+実際、最大指標群では指数行列の可逆性から $L/\Z\chi$ は有限である。
+全係数が非零なら定理\ref{thm:axis-fill}により $Y_1$ で厚生成し、
+$\pi_*^{\mu_l}$ による商に移れば、剰余零の脚だけが残って厚生成する。
+一係数でも零なら定理\ref{thm:smooth-missing}により
+厚閉包は滑らかでなく、強生成対象も持たない。
+\end{proof}
+
+ゆえに一般の充填で、滑らかな生成圏の随伴の積をこの単項式族の中に
+置くことができれば、係数の非消滅は別途数える必要がない。
+ここで任意次元の幾何的随伴をこの族に置けることまでは示していない。
