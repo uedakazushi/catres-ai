@@ -1,0 +1,416 @@
+% !TeX root = ../catres-ai.tex
+\section{一周の除去と残余の cup の核}\label{sec:reduced}
+
+定理\ref{thm:max-proper}の記号を保つ。式\eqref{eq:divisible}を仮定する。
+$m=1$ なら $V'$ は全試験円板を除いた関手であり、$m>1$ なら $V'=V$ である。
+$R'$ をその右随伴、$A'=R'V'$ とする。
+$\mathfrak E_{vw}$ を $e_{vw}$ の持上げの組とし、
+$\mathfrak E_v,\mathfrak E_w,\mathfrak Y_v,\mathfrak Y_w$ は
+定理\ref{thm:visible-components}の証明の通りとする。
+\[
+ \mathcal I_n=
+ \begin{cases}
+ \thick(\mathfrak E_v,\mathfrak E_w)&n=1,\\
+ \thick(\mathfrak E_v,\mathfrak E_w,\mathfrak E_{vw})&n>1,
+ \end{cases}
+ \qquad
+ \mathcal N_m=\begin{cases}
+ \thick(K_1,\ldots,K_c)&m=1,\\
+ 0&m>1.
+ \end{cases}
+\]
+
+\begin{theorem}\label{thm:reduced-kernel}
+第一射 $s$ の無限遠からの成分が零なら整数次数で
+\[
+ \thick(A'\mathcal D)=\mathcal I_n,\qquad
+ \thick(A\mathcal D)=\mathcal I_n\oplus\mathcal N_m,\qquad
+ \ker V'=\mathcal I_n^\perp,\qquad
+ \ker V=\mathcal I_n^\perp\cap\mathcal N_m^\perp .
+\]
+左右の直交は交換できる。残余の像 $\mathcal A'$ は
+$n=1$ なら $2bc$ 本、$n>1$ なら $3bc$ 本の上記 $\mathfrak E$ の弧の
+cup で厚生成される。
+特に $m=1$ の各 $Y\in\mathfrak Y_v$ では、$A'Y$ は
+$\mathfrak E_v$ の一本のシフトに同型である。
+\end{theorem}
+
+\subsection{一周だけ異なる二弧}
+
+$m=1$ とし、$Y\in\mathfrak Y_v$ とそれが横切る $K_i$ を固定する。
+$uv$ の円環を $u$ 側から $v$ 側へ進む座標と
+$\theta=-\arg\tilde v/(2\pi)$ で見る。角度の周期は $b$ である。
+$D=XY$ は $Y$ に対し $\theta$ のずれが零から $a=b+1$ まで増える。
+このずれを零から一に替え、両側の三境界球面上では $D$ と同じ弧を取ったものを
+$Z$ とする。次数を $u$ 側で揃える。
+$m=1$ なら $\Omega=z^{1-n}\Omega_{\log}$ は芯の接ベクトル上で巻かないので、
+$v$ 側でも両弧の次数は揃う。
+
+\begin{lemma}\label{lem:remove-turn}
+定理\ref{thm:factor-cancel}の球面 twist $S$ について $SD\simeq Z$ である。
+\end{lemma}
+
+\begin{proof}
+$D,Z$ を小さく動かし、角度差を $u$ 側では $\epsilon$、
+$v$ 側では $b-\epsilon$ としてその間で単調にする。
+従って内部で交わらず、両端とも $D$ から $Z$ に向かう短い正の弦
+$q_u,q_v$ がある。両方とも次数零である。
+二弧の間の二つの短い弦だけを取り出すため一時的に点の stop を追加する。
+
+具体的には二つの端で $D,Z$ の順に端点を並べ、
+$Z$ の直後にそれぞれ stop を置く。二弧で切った面で
+$K_i$ の二本の部分弧は、各々が $D$ から $Z$ への短い境界区間と
+二弧の一部分とともに円板を囲む。
+実際、帯の上では芯から各端へ向けて角度差が
+$\epsilon$ に縮む側を使えばよい。
+従って $K_i$ を避けて、補助弧 $G$ を追加し、
+各円板に stop が一つとなるまで分割できる。
+詳しくは、$D,Z$ を切って得た境界で一方の端の短い区間を含むものは
+他方の端で $Z$ から $D$ に戻る長い区間を含む。
+これは各弧を一本ずつ逆向きに辿って確認できる。
+それぞれの長い区間の stop の後、$D$ の前に補助弧の端点を置ける。
+他の境界にも一つずつ stop を置く。
+上記二枚の円板を避け、各境界のこの空き区間を使って、
+まず異なる境界をつなぎ、次にハンドルを切り、最後に残った
+円板上で隣接する stop の間を切ればよい。
+ハンドルを切るには空き区間内で交互に並ぶ四端点から出る二弧を使う。
+各段階で隣接する stop の間に空き区間の一部を残し、
+最後は一つずつ stop を切り離す。
+
+こうして得た弧は部分巻き圏を生成する
+\cite[\S4.2, Theorem 4.2 の直後の full formal arc system の説明]{AurouxSmith}。
+以下ではこの生成を二周期だけで用いてもよい。
+整数次数の射を周期化する際、ここでの有限の錐の間の射は
+各次数の直和になり、整数次数零の射の同型性は反映される。
+補助弧を終域とする $D,Z,K_i$ からの射はなく、
+$\operatorname{Hom}^*(Z,D)=0$、二弧の自己射はスカラー、
+$\operatorname{Hom}^*(D,Z)=\C q_u\oplus\C q_v$ である。
+
+$K_i$ をシフトして $K$ と書き、一交点の射 $p:K\to D$ を次数零に取る。
+両方の $q_u p,q_v p$ が非零である。
+実際、芯からそれぞれの端へ至る上記の円板で、
+短い弦を作る正の微小な巻きにより凸角の三角形が一つできる。
+辺の持上げは弧の可縮性と芯の基本群の単射性で決まる。
+従って補題\ref{lem:arc-character}の写像度の論証が使える。
+$\operatorname{Hom}^*(K,Z)$ は一交点で一次元なので、
+$hp=0$ となる $h=\alpha q_u+\beta q_v$、$\alpha\beta\ne0$ がある。
+$p$ を $K\to\operatorname{fib}(h)$ に持ち上げる。
+この射の前合成は、終域を $D$ とすると単位に対応する元を $p$ に移し、
+終域を $Z$ とすると
+\[
+ (\C q_u\oplus\C q_v)/\C h\xrightarrow{\sim}\operatorname{Hom}^*(K,Z)
+\]
+を誘導し、終域を補助弧とすると零の間の同型である。
+従って持上げは同型である。
+
+stop を除いてもこの三角は保たれ、コンパクトな芯からの射は
+依然として一交点で計算される。他の芯は $D$ と交わらないから、
+$K\to D$ はちょうど $FH D\to D$ の評価である。
+ゆえに $SD\simeq Z$ となる。
+\end{proof}
+
+\subsection{残余の支持}
+
+\begin{proof}[定理\ref{thm:reduced-kernel}の証明]
+$X'=\operatorname{fib}(1\to A')$ とする。$m=1$ では
+定理\ref{thm:factor-cancel}の全ファイバーの表示により
+$X'=SX$ で、$s$ は $X\to X'$ と $s':X'\to1$ の合成である。
+$Y\in\mathfrak Y_v$ で試すと $s_Y\ne0$ である。
+実際、定理\ref{thm:linear-branches}の証明で重み零の短い弦の係数が非零である。
+そこで補題\ref{lem:remove-turn}により $s'_Y$ は $Z\to Y$ の非零射である。
+内部ではずれが一で $1<b$ だから交点がない。
+端では $u_\infty$ の短い弦のほかは
+$(r,r),(-1-2r,r)$、$r>0$ の重みとなる。
+$v$ 側の第一座標は一周分だけ持上げを変えた表示である。
+どちらでも補題\ref{lem:phase-graph}の位相の数は
+$(n-1)(-r/c)-r<0$ である。実際、$y$ の指数は零であり、
+$Z$ の次数も両側で先の $D$ と揃っている。
+従って長い弦の次数は正であり、$s'_Y$ は短い弦の非零倍となる。
+第\ref{sec:arcs}節の手術をずれ一で行えば、錐は外縁の一本の弧になる。
+
+$m>1$ の $Y\in\mathfrak Y_v$、および全ての $Y\in\mathfrak Y_w$ でも、
+$s_Y$ は短い弦の非零倍である。
+後者は定理\ref{thm:visible-components}の証明と同じである。
+前者では、$F_u$ 内で $Y$ と一度交わる非分離円を用いる。
+第\ref{sec:arcs}節の帯和と積の比較は $u_\infty$ の端の本数によらない。
+実際、$F_u$ の種数の二倍は $bc+1-c-\gcd(bc,c-1)>0$ である。
+従って式\eqref{eq:probe}から $s_Y\ne0$ である。
+$a<b$ で内部交点はなく、長い弦の重み $(r,r)$ または $(-a-2r,r)$
+は第一射に現れない。よって同じ手術で $A'Y=AY$ は
+外縁の $a$ 本の弧で生成される。
+
+残る三組の弧では常に $A'=A$ である。
+$E\in\mathfrak E_v\cup\mathfrak E_w$ なら
+$AE=E\oplus XE[1]$ で、$XE$ は同じ組に属する。
+$D\in\mathfrak E_{vw}$ では $n=1$ なら
+定理\ref{thm:max-proper}の手術で $AD\in\mathcal I_n$ である。
+$n>1$ なら内部に交点がなく、両端での重みは第一射のものと異なるので
+$AD=D\oplus XD[1]$ である。
+$XD$ は第\ref{sec:arcs}節の帯の上の手術により $\mathcal I_n$ に入る。
+従って $\thick(A'\mathcal D)=\mathcal I_n$ を得る。
+第一成分の monad の像は $K_i$ で厚生成され、
+これらは全ての $\mathfrak E$ と両側直交するので第二の等式も従う。
+核の公式は定理\ref{thm:arc-support}の最後の随伴の議論を
+$V',V$ に使えばよい。最後に $V'Y$ は $V'A'Y$ の直和因子なので
+生成の主張が従う。
+\end{proof}
+
+\subsection{端の成分が二つの円環の間に現れる場合}
+
+$(a,b,c)=(3,8,2)$ では $m=3,n=1$ である。
+第一射は $t,z,e_v$ の三つの座標を持つ。
+$t,z$ は非零だが、幾何が $e_v=0$ を選ぶかどうかは別問題である。
+
+\begin{theorem}\label{thm:end-split}
+$(3,8,2)$ でも $e_v$ の値にかかわらず
+\[
+ \thick(V\mathcal D)=\mathcal A_v\oplus\mathcal A_w,\qquad
+ \mathcal A_i=\thick(V\mathfrak E_i)
+\]
+であり、両因子は直既約である。
+$\mathcal A_w$ は非固有であり、$\mathcal A_v$ が固有であるための
+必要十分条件は $e_v\ne0$ である。非零の場合、
+$\mathcal A_v$ は十六個の例外対象で厚生成される。
+これは例外列を主張するものではない。
+\end{theorem}
+
+\begin{proof}
+$e_v=0$ は既に示した。以下 $e_v\ne0$ とする。
+端 $v_\infty$ の上には一本の端しかなく、底の $16$ 周で一周する。
+底の正の一周を長さ一とする。逆移送は $F_v$ で $6$ シート進む。
+端での正の一周のシートのずれが $5$ なので、端での移動は
+$16$ を法として長さ $-2$ である。
+対応する $s$ の端の項は重み $(-7,2)$ となる。
+
+まず $\mathfrak E_v$ の弧 $E$ では $s_E$ が、対応する各脚を結ぶ
+長さ二の二弦の、両係数が非零な和になることを示す。
+両脚を異なるものに替える弦は奇次数である。
+対応する脚では長さ $r$ の弦の重みが $(-3-2r,r)$ なので
+$r=2$ しかなく、内部交点はない。
+
+係数を調べるため第\ref{sec:unrestricted}節の $l=5$ の被覆に上げる。
+上で比較する写像は $H=(-16)\circ\widehat g$ である。
+弧 $\widehat E$ の二端は $5$ を法として $2$ だけ違い、
+$H$ は各端を保つ。同節の端の評価により、上げた当該重みの自然変換は
+五つの端の各試験円で可逆となる。実際、各評価はこの五次元空間の座標で、
+下の非零な一成分は被覆変換で不変であり、五つの座標が等しい。
+
+二端を $p,q$ とする。$p$ の試験円からの射は一交点であり、
+式\eqref{eq:probe}の自然性で、上の変換はここで非零に作用する。
+$q$ の弦はこの評価に寄与しない。実際、
+$\widehat F_v/\langle10\rangle$ で $q$ と第三の端のみに負の符号を置く
+第\ref{sec:unrestricted}節の平坦束を用いる。
+$H$ はこの商で恒等であり、長さ二の弦は商で一周する。
+$\widehat E$ の自明化を交換で $H\widehat E$ に運ぶと、
+二弦はそれぞれ固有値 $+1,-1$ を持つ。
+$p$ の試験円での評価先の作用は自明である。
+従って $p$ の係数は非零で、二端を交換すれば $q$ についても同じである。
+持上げごとの射の直和分解で両弦は下でも異なる脚に残る。
+
+$\mathfrak E_v$ の弧を $E_i$、$i\in\Z/16$ とし、
+一方の脚の角度が $i$ となるように番号を付ける。
+$XE_j$ はシフトを除き $E_{j-2}$ である。
+これらの弧の射は恒等射と境界の正の弦で与えられ、
+二本の正の弦は中間の脚が同じときだけ連結により掛かる。
+ここでは第\ref{sec:twisted}節の gentle 模型の二項積だけを使う。
+念のため $y$ の $20$ 乗根を加えてから同節の五組の弧を使えば、
+$v,w$ の端はそれぞれ $5,4$ 本に分かれ、全ての辺が異なる二端を持つ。
+各面は四辺形か六辺形のままである。
+弧ごとの射は下で終域の持上げごとの直和であり、二項積は中間の
+持上げを揃えて計算できるので、上記の規則が下にも従う。この計算は二項積のための持上げであり、元の整数次数を引き戻している。
+二周期でこの規則を確認すれば全次元と非消滅には十分である。
+
+従って
+\[
+ HW^*(E_i,XE_j)\xrightarrow{(s_{E_j})_*}HW^*(E_i,E_j)
+\]
+は単射である。各正の弦には終端の脚に沿って長さ二を加え、
+恒等射には二弦の和を対応させるからである。
+余核には恒等射と長さ二以下の弦だけが残り得る。
+よって $\mathcal B(VE_i,VE_j)$ は完全である。
+自分の二脚の間の距離は、底で両脚を近付けておけば
+$6$ または $10$ にいくらでも近くできる。
+実際、ラベルの差 $\pm2$ を $5$ で割ると $16$ を法として $\pm6$ である。
+従って自己射では恒等射のみが残り、$VE_i$ は例外対象である。
+さらに $E_i\to E_{i+1}$ の同じ脚の長さ一の弦は必ず残る。
+これで $\thick(V\mathfrak E_v)$ は非零で固有かつ直既約である。
+
+残りの生成を確かめる。$D$ を $\mathfrak E_{vw}$ または
+$\mathfrak Y_v$ の弧とする。$s_D$ で追加される端の弦は
+$XD\to D$ の $v$ 側で長さ二のものであり、$\mathfrak E_v$ の一つを経由する。
+実際、途中にある脚で二つの正の弦に分ける。
+この脚を持つ弧を $E$ とすると $XD,E$ および $E,D$ は
+内部で互いに素に取れる。先の五枚被覆上で途中の持上げを揃えると、
+各対が共有する端は当該の一つだけである。
+共通の端の周辺曲線からの射にどちらの弦も非零に作用するので、
+補題\ref{lem:arc-character}により積は非零である。
+始域と中間の持上げを固定すると連結した弦の終域の持上げが定まり、
+積はその直和成分に属する。従って下でも非零で、重み $(-7,2)$ の交点は一つしかない。
+従ってこの項は $\mathcal D/\mathcal I_1$ で消える。
+
+$\mathfrak E_{vw}$ の場合、残る内部交点の項は
+定理\ref{thm:max-proper}の帯の手術による合成の非零倍である。
+端の項があっても、この比較には $(\alpha,\alpha)$ の重みの和 $-a$
+の成分だけを取ればよい。実際 $vw$ の芯からの評価で非零に作用するのは
+その重みだけである。$s_K$ は $z$ の成分だけで可逆であり、
+端の項の重みの和は $-5$ である。
+$\mathfrak Y_v$ の場合、残るのは $u$ 側の短い弦の非零倍である。
+第\ref{sec:arcs}節の非分離円 $M$ を用いれば、この一交点に対し
+端の項は作用しないように取れる。実際、定理\ref{thm:linear-branches}の
+証明と同じく $M$ の巻数を追加の重みと平行でないように取り、
+$F_u$ 上の交点で両弧の持上げを揃える。
+よって自然性から短い弦の係数が非零になる。
+その錐は外縁の三本の弧で生成される。
+従って両方の場合に $s_D$ は商で可逆であり、
+$AD\in\mathcal I_1$ である。
+
+$w$ 側は追加の端の項が寄与せず、定理\ref{thm:visible-components}の
+$\mathcal A_w$ の生成、非固有性と直既約性の証明がそのまま通る。
+$VD$ は $VAD$ の直和因子であるから、二組の $V\mathfrak E_i$ で生成が従う。
+両側直交性は $w$ 側で $AE=E\oplus XE[1]$ を使えば前と同じである。
+\end{proof}
+
+\begin{corollary}\label{cor:all-components}
+式\eqref{eq:divisible}を満たす全ての三組について、
+一脚の幾何的な cup の厚閉包の直既約因子数は
+$1+c\,\mathbf{1}_{m=1}+\mathbf{1}_{n=1}$ である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:visible-components}と系\ref{cor:only-one-end}に残った一組を
+定理\ref{thm:end-split}が補う。
+\end{proof}
+
+\subsection{固有因子における接着先}
+
+$\mathcal C$ 上の右加群で各対象上の値が体上完全であるものを
+$\operatorname{PsPerf}(\mathcal C)$ と書く。
+次の命題は単位三角の特別な表示を必要としない。
+
+\begin{proposition}\label{prop:proper-target}
+第\ref{sec:extension}節で始域 $\mathcal D$ が滑らかで、
+$\mathcal A=\thick(V\mathcal D)=\mathcal C\oplus\mathcal A_1$、
+$\mathcal C$ が固有であるとする。
+命題\ref{prop:split-j}と同じく二群に分けたときのこの因子の接着先は
+\[
+ \mathcal E_{\mathcal C}=\operatorname{PsPerf}(\mathcal C),
+ \qquad
+ \mathcal H_{\mathcal C}\simeq
+ \operatorname{PsPerf}(\mathcal C)/\mathcal C .
+\]
+さらに $\mathcal B$ が滑らかなら、次の四条件は同値である。
+\begin{enumerate}
+\item $\mathcal C$ は滑らかである。
+\item $\mathcal H_{\mathcal C}=0$。
+\item 接着関手の成分 $J_{\mathcal C}$ が零である。
+\item $\mathcal C$ 自身が $\mathcal B$ の直積因子である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$\operatorname{PsPerf}(\mathcal C)$ の対象を他の因子で零として延長し、
+$V$ で引き戻すと $\mathcal D$ 上各点で完全となる。
+滑らかな圏ではそのような加群は完全である。
+実際、対角を有限個の外積の厚閉包で作り、加群とテンソルすれば、
+外積の一方が点での値に置き換わる。
+従って引戻しは表現可能である。
+
+逆に $M\in\mathcal E_{\mathcal C}$ とし、引戻しを $Y$ で表す。
+$\mathcal A$ 上で $\mathcal A(-,VY)\to M$ を
+$1_Y\in H^0M(VY)$ により定める。各 $VZ$ で評価すると
+全てのコホモロジーで全射である。実際、$Z\to Y$ に $V$ を施せばよい。
+任意の $c\in\mathcal C$ はある $VZ$ の直和因子とは限らないが、
+$VZ$ の $\mathcal C$ 成分 $c_Z$ では直和因子を取っても全射である。
+$\mathcal A(c_Z,VY)$ は固有性から完全なので $M(c_Z)$ も完全である。
+$c_Z$ は $\mathcal C$ を厚生成するから結論を得る。
+
+$\mathcal C$ が滑らかなら先と同じ対角の議論から商が零になり、
+従って $J_{\mathcal C}=0$ となる。すると命題\ref{prop:split-j}の逆向きの証明で
+$\mathcal Q$ 全体を補因子側に置き、二群に引戻しを分ければよい。
+この向きでは直既約性は必要なく、 $\mathcal C$ が全圏から分かれる。
+逆に全圏の直積因子なら全圏の完全な対角をその成分に制限しても
+完全であり、滑らかさが従う。
+\end{proof}
+
+$(3,8,2)$ で $e_v\ne0$ ならこれを $\mathcal C=\mathcal A_v$ に適用できる。
+実際、ファイバーと充填は Weinstein に変形できる。
+厳密多重劣調和関数の微小摂動で内部と停止面への制限をともに Morse とし、
+外向き性を保つ。角丸め後の境界近くでは定理\ref{thm:max-proper}の流れによる
+補正を使う。摂動は停止面の Liouville 変形を伴い、ribbon が保たれる。
+さらに微小摂動後に weakly Weinstein であり、
+stop は Weinstein 曲面の芯で ribbon を持つから
+\cite[Theorem 1.14 直後、Corollary 1.19]{GPS2023} により両圏は滑らかである。
+従って $\mathcal A_v$ 自身が直積因子となるかは
+上の十六対象の全自己射代数の滑らかさで判定できる。
+$\mathcal A_v$ を真に含む因子が商の一部も含めて固有となる可能性には
+この判定だけでは答えられない。固有な圏の Verdier 商が固有とは限らないためである。
+
+\begin{proposition}\label{prop:end-algebra}
+定理\ref{thm:end-split}で $e_v\ne0$ とし、
+$P_i=VE_i$、$B=\operatorname{End}^*_{\mathcal B}(\bigoplus_iP_i)$
+をコホモロジー代数とする。次が成り立つ。
+\begin{enumerate}
+\item $B$ は全次元 $128$ の Frobenius 代数であり、
+$\chi(P_i,P_j)$ の階数は $14$ である。
+\item $\mathcal A_v$ の Serre 関手 $\mathbb S$ は各 $i$ について
+$\mathbb S^8 P_i\simeq P_i[12]$ を満たす。
+\item $J_v=0$ なら、この十六対象の導来自己射代数は形式的でない。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+各弧の一方の脚の位置を $i$、他方を $i+d_0+\delta$ と書く。
+底の二脚を十分近く取り、$0<\delta<1$、
+$d_0\in\{5,6,9,10\}$ とできる。
+円周上で直後の脚へ進む矢は、出発する脚の種類に応じて
+$i\to i-d_0$ または $i\to i+d_0+1$ である。
+それぞれを $l,r$ 型と呼ぶ。正の弦は型を交互にする道であり、
+同じ型を続ける積は零である。
+定理\ref{thm:end-split}の単射と余核の計算で、
+全射 $HW^*(E_i,E_j)\to H^*\mathcal B(P_i,P_j)$ は $V$ による写像である。
+従って二項積もこの規則で計算できる。
+各頂点から出る長さ四の二つの交互の道は、
+ともに円周上の長さ二の弦であり、非零な比例関係が一つある。
+矢を五つ以上含む全ての道は零である。
+これ以外に関係がないので各頂点で次元は $1+2+2+2+1=8$ となる。
+
+各頂点で長さ四の一次元部分に非零の値を与え、それ以外の長さで
+零となる線形形式を取る。長さ $j$ と $4-j$ の道の積による対は完全である。
+実際、$1\le j\le3$ なら、各道には脚を合わせて延長する補道がただ一つあり、
+逆向きにも一意である。長さ零と四の対応は頂点を二つずらす置換である。
+よって次数を忘れた意味で Frobenius となる。
+各弧の向きを一方の脚で揃えると両型の矢は逆の脚へ行くため奇である。
+$u$ を一つ進む置換とすれば Euler 行列は
+\[
+ 1-(u^{-d_0}+u^{d_0+1})+2u-u(u^{-d_0}+u^{d_0+1})+u^2
+ =(1+u)(1-u^{-d_0})(1-u^{d_0+1}).
+\]
+$16$ 乗根のうち零点は $1,-1$ だけである。向きや次数の変更に伴う
+行と列の符号は階数を変えない。特に十六対象をどう並べても例外列にならない。
+
+$b\in\mathcal A_v$ なら $Rb$ は右固有である。
+従って式\eqref{eq:proper-duality}と球面比較により
+\[
+ \mathcal A_v(P_i,b)^\vee
+ \simeq\mathcal D(Rb,E_i[1])
+ \simeq\mathcal A_v(b,VX^{-1}E_i).
+\]
+右 Serre 対象の存在は厚閉包で保たれ、対応は完全忠実で、
+像も厚生成するから Serre 関手がある。
+$F_v$ 上で $g^8$ は恒等で、その偏角変化は $(-24,0)$ である。
+補題\ref{lem:phase-graph}で $p=3,q=0,E=6$ だから
+$X^8 E_i\simeq E_i[-12]$ となり、第二の主張が従う。
+ここでは関手の八乗の自然同型までは主張しない。
+
+最後に $B$ を微分零の次数付き代数と見る。正の長さの道で割った
+半単純商 $B_0$ は体上完全な右加群だが、$B$ 上完全でない。
+実際、頂点の半単純環 $B_0$ 上の正規化した両側 bar 複体で
+$B_0\otimes_B^{\mathbf L}B_0$ を計算する。$B_0$ 上の加群は射影的なので
+この相対 bar 分解でよい。正の長さの道のイデアルを $I$ とする。
+$l$ 型の矢だけを任意個並べた合成可能な語は、隣接二項の積が零なので
+閉じている。一方、境界は必ず少なくとも一か所が $I^2$ に入る語の和であり、
+各因子を $I/I^2$ に移すと消える。従ってこれらの語は独立な類を与え、
+導来テンソルの全次元は無限である。
+従って $B$ は滑らかでない。
+一方 $J_v=0$ なら命題\ref{prop:proper-target}から
+$\mathcal A_v$ は滑らかであり、生成対象の導来自己射代数も滑らかである。
+ゆえにその代数は $B$ と擬同型の列で結べない。
+\end{proof}

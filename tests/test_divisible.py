@@ -1,4 +1,4 @@
-"""Finite checks of integer inequalities, resonance and arc data in Sections 24–25."""
+"""Finite checks of integer inequalities, resonance and arc data in Sections 24–26."""
 from collections import Counter
 import unittest
 
@@ -95,3 +95,44 @@ class DivisibleTests(unittest.TestCase):
                 self.assertEqual(gcd(c+1, b*c), 1)
                 self.assertEqual(c*(c+1), a*c)
         self.assertEqual(exceptional, {(2, 9, 3, 2), (3, 8, 2, 1), (3, 2, 5, 2)})
+
+    def test_end_quotient_paths(self):
+        """Truncated boundary paths and Euler matrix if (3,8,2) has e_v != 0."""
+        from fractions import Fraction
+
+        def rank(matrix):
+            rows = [list(map(Fraction, row)) for row in matrix]
+            pivot = 0
+            for j in range(len(matrix[0])):
+                i = next((i for i in range(pivot, len(rows)) if rows[i][j]), None)
+                if i is None:
+                    continue
+                rows[pivot], rows[i] = rows[i], rows[pivot]
+                for t in range(pivot+1, len(rows)):
+                    k = rows[t][j] / rows[pivot][j]
+                    rows[t] = [x-k*y for x, y in zip(rows[t], rows[pivot])]
+                pivot += 1
+            return pivot
+
+        for d in (5, 6, 9, 10):
+            # Work in half turns. Two legs of each lifted arc lie on one end.
+            foot = {2*i: i for i in range(16)}
+            foot.update({(2*i+2*d+1) % 32: i for i in range(16)})
+            dims = [[0]*16 for _ in range(16)]
+            euler = [[0]*16 for _ in range(16)]
+            for i in range(16):
+                starts = [j for j in foot if foot[j] == i]
+                self.assertEqual(len(starts), 2)
+                for length in range(5):
+                    targets = [foot[(j+length) % 32] for j in starts]
+                    if length in (0, 4):
+                        self.assertEqual(targets[0], targets[1])
+                        targets = targets[:1]
+                    for target in targets:
+                        dims[i][target] += 1
+                        euler[i][target] += (-1)**length
+                self.assertEqual(dims[i][i], 1)
+                self.assertEqual(sum(dims[i]), 8)
+                self.assertEqual(sum(euler[i]), 0)
+                self.assertEqual(sum(euler[i][::2]), 0)
+            self.assertEqual(rank(euler), 14)

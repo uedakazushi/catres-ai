@@ -1,6 +1,6 @@
 # 一次資料と適用範囲
 
-2026-12-15 / v0.20。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+2026-12-15 / v0.21。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
 
 ## 主目標の固定出典
 
@@ -79,6 +79,11 @@
 ## 局所被覆で測る充填の演算（第20節）
 
 Ganatra–Pardon–Shende, arXiv:1809.03427v4 の (1.5), Theorem 1.5, Lemma 2.2, Definitions 2.8, 2.15, Proposition 2.17, Lemma 2.18, Definition 2.20, Proposition 2.21, Definition 2.25, Lemma-Definition 2.28(ii), Remark 2.30, §7.2 (7.7)–(7.9) の記述を確認。順序付きの巻き、継続、局所化と積関手を使った。円板のリンクの関係は第3節で使用した Sylvan Proposition 3.6。これらの結果自体を新規としない。今回の比較は、局所被覆だけで積を計算し、射影後の一周を単位三角の作用と照合する。一般の被覆における wrapped 圏の降下や任意の部分領域からの充満忠実性を引用したものではない。
+
+第26節の原文照合と適用範囲は次の通り。
+
+* Auroux–Smith, arXiv:2006.09689v2 §4.2, p.21, Theorem 4.2 直後の full formal arc system の説明。全境界に stop があり、切った円板に一つずつ stop がある系が生成する事実を、二弦の錐を検査するため二周期で用いた。同定理の対象の幾何的表示を仮定したものではない。
+* Ganatra–Pardon–Shende, arXiv:1809.03427v4 p.13 Theorem 1.14 直後と Corollary 1.19 を再照合。摂動後の weakly Weinstein 条件と stop の ribbon を確かめた上で滑らかさを用いる。弦の二項積は第16節と同じ Bocklandt, arXiv:1111.3392v2 の模型を二十枚被覆で適用する。切断路の代数、Frobenius 性や非形式性判定の類例を含め、先取性の確認は未了。
 
 第25節について次の原文を照合した。
 
