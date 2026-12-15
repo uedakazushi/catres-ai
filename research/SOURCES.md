@@ -1,6 +1,12 @@
 # 一次資料と適用範囲
 
-2026-12-15 / v0.23。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+2026-12-15 / v0.24。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+
+## 有限領域の生成
+
+* [Casals–Murphy 1610.06977v1](https://arxiv.org/abs/1610.06977v1) Thm.4.2、Cor.4.4 の証明は x^a y+z² 型の付着計算。柔軟性の系の仮定は n≥3。三変数 chain の二端と全リンクについては [第31節](../papers/sections/vanishing.tex) で直接計算した。
+* [Cieliebak–Eliashberg 1305.1635v1](https://arxiv.org/abs/1305.1635v1) Lemma 3.5、Prop.4.8 で値の交換と消去。[Giroux–Pardon 1411.6176v3](https://arxiv.org/abs/1411.6176v3) Lemma 6.6 は elementary な臨界ハンドルの付着にのみ使う。subcritical 部分の極小点は主稿で局所変形する。
+* [安定化](STABILIZED.md)に GPS、Shende–Treumann–Zaslow の使用範囲を整理した。GPS 1809.03427v4 Example 3.11、Thm.1.20、Example 1.23 で最後に元の領域の stop に戻る。停止した全圏の HMS 自体を引用したわけではない。
 
 ## 充填と特殊化
 
