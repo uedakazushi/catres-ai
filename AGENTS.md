@@ -1,8 +1,8 @@
 # Research agent instructions
 
-2026-12-15 / v0.25
+2026-12-15 / v0.26
 
-The central comparison now concerns relative HMS over coordinate strata. Sections 29 and 30 compute generation, the cap kernel criterion, base change, the full normal operations and direct factors on the algebraic side. Section 31 proves vanishing for the finite unstopped three-variable chain and generation by the cups. Sections 32–35 prove the graded equivalence of all filled legs for the divisible three-variable chains. Read research/BRIDGE.md first. Next match the complementary sector and its cup with pushforward to the origin. Check each comparison independently. A single family of categories need not recover the singular special fibres by base change. The Coxeter gap manuscript is independent.
+The central comparison now concerns relative HMS over coordinate strata. Sections 29 and 30 compute generation, the cap kernel criterion, base change, the full normal operations and direct factors on the algebraic side. Section 31 proves vanishing for the finite unstopped three-variable chain and generation by the cups. Sections 32–35 prove the graded equivalence of all filled legs for the divisible three-variable chains. Section 36 proves the integer graded wrapped Milnor fibre correspondence for these chains, including both pushforwards. Read research/GLOBAL.md and research/BRIDGE.md. Next address the primitive covering lattice without divisibility and the new objects on coordinate strata. Check each comparison independently. A single family of categories need not recover the singular special fibres by base change. The Coxeter gap manuscript is independent.
 
 ## Highest-priority research directive: maximize mathematical value
 

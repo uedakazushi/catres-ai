@@ -173,7 +173,15 @@ $y^{1-m}z^{1-n}$ の分だけ補正すれば、
 始域を弦に沿って運んだときの終域での偏角差は $y,z$ で
 $-p,-q$ 周なので、補題\ref{lem:phase-graph}の規約で同じ次数を得る。
 
-この比較は射の全演算を保つ。
+この比較は射の全演算を保つ。実際、重み付きの射複体 $A_k(i,i')$ を
+再次数付けする規則は
+\[
+ ((i,r),(i',r'))\longmapsto
+ \bigoplus_{\nu(k+r-r')=d\chi} A_k(i,i')[-2d]
+\]
+で、$d$ は各 $k,r,r'$ について存在すれば一意である。
+合成では中間の偏角が相殺される。同次な関手と双加群の比較にも
+この操作を施せる。各重みでの擬同型は直和後も擬同型になる。
 実際、円板の持上げは一頂点から一意であり、偏角の差は加法的である。
 次数の変更は全て偶数なので演算の符号も変えない。
 代数側では $\chi$ の移動を伴う周期化での射の直和を用いる。
@@ -254,19 +262,19 @@ $u_b$ には $q_y^2$ の指数 $2m=b+1$ が既に大き過ぎる。
  H^{2-2j}\operatorname{Nat}(X^j,1)
 \]
 の中で式\eqref{eq:normal-operations}の対応する切断の乗法である。
-これは $\mathcal O_E$ で評価すると非零である。
+ここで $X^j=\mathcal N^{\otimes j}[-2j]$ だから、表示の次数で
+$\mathcal O_E$ において評価すると
+$\mathcal N^{\otimes j}\langle\chi\rangle\to\mathcal O_E$ である。
 実際、周期化前の通常の層の間の写像として対応する単項式は
 少なくとも一辺で非零であり、周期化後もこの直和成分は消えない。
 従っていずれも非零であり、$y_i$ は被覆変換の巡回で全て非零となる。
 
 一方、幾何的な monad は被覆変換不変であり、
 第\ref{sec:unrestricted}節と定理\ref{thm:boundary-vanish}により
-$t,z\ne0,\ e_v=e_w=u_b=0$ である。
-よって $y_i$ が全て非零なら上記の全係数非零の族に入り、
-全て零なら $q_y=0,\ q_xq_z\ne0$ の族に入る。
-前者の場合、標識の変更と二つの独立な平坦束の指標を使って
-$(q_x,q_y,q_z)=(1,1,1)$ に取れる。
-後者の可能性を次に排除する。
+$e_v=e_w=u_b=0$ である。ここではこの消滅だけを使えばよい。
+実際、$G$ 不変な残りの空間は $t$、$y_i$ の共通成分、$z$ の三次元で、
+上で決めた三つの非零定数倍により三係数族の像に等しい。
+よって幾何的な monad はある $(q_x,q_y,q_z)$ に対応する。
 
 \begin{proof}[定理\ref{thm:general-bridge}の証明の完結]
 $\mathcal B_A$ は滑らかである。
@@ -276,13 +284,58 @@ stop は Weinstein 曲面の芯であって ribbon を持つので
 すなわち微小摂動後に weakly Weinstein となる。
 完成の同型を使うときは stop も運ぶ。芯の表示には同節の摂動を使う。
 また同節で $V_A$ の像が厚生成することを証明した。
-従って $y_i$ が全て零なら、対応する monad の安定 Kleisli 圏の
-冪等完備化を取ると $\mathcal B_A$ は $q_y=0$ の
-$D^{\bar L}(Y_a,w_q)$ での零切断の像の厚閉包に同値となり、
-定理\ref{thm:smooth-missing}に反する。
-従って $y_i$ は全て非零である。
+従って対応する monad の安定 Kleisli 圏の冪等完備化を取ると、
+$\mathcal B_A$ は $D^{\bar L}(Y_a,w_q)$ での零切断の像の厚閉包に同値となる。
+一つでも係数が零なら定理\ref{thm:smooth-missing}に反する。
+従って $t,z$ と全ての $y_i$ は同時に非零である。
+標識の変更と二つの独立な平坦束の指標を使って
+$(q_x,q_y,q_z)=(1,1,1)$ に取れる。
 全係数一のときは命題\ref{prop:normal-quotient}により
 零切断の像が $\mathcal B_B$ を厚生成する。
 両者が同じ monad の安定 Kleisli 圏の冪等完備化であることから、
 随伴を含む同値を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:smooth-stratum}
+同じ可除条件の下、$D^{\bar L}(Y_a,w_q)$ の零切断像の厚閉包が
+滑らかであるための必要十分条件は $q_xq_yq_z\ne0$ である。
+\end{corollary}
+\begin{proof}
+必要性は定理\ref{thm:smooth-missing}による。逆に三係数が非零なら、
+対角座標変換で全てを一にできる。実際、指数行列の行列式は $abc$ なので
+トーラス上の対応する準同型は全射で、座標変換は対角作用と可換である。
+定理\ref{thm:general-bridge}の証明によって厚閉包は滑らかである。
+\end{proof}
+
+\begin{corollary}\label{cor:test-characters}
+$m=1$ とし、一脚の随伴で定理\ref{thm:actual-disk}の試験円板を
+$z_i^c=3$、$z_{i+1}=e^{2\pi\sqrt{-1}/c}z_i$ の順に取る。
+最初の指標と整数次数の規格化により、これらは順に
+定理\ref{thm:normal-factors}の $UV$ 上の軌道の
+$i\eta$ に属する例外生成対象に対応する。
+$R_A\Delta_i=K_i$ と取ると
+\[
+ \operatorname{pr}_i V_A M\simeq
+      \mathcal D_A(K_i,M)[1]\otimes\Delta_i,\qquad
+ \mathcal B_A(\Delta_i,\Delta_j)\simeq
+ \begin{cases}\C&i=j,\\0&i\ne j\end{cases}
+ \quad(0\le i,j<c).
+\]
+この次数付きの持上げで一巡すると $[2(n-1)]$ だけ移る。
+特に $(4,3,7)$ での七枚には $[2]$ のずれがある。
+\end{corollary}
+
+\begin{proof}
+定理\ref{thm:max-proper}、\ref{thm:boundary-vanish}と
+定理\ref{thm:normal-factors}より、最大固有直和因子同士は同値で対応する。
+各例外対象はシフトを除きただ一つの因子の生成対象であり、
+右随伴像がその因子の指標をシフト込みで識別する。
+$z$ の偏角を $2\pi/c$ だけ動かす被覆変換は上での $s=(0,1)$ で、
+局所円板とそれによって決めた芯の Spin 構造を次のものに移す。
+従って $K_0$ の像を基準にすれば $K_i$ の像はその $i\eta$ 捻りとなる。
+必要なら代数側の上下で同じ指標をテンソルして最初の指標を零にできる。
+軌道に制限すると $\alpha=0$ なので
+$c\eta=-(n-1)\chi$、$\langle\chi\rangle=[-2]$ が一巡のずれを与える。
+射影公式も右随伴像から従う。ここで一巡とは選んだ次数付きの移送であり、
+有限集合の各円板に独立に付けた次数の間の標準的な同定ではない。
 \end{proof}

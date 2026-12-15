@@ -1,6 +1,13 @@
 # 一次資料と適用範囲
 
-2026-12-15 / v0.25。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+2026-12-15 / v0.26。限定的な一次資料調査であり、網羅的新規性調査の完了ではない。書誌はpapers/references.bib。旧確認記録と今回読んだ箇所を区別する。
+
+## Milnor fibre と両側の関手
+
+* [Lekili–Ueda 1806.04345v5](https://arxiv.org/abs/1806.04345v5) Conj.1.4 と (1.26)–(1.29)。記号は w=g、転置が W。曲面の対数 Calabi–Yau の全圏の同値の帰属は予想直後を参照。[2406.15915v2](https://arxiv.org/abs/2406.15915v2) の Conj.3.2 (3.13) は非 CY での wrapped 版、Thm.4.1 は Brieskorn–Pham 型。compact 版 (3.14) は別の主張。[Varolgunes–Polishchuk 2105.03808v2](https://arxiv.org/abs/2105.03808v2) は chain の directed 版。公開 arXiv の Milnor fibers / fibres、invertible polynomials、Berglund と Fukaya、HMS の検索では、対数一般型の可除族について同じ整数次数付き wrapped 定理の既発表の証明は確認できなかった。先取性は断定しない。
+* [Gammage 2010.15570v3](https://arxiv.org/abs/2010.15570v3) Lemmas 3.5, 3.6、Prop.3.9、Lemma 5.11 の (5.13) 以降の証明に、切断、実円と構造層の対応の着想がある。Theorems 1.8, 5.21 は一般には Conj.4.21 に依存する二周期版。主稿第36節は三変数の可除族で停止領域と標準完成を比較し、随伴の比較と同じ境界同値で両順像を合わせる。
+* [GPS 1809.03427v4](https://arxiv.org/abs/1809.03427v4) Prop.11.2 (11.4)–(11.6)、Thm.1.28、Cor.1.29 の証明 (11.13)、Cor.1.17、(9.6)、§2.4 Remark 2.33 直前。Cor.1.29 の完全忠実性に加えて生成が必要。組み合わせる [Sylvan 1908.02317v1](https://arxiv.org/abs/1908.02317v1) Thm.1.3、Lemma 2.15、Prop.2.21、Definition 4.8 直後では逆移送と余接円環への制限を使う。
+* [GPS 1809.08807v3](https://arxiv.org/abs/1809.08807v3) §§5.3, 5.5、Lemma 5.10 の証明、Cor.6.1。円板上での偏極を円環と法線の積に分ける。背景類を零としたときの円上の Spin 構造は境界からの非自明二重被覆。単一のファイバーへの射の次元だけでは関手の計算にならない。
 
 ## 全脚の比較
 

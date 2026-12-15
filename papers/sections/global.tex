@@ -1,0 +1,533 @@
+% !TeX root = ../catres-ai.tex
+\section{三変数 chain の Milnor fibre の整数次数付き同値}\label{sec:global-chain}
+
+\begin{theorem}\label{thm:global-chain}
+$a,b,c\ge2$、$a\mid b+1,\ a\mid c+1$ とする。
+\[
+ W=x^ay+y^bz+z^c,\qquad g=U^a+UV^b+VW^c
+\]
+に対して、式\eqref{eq:lu-target}の同値
+\[
+ \mathcal W(W^{-1}(1))
+  \simeq
+ \operatorname{MF}^{\Gamma_g}(\mathbb A^4,g+x_0UVW)
+\]
+が成り立つ。両辺は $\C$ 線形、安定冪等完備とし、
+左辺は標準の完成と留数の整数次数、背景類零、
+右辺は $\mathrm{wt}(x_0)=\chi-e_U-e_V-e_W$ を用いる。
+
+より詳しくは次の二つの図式を対応させた押出しがこの同値を与える。
+\[
+\begin{array}{ccccc}
+\mathcal B_A^{(a)}&\xleftarrow{\ \mathrm{cup}\ }&
+ \bigoplus_j\mathcal W(F_j)&\xrightarrow{\ \oplus\RHom(S_\gamma,-)\ }&
+ \bigoplus_\gamma\Perf(\C)\\
+ \downarrow\scriptstyle{\sim}&&\downarrow\scriptstyle{\sim}&&\downarrow\scriptstyle{\sim}\\
+ D^L(Y_1,p^*g)&\xleftarrow{\ j_*\ }&D^L(E,0)&\xrightarrow{\ q_*\ }&
+ D^L(\{0\},0).
+\end{array}
+\]
+$S_\gamma$ は非零の臨界値で同時に消滅する円である。
+右上の各因子の生成対象には個別に整数次数の移動を許す。
+従って付着した $abc$ 個の臨界余芯は、シフトを除き
+$k_\lambda[x_0]$、$\lambda\in L/\Z\chi$ の全てに一対一に移る。
+\end{theorem}
+
+先行する \cite[Proposition 3.9, Lemma 5.11, Theorem 5.21]{Gammage2024} に
+この分割と実正の円の役割が既に現れる。
+ここでは全脚の左矢印を定理\ref{thm:allstops-hms}で得た。
+以下では標準の全空間を有限領域から構成し、右の関手の計算を
+余接束の貼合せに帰着してから、二つの矢印で\emph{同じ}境界同値を使う。
+線形な充填公式も、二周期同値の整数次数への持上げも仮定しない。
+
+
+\subsection{標準の Milnor fibre への付着}\label{sec:global-cut}
+
+式\eqref{eq:divisible}を仮定し、
+$V=\{u+v+w=3\},\ f=uvw=h^a,\ \delta=r^a$ とする。
+$V$ の原始形式は初めは $\lambda_0=-d^c\rho$ である。
+$B$ は定理\ref{thm:handle-vanishing}の有限領域の完成、
+$F$ はその $f=\delta$ の全 stop の非交和を表す。
+$\Lambda\subset F$ を、三穿孔トーラス上の円
+\[
+        u,v,w>0,\qquad u+v+w=3,\qquad uvw=\delta
+\]
+の全ての持上げとする。各円は無限遠に達しない。ここで $F$ は各ファイバーの大きいコンパクト切出しであり、
+wrapped 圏ではその完成を取る。
+
+\begin{proposition}\label{prop:global-attachment}
+$V$ は $B$ に $\Lambda$ に沿って同時に $abc$ 個の臨界 Weinstein
+ハンドルを付けたものの完成に Liouville 変形で同定される。
+$\Lambda$ は各 $F_j$ に $bc$ 本ずつあり、留数で整数次数を持つ。
+さらに、このハンドルの付着と stop の対を同時に移して、
+$F$ の中に芯が $\Lambda$ の Weinstein 余接円環の和 $F^{\mathrm{in}}$ を取り、
+その補コボルディズムも Weinstein にできる。
+\end{proposition}
+
+\begin{proof}
+\cite[Lemmas 3.5, 3.6]{Gammage2024} の実正の消滅円を用いる。
+ここでは $f$ が固有でなく、零の側を変形する前のファイバーにも
+無限遠の端がある。標準の完成と切出しの関係から確かめる。
+
+\smallskip
+\noindent\emph{二つの切出し。}
+$T>1$ を十分大きく、次に $R$ を十分大きく取る。
+$C>0$、偶数 $K>0$ に対し
+\[
+ H=C(|f|/\delta)^K,\qquad
+ \Psi=\rho+2H/K,\qquad
+ \lambda=-d^c\Psi=\lambda_0+H\,d\arg f
+\]
+と置く。$C$ を十分大きく、次に $K$ を十分大きくする。
+$B$ の底の補正は $aC(|h|/r)^{aK}\,d\arg h$ となり、
+第\ref{sec:handle-vanishing}節の選択そのものである。
+以下の二領域の角を丸める。後で使う $F$ の切出しの半径の二乗 $R'<R$、
+臨界点近傍の関数 $G$ とその台は $C,K$ より前に固定する。
+\[
+    B_0=\{\rho\le R,\ |f|\le\delta\},\qquad
+    D_0=\{\rho\le 2R,\ |f|\le T\}.
+\]
+
+まず $H$ を $tH$ に変えた狭義多重劣調和関数 $\Psi_t$ について
+$0\le t\le1$ で停留点を調べる。$f\ne0$ では対数微分によって、
+$X=|x|^2,\ Y=|y|^2,\ Z=|z|^2,\ H_t=tH$ とすると
+\[
+ X+aH_t=a\nu u,\quad Y+(b+1)H_t=\nu(u+bv),\quad
+ Z+(c+1)H_t=\nu(v+cw)
+\]
+が成り立つ。$a\theta_x+\theta_y=b\theta_y+\theta_z=c\theta_z=1$
+となる正の数を掛けて足せば
+$3\nu=\theta_x X+\theta_yY+\theta_z Z+3H_t$ である。
+従って $u,v,w$ は $H_t\ge0$ の大きさによらず一様有界である。
+$T$ はこの上界から得る $|f|$ の上界より大きく取る。
+
+$H_t$ の有界な範囲では停留点は一様有界である。
+実際 $Z$ は有界で、$X\to\infty$ なら $y,v\to0$、
+第二式を $\nu$ で割ると $u\to0$ で第一式に反する。
+$Y\to\infty$ なら $x,z,w\to0$、第一、三式から
+$u,v\to0$ となり矛盾する。$f=0$ では元の $\rho$ の停留点だけを考えればよい。
+これは半代数性と Sard の定理、$\rho$ の固有性により有界である。
+特に $R$ は $H_t\le1$ のときの全停留点を内側に含むように選べる。
+$|f|\le\delta/2$ なら $K$ の選択によりこの条件が成り立つ。
+$\delta/2\le|f|\le T$ の $\rho\ge R$ では
+命題\ref{prop:chain-topology}の各端での収束展開をこの閉円環に用いると、
+$\rho$ のファイバー方向の微分は消えない。
+これは $f=1$ でも無限遠に限れば同じである。
+ゆえに $\Psi_t$ の停留点は全て $D_0$ の内部にある。
+
+$\rho\in[R-1,2R]$、$\delta/2\le|f|\le T$ では
+第\ref{sec:double}節の垂直と水平の分解を用いる。
+垂直な Liouville 場での $\rho$ の微分は正の下界を持つ。
+もとの水平勾配項の寄与は非負のままであり、
+補正による水平項は $dH/d\log|f|=KH$ によって
+$O(1/K)$ である。ここで $R$ を上記の条件が $R-1$ でも
+成り立つように選ぶ。$|f|\le\delta/2$ では補正はこのコンパクト部分で
+$C^1$ で小さい。従ってこの帯で $d\rho(Z_\lambda)>0$ となる。
+$|f|=\delta,T$ の面の外向き性は、第\ref{sec:double}節と同じく
+水平成分の分子で $H$ が有界な項を支配することによる。
+両領域とも角を丸めれば Liouville 領域となる。
+
+$D_0$ の完成は標準の $V$ と同定できる。
+実際、$\Psi_t$ の十分高い共通の値で切ると Liouville 領域の滑らかな族となる。
+最終時には $D_0$ を内部に含み、その外には停留点がないから、
+勾配型の Liouville 流で両境界をつなげる。
+初期の $\rho$ の場合にも同じ議論を使う。標準の場は周囲の放射状の場の
+直交射影であり高々線形に増大するので、初期の完成が $V$ 全体である。
+途中の各完成には第\ref{sec:handle-vanishing}節の円筒端での
+Moser の議論を用いればよい。
+
+\smallskip
+\noindent\emph{臨界点と下降円板。}
+$D_0\setminus B_0^\circ$ において $f\ne0$ の臨界点は
+$(u,v,w)=(1,1,1)$ の上の $abc$ 点で、複素 Morse 型である。
+実際、トーラス上は単項式の不分岐被覆で、$\log f$ の実正の
+単体上の制限は狭義凹であり、中央で Hessian は負定値である。
+各点の近くで $\lambda_0$ を $\lambda'_0=\lambda_0-dG$ に変え、
+その点で零になるようにする。
+ここで $G$ は小球内に台を持ち、その点で $dG=\lambda_0$ となる。
+局所の $(u,v,w)$ 座標の複素共役に関して $G$ を奇に取れる。
+実際、座標の逆像は固定された位相の因子を除いて実正の枝から延長でき、
+$\rho$ はこの共役で不変なので $\lambda_0$ は反不変である。
+従って実正の部分に $\lambda'_0$ は零制限される。
+変更は両境界から離れ、二形式は不変である。正規化した $\log f$ の
+実部を用いる以下の計算では、$\lambda$ にも
+この変更を施す。以下で $f$ の臨界点において消えるのはこの補正後の場であり、
+補正前の $\Psi_t$ の停留点との一致は使わない。
+
+$s=\log(|f|/\delta),\ \Theta=d\arg f$ とし、正則部で
+$d\lambda_0$ に関する水平面上で
+\[
+       ds\wedge\Theta=\gamma\,d\lambda_0,\qquad
+       \lambda'_0=c_0\,ds+e_0\,\Theta
+\]
+と書く。$\gamma>0$ であり、
+\[
+            ds(Z_\lambda)=\frac{\gamma(H+e_0)}{1+KH\gamma}.
+\]
+$\delta/2\le|f|\le T,\ \rho\le 2R$ の全体で $e_0$ は有界である。
+実際、臨界点からの距離を $d$ とすると $|df|\asymp d$ であり、
+$\gamma\asymp d^2$、底の単位ベクトルの水平持上げは $O(1/d)$、
+$\lambda'_0=O(d)$ である。$C$ をこの上界の二倍より大きくしておく。
+従って $s\ge0$ とその少し外側で、$ds(Z_\lambda)>0$ が臨界点を除き成り立つ。
+臨界点では $Z_\lambda$ は消え、近くではこの微分が $d^2$ の
+正の定数倍以上なので、$s$ に対し Weinstein の勾配型の不等式が成り立つ。
+
+角と横の面を含めてコボルディズムの関数を一つ指定する。
+$S=\log(T/\delta)$、$p=S(\rho-R)/R$ とし、
+$s,p$ の最大値を幅 $\epsilon$ で滑らかにしたものを用いる。
+すなわち $\max$ を差の変数について偶な核で平滑化し、
+$|s-p|\ge\epsilon$ では大きい方と一致させる。
+$f=0$ の近くでは $p$ とする。
+$0$ と $S$ のレベルがそれぞれ $B_0,D_0$ の角丸めである。
+この二レベルの間で $s$ が微分に寄与すれば $s\ge-2\epsilon$、
+$p$ が寄与すれば $\rho\ge R-2\epsilon R/S$ である。
+従って最後に $e^{-2K\epsilon}>1/2$、$2R\epsilon/S<1$、
+$R'<R-2R\epsilon/S$ とすれば、既に示した二つの
+正の評価を使える。臨界点の近くで関数は $s$ そのものである。
+これで同じ臨界値を持つ指数二の点だけの elementary Weinstein
+コボルディズムを得た。
+
+$u,v,w>0,\ uvw\ge\delta$ の部分は閉円板であり、
+その上で各単項式の根を取って $abc$ 枚の円板を得る。
+$R$ を十分大きくして、これらは横の面から離れている。
+各円板で原始形式が零制限されるので Lagrangian であり、場は接する。
+$s$ が狭義増加するため、境界からの正の流れは内部の唯一の臨界点へ収束する。
+安定多様体の次元が二なので、これらが下降円板の全てである。
+従って付着円は指定した $\Lambda$ である。
+Giroux--Pardon, \href{https://arxiv.org/abs/1411.6176v3}{arXiv:1411.6176v3},
+Lemma 6.6 によって負端を保ったまま標準の臨界ハンドルの同時付着へ変形できる。
+$h$ の値を一つ固定すると $z,y$ の選択が $bc$ 通りあり、
+$x$ は一意である。従って各脚に $bc$ 本を得る。
+各円は三つの首を一度ずつ横切り、$v,w$ の巻数はともに零である。
+実際、正の二座標を $i,j$ とした首で
+$\tilde i\tilde j=\delta$ の実正部分は一本の横断弧であり、
+他の部分は各三境界球面をつなぐ実正の弧である。
+したがって第\ref{sec:bridge}節の横円としてまさにこの円を取れる。
+底の正則微分の位相は実正部分上で一定で、留数の因子も巻数が零なので、
+各付着円は整数次数を持つ。全ての変形には初めの留数の次数を運ぶ。
+
+\smallskip
+\noindent\emph{止めた曲面の中の余接円環。}
+$F$ の切出しを $\rho\le R'<R$ とし、角丸めから離す。
+$\alpha=\lambda_0|_F$ は $\Lambda$ 上零制限される。
+これらの円に沿って曲面を切った各成分は元の境界に会う。
+もし会わなければ Stokes の公式からその面積が零になってしまう。
+従って各余接円環から外側へ、指数零と一のハンドルだけで
+$F$ を構成できる。実際、正の境界が各成分で非空なので、
+境界からの襟と帯による通常の曲面の表示を使える。
+円環で座標を $(q,p)$ とし、
+まず標準形 $p\,dq$ を取り、貼合せの前に
+$p\,dq-d(\varepsilon\chi_0(p)p l'(q))$、$l$ は円の Morse 関数、
+$\chi_0$ は零付近で一で外で零、$\varepsilon>0$ は小、と変えれば、
+第\ref{sec:twisted}節の通り芯が零切断のまま Weinstein 表示となる。
+補コボルディズムにも上記の帯を Weinstein ハンドルとして付け、
+全体の原始形式 $\alpha'$ を得る。指数一の帯は同じ高さに置き、
+円環の外で付着点を微小に動かして鞍点間の軌道を避ける。
+定数倍して各正の境界の長さを小さくしてから、個別に襟を延ばし
+元の長さに合わせる。境界上で正の一次形式を一致させ、
+Liouville 流の襟で同定すれば $\alpha'=\alpha$ を境界近くで実現できる。
+曲面上での線形補間 $\alpha_t$ は Liouville 形式の族であり、
+$\Lambda$ への零制限を保つ。曲面上の Moser 同定においても
+$\iota_{X_t}d\alpha_t=-\dot\alpha_t$ の解は $\Lambda$ に接するから、
+これらの円は集合として保たれる。
+
+この補間を同じ接触境界で実現する。
+$f=\delta$ の近くの外面で接触形式は
+$\lambda_0+C\,d\arg f$ であり、Reeb 場は $d\lambda_0$ の特性方向で
+$O(1/C)$ となる。従って $C$ を十分大きく取れば、
+あらかじめ指定した長さの Reeb 座標 $(z',F)$ で
+接触形式を $dz'+\alpha$ と書ける。実際、少し大きな $R'$ までの
+コンパクト部分で特性方向は底の角度に正横断的で、途中で戻らない。
+ここで
+\[
+       dz'+\alpha+\chi(z')(\alpha_t-\alpha)
+\]
+を用いる。$\chi$ は零付近で一、外で零とし、長い襟によって
+$|\chi'|$ を十分小さく取る。
+曲面上の正値性とコンパクト性からこれは接触形式である。
+Gray 同位の生成場は $\Lambda$ 上でその接線に入る。
+実際、接触平面内での場と $T\Lambda$ との二形式の対は
+$-\dot\alpha_t|_{T\Lambda}=0$ である。
+同位の逆で曲面と円環を運べば元の接触境界での表示を得る。
+接触形式の正の倍率は円筒端の切断面の移動で吸収でき、
+運んだ曲面での原始形式は $\alpha_t$ の共通正定数倍に取れる。
+この変形は stop の圏と cup を保つ
+\cite[Example 3.11]{GPS2023}\cite[Lemma 2.15]{Sylvan2019}。
+特にこの表示で \cite[Proposition 11.2]{GPS2023} の Weinstein の仮定が
+円環と補コボルディズムの双方で成立する。
+\end{proof}
+
+\subsection{消滅円の同時付着と外側の関手}\label{sec:exterior-cup}
+
+外側の計算には、右領域を底の臨界値ごとに分ける必要がない。
+\cite[Lemmas 3.5, 3.6, 5.11]{Gammage2024} の右側の着想を、
+同時に付ける全ての円板と関手の次数を含め、次の形で用いる。
+とくに、停止圏の余芯生成だけから関手の公式を推論しない。
+
+\begin{proposition}\label{prop:exterior-cup}
+$B$ を実四次元の Weinstein 多様体の完成、$F$ をその無限遠の
+Weinstein 超曲面とする。いずれも変形を許し、$F$ は非連結でもよい。
+$K=\coprod_{i=1}^s K_i\subset F$ を互いに素な完全円とし、
+原始形式を各 $K_i$ の近くで余接標準形に取る。芯を保つ微小な完全摂動は許す。
+$K$ の小さな余接円環の和 $F^{\mathrm{in}}$ の外のコボルディズムも
+Weinstein とする。$K$ の Legendrian 持上げに臨界ハンドルを
+付けた完成を $Y$ とする。背景類は零、次数データは $Y$ から制限する。
+このとき安定冪等完備な圏で
+\begin{equation}\label{eq:exterior-cup}
+ \mathcal W(Y)\simeq
+ \mathcal W(B,F)\underset{\mathcal W(F)}{\coprod}
+                  \Perf(\C)^{\oplus s},\qquad
+ M\longmapsto \bigl(\mathcal W(F)(K_i,M)\bigr)_{i=1}^s
+\end{equation}
+となる。最後の式は右向きの関手であり、左向きは $F$ の cup である。
+$K_i$ には円板から誘導される境界 Spin 構造を付ける。
+その次数の選択に応じて右の各因子を独立にシフトできる。
+\end{proposition}
+
+\begin{proof}
+以下、stop の記号には超曲面とその芯を同一視して使う。
+冪等完備化は左随伴なので、以下の押出しを保つ。
+まず \cite[Proposition 11.2, (11.4)--(11.6)]{GPS2023} で
+\[
+ \mathcal W(B,K)\simeq \mathcal W(B,F)
+        \underset{\mathcal W(F)}{\coprod}\mathcal W(T^*K)
+\]
+である。ここで右へ行くのは Viterbo 関手 $P$ である。
+$F^{\mathrm{in}}$ の完成が $T^*K$ であり、これと補コボルディズムが
+Weinstein なので、$P$ は補コボルディズムの余芯で割る商である。
+$T^*K$ 側から出る写像は $K$ の ribbon における cup である。
+
+次に $D=\coprod_i D_i$ を $\partial D_i=K_i$ である円板の和とする。
+ハンドルの貼合せに
+\cite[Theorem 1.28, Corollary 1.29 の証明、式 (11.13)]{GPS2023}
+を適用すると
+\[
+ \mathcal W(Y)\simeq \mathcal W(B,K)
+           \underset{\mathcal W(T^*K)}{\coprod}\mathcal W(T^*D)
+\]
+となる。実際、交わりは $T^*(K\times I)$ であり、$I$ は短い閉区間である。
+$T^*K$ からは $T^*I$ の余接ファイバーとの積でこの交わりを取る。
+両部分の凸化は $B$ と円板の余接束の凸化であり Weinstein、
+切口の簡約 $T^*K$ も Weinstein、貼合せの結果は多様体である。
+従ってここでは完全忠実性に加えて生成まで得られる。
+複数のハンドルは互いに素な和として一度に貼ってよい。
+$\mathcal W(B,K)$ への写像は先ほどと同じ ribbon の cup である。
+従って押出しの結合則により、右向きの合成を計算すればよい。
+
+$K_i$ は $P$ で小さい余接円環の零切断に送られる
+\cite[\S2.5, Proposition 2.21]{Sylvan2019}。
+ここで使う対象の同定は、Viterbo sector で $K_i$ の二つの cup が
+区間上の余接ファイバーを動かす同位で一致することによる。
+同節の規約の一つのシフトは $P$ の定義で相殺される。
+また $K_i$ は $P$ の核に左直交する。実際、各補余芯は $K_i$ と交わらず、
+始域がコンパクトなので無限遠の巻きで交点は増えない。
+従って自然に
+\[
+ \mathcal W(F)(K_i,M)\simeq
+            \mathcal W(T^*K)(P K_i,P M)
+\]
+となる。商による射の局所化で、錐が核に入る分母は $K_i$ からの射複体に
+同型を誘導するからである。これで加群構造も保たれる。
+
+残る関手 $J:\mathcal W(T^*K_i)\to\mathcal W(T^*D_i)\simeq\Perf(\C)$ は
+上の積と円板の襟への包含であり、余接ファイバーを余接ファイバーに送る。
+\cite[Examples 1.15, 1.33--1.34, Theorem 1.35]{GPS2023} により
+これが $\mathcal W(T^*K_i)(P K_i,-)$ と一致することを確認する。
+$K_i$ を四個以上の短い閉区間で、端点が全て異なり、三重交叉がなく、隣同士のみが
+閉区間で重なるように覆う。余接束のこの被覆では各片と各重なりの圏は
+余接ファイバーで生成される $\Perf(\C)$ である。
+よってそこからの完全関手を同定するには、
+各区間でのファイバーの像と、重なりでの同定を合わせればよい。
+ファイバーの基点を動かす同位で区間内の同定を取る。
+$J$ 側ではこの族は円板の内部へ延びるファイバーの族なので、
+各像は同一の一次元複体で、一周の作用は恒等である。
+零切断からの射の側でも、交点一つから来るこの局所系は
+\cite[\S5.5, Lemma 5.10]{GPSmicro} により標準的に自明である。
+ここでは零切断がコンパクトなので通常の群をそのまま使える。
+この議論は余接ファイバーの自己射環で見れば、円板への包含で
+基点付きループの作用が増大写像になる計算である。ここでの包含は円環の襟から円板への同次元の包含である
+\cite[Corollary 6.1]{GPSmicro}。
+
+次数と向きの同定を補足する。円板の余接束で垂直偏極を使い、
+零切断の接平面と垂直面を四分の一回転で同一視する
+\cite[\S\S5.3, 5.5]{GPSmicro}。
+背景類零への同定には円板の接束の Spin 構造を用いる。
+襟で接束を境界接束と法線に分ければ、この同一視は二つの因子の積であり、
+法線因子を除いた零切断の Spin 構造は円板から制限されるものとなる。
+これは非自明な二重被覆である。実際、接ベクトルと法線の枠は
+円板の自明化で一回転する。従って、円周の局所系に余分な符号を
+入れずに二つの関手の移送が一致する。
+次数の差は各連結成分で一つの整数である。
+円板の各因子でこのシフトを調整すれば、区間の図式の全体で関手は一致する。
+以上で式\eqref{eq:exterior-cup}を得た。
+\end{proof}
+
+\begin{corollary}\label{cor:exterior-sector}
+$F$ と $K$ が同じ仮定を満たすとき、
+$F\times\C_{\operatorname{Re}\ge0}$ の反対側に $K$ に沿って
+臨界ハンドルを付けた外側の sector の圏は $\Perf(\C)^{\oplus s}$ であり、
+残る切口の cup は式\eqref{eq:exterior-cup}の右向きの関手である。
+\end{corollary}
+\begin{proof}
+付着前に $K$ を stop にした sector は上記の Viterbo sector である。
+その圏は $K$ の ribbon の cup で $\mathcal W(T^*K)$ に同値で、
+反対側の cup が $P$ になる。
+\cite[Corollary 1.29]{GPS2023} の貼合せが与える完全忠実な関手は、
+新しい余芯を全て含むので
+\cite[Corollary 1.17, 式 (9.6)]{GPS2023} により生成も得る。
+従って先の計算をそのまま適用できる。
+\end{proof}
+
+\subsection{全ての消滅円と原点への順像}\label{sec:right-match}
+
+ここでは命題\ref{prop:global-attachment}の記号を使い、
+$\Lambda$ の各成分を $S_\gamma$ とする。
+$E=\partial\mathbb P^2$、$q:E\to Z=\{0\}$ は
+定理\ref{thm:graded-descent}の記号に戻す。
+実正部分が消滅円を与えることと、これを構造層に対応させる方針は
+\cite[Lemma 3.6、Lemma 5.11 の式 (5.13) 以降の証明]{Gammage2024}
+にある。ここで必要なのは、既に左の充填関手を合わせた同値の下で、
+\emph{全ての脚で同時に}その対応を得ることである。
+
+\begin{proposition}\label{prop:all-ovals}
+定理\ref{thm:allstops-hms}の上段の同値 $P$ を、
+ある整数 $s_\gamma$ に対して
+\[
+ P(S_\gamma)\simeq\mathcal O_E\langle\lambda_\gamma\rangle[s_\gamma],
+ \qquad
+ \{\gamma\}\xrightarrow{\ \sim\ } L/\Z\chi,
+ \qquad \gamma\longmapsto\overline{\lambda_\gamma}
+\]
+となるように取れる。$S_\gamma\subset F_j$ のとき
+$\lambda_\gamma$ のスカラー $\mu_a$ への制限は $j$ である。
+\end{proposition}
+
+\begin{proof}
+底の三穿孔トーラスを
+$D(s)=\{u+v+w=3,\ uvw=s\}$ と書き、$D(\delta)$ で
+$S=\{u,v,w>0\}$ とする。命題\ref{prop:global-attachment}より、
+第\ref{sec:general-bridge}節の横円に最初から $S$ を使える。
+各 $S_\gamma$ は $S$ 上一枚なので、下降円板からの境界の Spin 構造は
+LP の横円の非自明な二重被覆に一致する。
+第\ref{sec:bridge}節の原始形式への変形後にも、
+第\ref{sec:arcs}節の閉 exact 曲線の同位の議論でこの代表を使える。
+
+底で三本の芯に沿う負の Dehn twist を一回ずつ合成したものを $T$ とする。
+ここで $X_0=T^a$ である。$C_{A,j}=R_{j-1}U_j$ を幾何側の
+脚の間の同値とする。$F_j$ から $F_0$ への
+$C_{A,1}\cdots C_{A,j}$ は、シフトを除いて、
+$S_\gamma\subset F_j$ の集合を $T^jS$ の全持上げに送る。
+実際、\cite[Theorem 1.3、Definition 4.8 直後]{Sylvan2019}
+により各 $C_{A,j}$ は一斉の正の交換に対する逆移送に、次数の移動を
+施したものである。$h$ の角度が $-2\pi/a$ 変わる間に
+$f$ は零の周りを負にちょうど一周する。
+$D(s)$ の各首での方程式は $\tilde i\tilde j=s$ なので
+この一周の写像類は $T$ である。首の外は中心まで自明化できる。
+トーラス上での全空間は単項式被覆であるため、この同位も道の始点を
+固定して持ち上げられる。実際の移送が被覆に降りる必要はない。
+完成した外周の滑らかな曲面束を道に制限すると、この持上げと実際の移送は
+始点で一致する二つの自明化を与え、その差は恒等からの同位である。
+閉曲線の軌跡は共通のコンパクトな切出しに入る。
+また Gray 同位前後の比較は \cite[Lemma 2.15]{Sylvan2019} による
+両端の同値での共役となる。実正部分の上での被覆の自明性と、
+$k(T^jS)=0$ により、このとき移る円はそれぞれ一枚であり
+$bc$ 枚全てを尽くす。最後の巻数の等式は、横円のクラスの変化が
+三本の芯の和の整数倍で、芯の巻数の和が零であることによる。
+以上は滑らかな同位類の計算で足りる。実際の移送と、
+芯に沿う exact なねじりで得た閉曲線の持上げはともに exact なので、
+先と同じ同位の議論を使える。被覆の次数が各円上で一なので
+Spin 構造も一致する。右の終域は互いに直交する因子の和なので、
+ここでの同位は各円ごとに与えれば足りる。
+
+ここで $a$ 乗を取る\emph{前}の直線束を合わせる。
+第\ref{sec:bridge}節と同じ負の twist 三角から、LP の同値の下で
+\[
+                T^jS\longmapsto \mathcal O_E(-jD),
+                \qquad D=\sum_{ij}p_{ij}
+\]
+となる。実際、三点での評価の核を一回ずつ順に取り、これを $j$ 回繰り返す。
+辺の座標比の独立な定数倍を使うとき、各 $p_{ij}$ を同じ一般直線と
+各辺の交点に移す。従って $\mathcal O_E(D)\simeq\mathcal O_E(1)$
+が成り立つ。$aD$ だけを指定して根を選び直す必要はない。
+
+第\ref{sec:general-bridge}節の $\Theta$ はこの $T$ であり、
+同次化のとき既に全ての $T^jS$ を加えた。
+これらも $k=0$ であり、対応する直線束はトーラスで線形化でき、
+次数零の自己射はスカラーだけである。従って同じ同次化と次数変更が
+そのまま適用できる。$\mathcal N_1=\mathcal O_E(-1)$ には
+第\ref{sec:allstops}節の $L$ 線形化を付ける。
+スカラーが自明な $\mathcal O_E(-j)$ の線形化は
+$\mathcal N_1^{\otimes j}\langle je_U\rangle$ と
+$\bar L$ の指標だけ異なる。実際、直線束の自己同型は
+$\Gamma(E,\mathcal O_E^*)=\C^*$ である。
+従って第零脚の同値 $P_0$ で $T^jS$ の各持上げの像は、シフトを除き
+\[
+             \mathcal N_1^{\otimes j}
+                  \langle je_U+\xi_j-\nu(r')\rangle
+\]
+となる。ここで $\xi_j\in\bar L$ は共通で、
+$r'\in\Z^2$ はその円の持上げを表す。
+$-\nu(r')\bmod\Z\chi$ は $\bar L/\Z\chi$ を一巡する。
+第\ref{sec:general-bridge}節で係数の正規化に使った二つの巻数からの平坦束は
+これらの円上でホロノミーが一であり、標識のスカラー変更も
+対象を変えない。
+
+最後に定理\ref{thm:allstops-hms}での上段の構成は
+\[
+       P_0 C_{A,1}\cdots C_{A,j}
+          \simeq \bigl(\mathcal N_1^{\otimes j}\otimes P_j(-)\bigr)[-j]
+\]
+を満たす。従って上の法線束の冪はちょうど打ち消され、
+$P_j(S_\gamma)$ は $\mathcal O_E$ の指標と次数の移動になる。
+$je_U+\xi_j-\nu(r')$ は剰余類 $j$ の全指標を $\Z\chi$ を除いて
+一度ずつ与える。$\langle\chi\rangle=[-2]$ なので、
+代表の取り方の差も既に許した整数シフトに含まれる。
+\end{proof}
+
+\begin{corollary}\label{cor:right-cup-origin}
+式\eqref{eq:exterior-cup}の右向きの関手を含め、
+任意の整数 $b_\gamma$ について関手
+\[
+ \bigoplus_j\mathcal W(F_j)\longrightarrow
+                      \bigoplus_\gamma\Perf(\C),\qquad
+ M\longmapsto\bigl(\RHom(S_\gamma,M)[b_\gamma]\bigr)_\gamma
+\]
+は、上の $P$ と終域の同値によって
+$q_*:D^L(E,0)\to D^L(Z,0)$ に移る。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:graded-loc}と $\chi$ が無限位数であることから、
+$D^L(Z,0)$ は $L/\Z\chi$ の各代表に対する $k_\lambda$ を
+互いに直交する例外生成系に持つ。
+$q^*\dashv q_*$ は導来零点の間の随伴から商に降りる。
+実際、$q$ は固有かつ平坦で、双方の関手はもとの空間からの
+導来引戻しの像を保つ。よって
+\[
+ \RHom(k_\lambda,q_*P(M))
+       \simeq \RHom(\mathcal O_E\langle\lambda\rangle,P(M)).
+\]
+各直和因子の生成対象を
+$k_{\lambda_\gamma}[s_\gamma-b_\gamma]$ に送ると主張が従う。
+これは射複体の随伴同型と米田同型なので、関手としての比較である。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:global-chain}の証明の完結]
+命題\ref{prop:global-attachment}と命題\ref{prop:exterior-cup}で
+上段の押出しが標準の $W^{-1}(3)$ の圏となる。
+定理\ref{thm:allstops-hms}と系\ref{cor:right-cup-origin}によって
+二つの矢印を同時に合わせたので、定理\ref{thm:graded-descent}で
+下段の押出しを求めれば、主張の行列因子化圏を得る。
+上段の右端からの関手は各余接円板のファイバーを余芯に移す。
+下段の右端からの関手による像は同じ定理の $k_\lambda[x_0]$ である。
+
+最後に、正の準斉次重みによる座標の拡大で $W^{-1}(1)$ を $W^{-1}(3)$ に移す。
+留数は $3^{\theta_x+\theta_y+\theta_z-1}$ 倍されるだけなので位相は変わらない。径関数の三つの正の係数を補間したとき
+停留点は一様有界である。トーラス上では命題\ref{prop:global-attachment}の
+$H_t=0$ の計算で $X,Y,Z$ に各係数を掛ければよく、
+座標面上では各枝の端での先頭の正の冪により径微分が消えない。
+従って大きな一定の値で切って完成を比較できる。
+\end{proof}
+
+この定理は $(3,2,2),(4,3,7),(2,3,7)$ を含む。
+非可除の chain、loop、座標因子を一部だけ充填した場合については
+同じ結論を主張しない。

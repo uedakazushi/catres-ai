@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-15 / v0.25。一般の再構成は[RECONSTRUCTION](RECONSTRUCTION.md)、本書は元ノートの幾何・具体的障害を保持する。完全証明は主稿を参照する。
+2026-12-15 / v0.26。一般の再構成は[RECONSTRUCTION](RECONSTRUCTION.md)、本書は元ノートの幾何・具体的障害を保持する。完全証明は主稿を参照する。三変数 chain の無限族での整数次数付き Milnor fibre HMS については [GLOBAL](GLOBAL.md) から再開する。
 
 ## 係数空間と HMS
 
