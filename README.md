@@ -1,6 +1,6 @@
 # catres-ai — 特異点の関手的ミラー対称性
 
-2026-12-15 / v0.24。公開研究プロジェクト。高次元の幾何的充填、一般の HMS、解消・変形の自然性は未証明。
+2026-12-15 / v0.25。公開研究プロジェクト。高次元の幾何的充填、一般の HMS、解消・変形の自然性は未証明。
 
 **最初に [研究方針](00_research_plan.md) を読む。** 次に [AGENTS.md](AGENTS.md) と [優先課題](research/TASKS.md)。Cloud再開指示は [CLOUD_CODEX.md](CLOUD_CODEX.md)。正本はmain。
 
@@ -10,7 +10,7 @@
 
 境界を除いた圏から、境界を埋めた特異点の圏を高次積と関手まで復元する。その一般原理で、**任意変数の非退化invertible多項式についてLekili–Uedaの整数次数付きMilnor HMS予想を解き、圏的解消・stop除去・変形との自然性へ進む。**
 
-当面の中心は**各部分充填とその間の関手を含む相対 HMS** である。[第29節](papers/sections/axis.tex)で、完全充填の代数模型では零切断からの順像が厚生成すること、部分充填での cap の核の重み判定、係数の特殊化で失う部分を証明した。[第30節](papers/sections/normal.tex)は転置単項式から全高次積を構成し、可除族の直積因子と試験対象への射影を計算する。[第31節](papers/sections/vanishing.tex) では三変数 chain の有限領域の無停止圏が消えることを HMS から独立に証明した。[A 側の生成](research/HANDLES.md) により完全充填の比較では境界同値と随伴の積の同定が核心になる。[相対的な比較](research/RELATIVE.md) は未証明である。
+当面の中心は**各部分充填とその間の関手を含む相対 HMS** である。[第29節](papers/sections/axis.tex)で、完全充填の代数模型では零切断からの順像が厚生成すること、部分充填での cap の核の重み判定、係数の特殊化で失う部分を証明した。[第30節](papers/sections/normal.tex)は転置単項式から全高次積を構成し、可除族の直積因子と試験対象への射影を計算する。[第31節](papers/sections/vanishing.tex) では三変数 chain の有限領域の無停止圏が消えることを HMS から独立に証明した。[第32–35節の証明](research/BRIDGE.md) で a∣b+1, a∣c+1 の全三変数 chain の有限充填について、全脚の cup・cap と stop 除去を保つ整数次数付き HMS を得た。欠けた項があると零切断の像の厚閉包は強生成対象を持てない。これと圏の滑らかさによって (2,3,7) の七つを含む全ての y の非消滅を決定した。全 Milnor fibre の接着と [相対的な比較](research/RELATIVE.md) は未証明である。
 
 別稿 [Coxeter 群の壁と安定交換子長のスペクトルギャップ](papers/coxeter-gap.tex) は有限ランクで整数鎖の正の安定交換子長を一様に下から評価し、安定反射長に関する Fournier-Facio–Lotz–Marquis の Question 1.17 に答える。放物部分群での正値性も扱う。HMS の主張とは独立である。
 
@@ -38,7 +38,7 @@
 * [可除条件だけによる分類](papers/sections/unrestricted.tex) では端が一本でも、第一射に複数の自由度があっても、全ての積の族を分類する。一般の滑らかな圏に対する重み付き斉次方程式の定理も得た。a≥4, b=a−1, a∣c+1 では実際の充填が選ぶ monad と cup の厚生成部分を標識変更と平坦束による共役を除いて決定した。さらに b=a−1 では c 本の芯の cup を試験円板とそのシフトの直和として同定した。全圏と cap 核には商と接着が必要である。
 * [単位三角と直積因子](papers/sections/factors.tex) では正の Calabi–Yau 次元で cap に残る例外直和因子を判定した。上記の一脚の充填で、第28節を併用すると、全圏の最大の固有直和因子は b=a−1 なら c 枚の試験円板で生成され、それ以外は零。残りの cup 像の厚閉包は c=a−1 のとき二つの非固有な直既約因子に分かれ、それ以外は直既約。この分解の全圏への持上げには商と J の計算が要る。
 * [残余の核と無限遠](papers/sections/reduced.tex) では第一射の端の成分が零のとき、円板の除去後の cup の核を有限個の弧との直交性で決めた。二つの可除条件の全てで cup 像の厚閉包の直既約因子数は 1+c·[b=a−1]+[c=a−1]。
-* [無限遠の円板](papers/sections/positive.tex) で v∞ を境界とする正則円板の交叉数を分類し、正の巻数の最小値 mc+n を得た。[周辺円による判定](papers/sections/boundary.tex) で全可除族の実際の充填は e_v=e_w=u_b=0、t,z≠0 となる。従って (3,8,2) でも端の係数は零。最大の固有直和因子と cup の核は全可除族で決まった。monad に残るのは m>1 での y の同時消滅判定である。
+* [無限遠の円板](papers/sections/positive.tex) で v∞ を境界とする正則円板の交叉数を分類し、正の巻数の最小値 mc+n を得た。[周辺円による判定](papers/sections/boundary.tex) で全可除族の実際の充填は e_v=e_w=u_b=0、t,z≠0 となる。従って (3,8,2) でも端の係数は零。最大の固有直和因子と cup の核は全可除族で決まった。m>1 での y は第34節で決まる。
 * [独立稿](papers/torsion-length.tex) は [自由積での正の共役分解](papers/sections/word.tex) と [各冪の torsion length](papers/sections/torsion.tex) を扱う。各因子から一つずつ有限位数元を選んだ積について、各有限冪での最小個数は小さい方から二つの位数、因子数、冪で決まる。無限位数も許した場合の双対公式と反例を含む。`latexmk -norc -r .latexmkrc papers/torsion-length.tex` で組版できる。
 
 E12、四次、トーラス臨界値の分割、対角12型は独立した試験として保持する。

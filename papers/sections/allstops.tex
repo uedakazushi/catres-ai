@@ -1,0 +1,119 @@
+% !TeX root = ../catres-ai.tex
+\section{全ての脚の比較と stop 除去の図式}\label{sec:allstops}
+
+一脚の随伴から全ての脚を一度に比較できる。
+第\ref{sec:rotation}節の schober の復元を、
+混合射の作用まで見える矢印圏で書いておく。
+
+\begin{lemma}\label{lem:recover-legs}
+第\ref{sec:rotation}節の記号で、$d\ge2$ とし
+$U_j\dashv R_j$、$R_jU_j=1$ は単位による同型、
+$R_{j-1}U_j=C_j$ は同値、他の $R_\ell U_j$ は零とする。
+添字は巡回させる。さらに $1\le j<d$ で
+式\eqref{eq:leg-mixed}が $R_{j-1}$ による同型であるとする。
+このとき
+\[
+ \mathcal B_j\simeq
+ \mathcal B_{j-1}\mathop{\times}_{R_{j-1},\,\mathcal P_{j-1},\,\mathrm{ev}_0}
+              \operatorname{Fun}(\Delta^1,\mathcal P_{j-1}).
+\]
+特に一脚の随伴の同値は、$j>0$ の脚を $C_j$ によって順に同定すれば、
+全ての $U_\ell\dashv R_\ell$ の同値に延びる。
+\end{lemma}
+
+\begin{proof}
+$b\in\mathcal B_j$ に対し $p_jb$ と、余単位三角に $R_{j-1}$ を
+施して得る連結射
+\[
+           R_{j-1}p_jb\longrightarrow C_jR_j b[1]
+\]
+を取る。$\mathcal B_{j-1}$ からの対象は $R_{j-1}b\to0$、
+$U_j z$ は $0\to C_jz[1]$ に移る。各部分で完全忠実であり、
+後者から前者への射は零である。前者から後者への射の複体は
+引戻しの射複体のファイバー表示から
+$\mathcal P_{j-1}(R_{j-1}b,C_jz)$ である。
+ここへの比較は矢印のファイバーを取ると $R_{j-1}$ そのものであり、
+仮定から同型となる。両側がこの二部分で生成されることは、
+左辺では余単位三角、右辺では任意の矢印をこの二種類の矢印に
+分ける三角から従う。
+
+この表示で $R_{j-1}$ は矢印のファイバー、
+$R_j=C_j^{-1}\mathrm{ev}_1[-1]$ である。
+$\ell<j-1$ では $R_\ell U_j=0$ なので $R_\ell$ は $p_j$ を経由する。
+従って一脚から帰納的に全ての右随伴を得る。左随伴は随伴データごと
+一意に復元される。全て増強付きの関手の間の計算である。
+\end{proof}
+
+\begin{theorem}\label{thm:allstops-hms}
+式\eqref{eq:divisible}の下で、定理\ref{thm:all-chain}の充填側に
+$h^a=r^a$ の全 $a$ 脚を置いた圏を $\mathcal B_A^{(a)}$ とし、
+そのファイバーを $F_j$ とする。$F_0$ は $h=r$ のものとし、
+残りは $C_j$ が一つ前の脚に行く順序とする。
+第\ref{sec:normal}節の $L$ と $Y_1$ を使うと、
+留数による整数次数で、次の図式の横矢印を同値に取れる。
+\[
+\begin{array}{ccc}
+ \displaystyle\bigoplus_{j=0}^{a-1}\mathcal W(F_j)
+   &\xrightarrow{\ \sim\ }&D^L(E,0)\\
+ {\scriptstyle\mathrm{cup}}\downarrow&&\downarrow{\scriptstyle j_*}\\
+ \mathcal B_A^{(a)}&\xrightarrow{\ \sim\ }&
+ D^L(Y_1,\rho^a U^a+\rho^{b+1}UV^b+\rho^{c+1}VW^c).
+\end{array}
+\]
+上段の第 $j$ 成分はスカラー $\mu_a$ の剰余類 $j$ に移る。
+同値は cap、単位と積、cotwist および全周の戸田積を保つ。
+さらに任意の部分集合の stop を除去する図式は、
+対応する剰余類の零切断順像を殺す Verdier 商の図式に同値である。
+\end{theorem}
+
+\begin{proof}
+幾何側では定理\ref{thm:all-chain}の証明の一斉の swap を使う。
+次数は各ファイバーの留数と法方向の積で取り、
+第\ref{sec:graded-finite}節と同じく
+\cite[Theorem 1.3, Definition 2.16, Example 2.17, Definition 4.8]{Sylvan2019}
+を適用する。実際、交換の道は外周の隣接区間内にあり、
+stop の非交和は定理\ref{thm:handle-vanishing}の証明の通り
+Weinstein に取れる。次数の持上げは各脚でシフトを伴い得るが、
+cotwist は成分の間の同値を与える。
+従って第\ref{sec:rotation}節の球面比較によって補題の仮定が成立する。
+ここで Sylvan の cotwist は本稿の $C[-1]$ であり、
+標準比較は \cite[Theorem 5.1]{AnnoLog} の判定でも従う。
+両側の随伴が小圏に値を取るので、グラフ双加群は両側完全である。
+
+代数側では $j:E\to Y_1$ とし、$\mathcal P_j$ を剰余類 $j$ の部分とする。
+$\mu_a$ は $E$ 上自明で、$\chi$ はこれに制限して自明なので、
+$D^L(E,0)$ は各 $\mathcal P_j$ の直和である。
+法線束 $\mathcal O_E(-1)$ の基底の剰余類は $-1$ である。
+定理\ref{thm:normal-algebra}を $l=1$ に用いると、
+$U_j$ をこの成分上の順像、$L_j,R_j$ を左右の随伴として
+\[
+ C_j=(-)\otimes\mathcal O_E(-1)[-1],\qquad
+ R_{j-1}=C_j L_j
+\]
+を得る。実際 $L_j$ は零切断の導来引戻しの後に剰余類 $j$ を取る関手である。
+単位三角から $R_jU_j=1,\ R_{j-1}U_j=C_j$ で他は零となる。
+特に $U_j$ は完全忠実で、$L_jU_j\to1$ は同型である。
+$R_{j-1}$ を混合射に作用させると、この同型の下では
+$L_j\dashv U_j$ の随伴同型を $C_j$ で移したものになる。
+ゆえに補題を適用できる。
+
+一脚への縮約は、幾何側では第\ref{sec:rotation}節の stop 除去、
+代数側では命題\ref{prop:normal-quotient}の $\pi_*^{\mu_a}$ である。
+実際、いずれも $j>0$ の $U_j$ の像で割る商であり、
+第零成分の残る関手はそれぞれ $V_A,V_B$ である。
+従って定理\ref{thm:general-bridge}と補題\ref{lem:recover-legs}
+で所要の同値が従う。戸田積には定理\ref{thm:toda}を使う。
+
+任意の脚の集合について、これらの cup の厚閉包が双方で対応する。
+その除去は幾何側で \cite[Theorem 1.20, Example 1.23]{GPS2023} による。
+集合の包含を動かしたときの商は、各厚閉包を零圏へ送る押出しを
+図式圏で一度に取れば得られる。
+幾何的な除去は巻きを許す領域の包含から来るので、この図式への比較は
+商の普遍性によって整合的である。各頂点で同値なので、
+除去の順序を交換する比較も含めて同値となる。
+\end{proof}
+
+ここでの部分集合は $h^a$ の正則ファイバーの成分を指定する。
+座標因子の部分充填で動かす $q_x,q_y,q_z$ とは別の選択である。
+また、定理\ref{thm:graded-descent}の押出しで残る側の関手との
+整合性は、この定理には含まれない。

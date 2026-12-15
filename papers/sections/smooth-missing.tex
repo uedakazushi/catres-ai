@@ -1,0 +1,100 @@
+% !TeX root = ../catres-ai.tex
+\section{欠けた単項式と零切断像の滑らかさ}\label{sec:smooth-missing}
+
+ここでは幾何的な充填圏の滑らかさを、変形の係数に対する制約に変える。
+商が非零であることだけから、残った部分圏の滑らかさは判定できない。
+以下では法線座標の冪の消滅を、圏全体で一様に測る。
+
+\begin{lemma}\label{lem:uniform-nilpotence}
+$\mathcal T,\mathcal S$ を体上の小さい冪等完備安定圏、
+$P:\mathcal T\to\mathcal S$ を線形完全関手、
+$u:1_{\mathcal S}\to1_{\mathcal S}$ を自然変換とする。
+$\mathcal T$ が滑らかであり、ある厚生成族の各 $B$ に対し
+$u_{PB}$ が冪零ならば、全ての $M\in\mathcal T$ に共通の
+$e$ があり $u_{PM}^e=0$ となる。
+\end{lemma}
+\begin{proof}
+三角の両端で指数 $e_1,e_2$ で消えれば中項では $e_1+e_2$ で消える。
+実際、$e_2$ 乗が左の対象を経由するので自然性を使えばよい。
+従って対象ごとの冪零性は厚閉包に移る。
+対角双加群はコンパクトだから、有限個の外積
+$\mathcal T(-,B)\otimes\mathcal T(C,-)$ から有限回の和、シフト、
+錐と直和因子で得られる。第二変数を $M$ に固定して、
+右加群圏から $\operatorname{Ind}\mathcal S$ へ $P$ を余極限で延長する。
+このとき対角は $PM$ に、各外積は $PB\otimes\mathcal T(C,M)$ に移る。
+$u$ も余極限により延長され、後者では $u_{PB}$ と恒等のテンソルである。
+従って $\mathcal T(C,M)$ の有限性によらず、固定した有限の構成から
+一様な上界が得られる。$\mathcal S$ の米田埋込みは完全忠実である。
+\end{proof}
+
+$E=\partial\mathbb P^{N-1}$、$Y_l=\operatorname{Tot}_E\mathcal O(-l)$、
+$j:E\to Y_l$ は零切断とし、第\ref{sec:normal}節と同じ規約を用いる。
+座標頂点 $P$ を一つ取る。対応する標準アフィン開上で、
+頂点を原点とする座標を $x_1,\ldots,x_{N-1}$、
+法線座標を $\tau$ とする。
+\begin{theorem}\label{thm:smooth-missing}
+$w$ は零切断で消え、この開上で
+\[
+ w\in(x_1,\ldots,x_{N-1})^2
+ \subset \C[x_1,\ldots,x_{N-1},\tau]/(x_1\cdots x_{N-1})
+\]
+とする。このとき
+$\thick(j_* D^L(E,0))\subset D^L(Y_l,w)$ は滑らかでない。
+また強生成対象を持たない。
+
+特に $N\ge3$ で式\eqref{eq:arrows}の単項式を用い、
+全単項式の次数が $l$ で割り切れるとする。
+$M_i$ の次数を $l r_i$ とし、各項を法線次数 $r_i$ に置いた
+$w=\sum_i q_i\tau^{r_i} M_i$ に対して、一係数でも欠けると上の結論が成り立つ。
+同変構造はこの関数を半不変にする対角作用と自然な線形化を用いる。
+\end{theorem}
+
+\begin{proof}
+制限して指標を忘れ、さらに $S=\C[x_1,\ldots,x_{N-1},\tau]$ 上の
+$\widetilde w=\sum_i x_i h_i,\ h_i\in(x_1,\ldots,x_{N-1})$ なる持上げを取る。
+閉埋込みで順像を取り、次に $x_1=\cdots=x_{N-1}=0$ へ導来制限する。
+これで
+\[
+ D^L(Y_l,w)\longrightarrow D(\operatorname{Spec} S,\widetilde w)
+            \longrightarrow D(\operatorname{Spec}\C[\tau],0)
+\]
+を得る。最初の順像は第\ref{sec:descent}節の導来零点の間の順像であり、
+もとの空間からの導来引戻しを保つ。後の制限も有限 Tor 次元であり、
+同じ導来 Cartesian 正方形の議論が使える。
+右の二圏には指標を付けない。
+この合成関手と $\tau$ の乗法を補題\ref{lem:uniform-nilpotence}に用いる。
+零切断からの順像上では $\tau$ は零作用する。
+
+他方、任意の $d\ge1$ に対し、$P$ 上のファイバーの長さ $d$ の
+原点近傍の構造層
+\[
+ B_d=S/(x_1,\ldots,x_{N-1},\tau^d)
+\]
+を取る。$\eta$ の作用は零とする。これは元の導来零点上にも
+同変に定義され、$\tau$ の冪で濾過すると商は頂点の剰余体層の
+指標シフトの零切断順像である。従って問題の厚閉包に入る。
+
+順像後の $B_d$ は $S[\eta]$、$d\eta=\widetilde w$ 上の加群として
+\[
+ S\otimes\Lambda(e_1,\ldots,e_{N-1},e_\tau),\qquad
+ de_i=x_i,\quad de_\tau=\tau^d,\quad
+ \eta\cdot{}=\left(\sum_i h_i e_i\right)\wedge{}
+\]
+で表せる。実際、増大写像は $\eta$ の作用と可換であり、
+正則列の Koszul 分解である。これは $S$ 上平坦な有界複体なので、
+第二の関手はそのまま $x_i=0$ として計算できる。
+すると $h_i$ も零となり、$\eta$ が自明に作用する
+\[
+       (\C[\tau]/\tau^d)\otimes\Lambda(e_1,\ldots,e_{N-1})
+\]
+を得る。式\eqref{eq:graded-loc}に続く零関数の場合の計算により、
+通常の層の自己射は二周期化の後も直和成分に残る。
+従って $\tau^{d-1}$ は零作用しない。
+
+これで補題の一様上界に矛盾し、同じく一対象から有界回の錐で
+生成できないことも分かる。最後に $q_i=0$ なら、頂点 $P_i$ の近くで
+残った全項がそれぞれ他の一座標の二乗で割れるので仮定が成立する。
+\end{proof}
+
+この議論が排除するのは、零切断の像だけで生成した圏の滑らかさである。
+特殊ファイバーで新しく生じる対象まで加えた全圏への主張ではない。
