@@ -1,0 +1,590 @@
+% !TeX root = ../catres-ai.tex
+\section{単位三角による全圏の例外直和因子の判定}\label{sec:factors}
+
+前節の行列環がなぜ現れ、どこまで全圏の構造を決めるのかを調べる。
+整数次数を用い、第\ref{sec:extension}節の球面随伴を
+$L\dashv V\dashv R$、$V:\mathcal D\to\mathcal B$ と書く。
+\[
+ X=C[-1],\qquad X\xrightarrow{s}1\longrightarrow A=RV
+ \xrightarrow{p} C,\qquad VR\longrightarrow1\longrightarrow T .
+\]
+$d>0$ とし、$\mathcal D$ の右固有対象 $K$、すなわち
+$\mathcal D(Y,K)$ が全ての $Y$ について体上完全となる対象に対して
+\begin{equation}\label{eq:proper-duality}
+ \mathcal D(K,Y)^\vee\simeq\mathcal D(Y,K[d])
+\end{equation}
+を自然に仮定し、左辺の双対の中も完全とする。
+弱 smooth $d$-Calabi--Yau 圏では式\eqref{eq:surface-dual}の証明が使える。
+体は $\C$ とする。以下の $d$-球面対象とは右固有で
+自己射のコホモロジーが次数 $0,d$ に各一次元、他では零となるものをいう。
+
+球面対象とその twist の可逆性については
+\cite[Definition 2.9, Proposition 2.10]{STBraid} を参照されたい。
+半直交分解を与えた上での球面関手の制限と twist の因子化には
+\cite[Theorem 4.14]{HLSTwists}、
+逆に二つの球面双加群から接着上の球面関手を作る構成には
+\cite[Theorem 3.0.1]{BarbacoviTwists} がある。
+従って因子化の公式自体はここでの主眼ではない。
+以下では積も分解も指定しない段階で、単位のファイバーからの射を
+二対象に評価して、全圏の直積因子を検出する。
+
+\begin{theorem}\label{thm:point-factors}
+次の二集合の間に $P\mapsto RP$ が全単射を与える。
+どちらも同型とシフトを除く。
+\begin{enumerate}
+\item $\mathcal B$ の例外対象 $P$ で
+$\mathcal B=\thick(P)\oplus\mathcal B'$ と両側直交する直積を与え、$RP\ne0$ となるもの。
+\item $\mathcal D$ の $d$-球面対象 $K$ で
+\begin{equation}\label{eq:point-criterion}
+ CK\simeq K[d],\qquad s_K=0,\qquad s_{\operatorname{fib}(e)}\ne0,
+ \quad 0\ne e\in H^d\mathcal D(K,K)
+\end{equation}
+を満たすもの。最後のファイバーは $e:K\to K[d]$ に対して取る。
+\end{enumerate}
+対応する代表は次のように取れる。
+\[
+ RP\simeq K,\qquad VK\simeq P\oplus P[d],\qquad TP\simeq P[d+1].
+\]
+異なる因子に対応する $K$ は両側直交する。従ってこの部分の検出には
+積も商からの接着関手も必要ない。$RP=0$ の因子は対象外である。
+\end{theorem}
+
+\begin{proof}
+まず $P$ を与え、$K=RP$ とする。任意の対象と $P$ との間の射は
+両方向とも完全なので、$K$ は右固有である。
+$TP$ は例外対象だから、$P$ のシフトか直交補の対象である。
+$P\to TP$ が非零なら同型となり、$VK=0$ を得る。しかし $K$ は
+$RVK$ の直和因子なのでこれは起こらない。よって
+$VK\simeq P\oplus TP[-1]$ である。
+$\mathcal D(K,K)\simeq\mathcal B(VK,P)$ には式\eqref{eq:proper-duality}により
+次数 $d$ の非零元が必要で、従って $TP\simeq P[d+1]$ となる。
+これで球面性も分かった。単位 $K\to AK$ は余単位の像で分裂するから
+$s_K=0$ であり、$CK\simeq K[d]$ である。
+実際 $RT\simeq CR[1]$ は $RVR\to R$ の切断から従う。
+
+$E=\operatorname{fib}(e)$ と置く。もし $s_E=0$ なら $E$ は
+$RVE$ の直和因子になる。$VE\in\thick(P)$ より、$RVE$ は
+$K$ のシフトの有限直和である。右固有対象は零次の射が有限次元で
+冪等完備なので Krull--Schmidt 性がある。
+一方、三角
+\begin{equation}\label{eq:point-ext}
+ K[d-1]\xrightarrow{i} E\xrightarrow{q}K\xrightarrow{e}K[d]
+\end{equation}
+から $H^*\mathcal D(K,E)$ は全次元二である。
+実際 $e$ による合成の階数は一である。
+従って $E\simeq K[j]$ となる。$i,q$ はともに非零である
+（零なら $e$ が片側逆を持つ）。よって
+$j\in\{d-1,2d-1\}\cap\{0,-d\}$ であり、
+$d=1,j=0$ だけが残るが、このとき $i$ が同型になり矛盾する。
+
+逆に条件\eqref{eq:point-criterion}を仮定する。$W=VK$ とし、
+$u=V(e)$ と書く。随伴と $p$ から次の完全列がある。
+\[
+ 0\to H^r\mathcal D(K,K)\xrightarrow{V}H^r\mathcal B(W,W)
+ \xrightarrow{\partial}H^r\mathcal D(K,CK)\to0.
+\]
+次数 $-d$ で $\partial v:K\to CK[-d]$ が同型となる $v$ を取る。
+$u^2=v^2=0$ であり、$\partial(uv),\partial(vu)$ はともに非零である。
+実際、シフトの符号を除き、同型 $\partial v$ に $Ce$ を後合成、
+または $e$ を前合成したものである。従って
+\[
+ uv=\alpha vu+\lambda 1,\qquad \alpha\ne0 .
+\]
+
+$\lambda=0$ と仮定する。式\eqref{eq:point-ext}を $V$ で移した三角から
+その $[-d]$ シフトへの射を取る。右の $W$ には $v$ を、左の
+$W[d-1]$ には $v[d-1]$ の適当な非零倍を置けば、
+最後の射に関する可換性が成り立つ。実際、二つの積は非零で比例し、
+シフトの符号もこの倍数に含められる。
+回転と三角の射の公理で中央に $v_E:VE\to VE[-d]$ を取る。
+随伴と射影で戻すと $\partial v_E:E\to CE[-d]$ が得られる。
+$i,q$ に関する二つの正方形は可換で、両端の縦射は同型である。
+任意の対象からの射の長完全列で見ると、左端からの像と右端への像は
+それぞれ $e$ による合成の余核と核である。
+$Ce$ と $e$ は $\partial v$ による同定の下で非零の比例関係にあるから、
+両端の同型がこれらの余核と核にも同型を誘導する。
+従って中央も同型になる。
+これは $s_E[1-d]\circ\partial v_E=0$ に矛盾する。
+
+ゆえに $\lambda\ne0$ である。左と右から $u$ を掛けると
+$uvu=\lambda u$ と $\alpha=-1$ を得る。
+$v$ を取り直して $uv+vu=1$ とすれば、二つの相補的な冪等射と
+$u,v$ は完全列の全四次元を尽くす行列単位になる。
+従って $W\simeq P\oplus P[d]$ で $P$ は例外対象である。
+$RW\simeq K\oplus K[d]$ だから Krull--Schmidt 性と
+$K$ の非周期性により $RP\simeq K$ となる。
+
+全圏における直交性が重要である。任意の $b\in\mathcal B$ について
+\[
+ \mathcal B(W,b)^\vee\simeq\mathcal D(K,Rb)^\vee
+ \simeq\mathcal D(Rb,CK)\simeq\mathcal B(b,W).
+\]
+最後は球面比較であり、全ての複体は完全である。
+従って $P$ の左右の直交補が等しい。評価
+$\mathcal B(P,b)\otimes P\to b$ の余錐は両側直交補に入り、
+三角は分裂する。これが求める直積である。
+$W$ の分解から $P$ は一意で、異なる直積因子の間の直交性は
+$\mathcal D(K,RP')\simeq\mathcal B(W,P')$ で境界にも移る。
+\end{proof}
+
+\subsection{因子を除く操作とその逆}
+
+有限個の両側直交する $d$-球面対象 $K_i$ を取り、
+$\mathcal P=\Perf(\C)^{\oplus l}$、$F:\mathcal P\to\mathcal D$ を
+各単位を $K_i$ に送る関手とする。
+\[
+ H(Y)=(\mathcal D(K_i,Y))_i,\qquad W=H[d],\qquad
+ S=\operatorname{cofib}(FH\to1).
+\]
+式\eqref{eq:proper-duality}から
+$F[-d]\dashv W\dashv F\dashv H$ である。
+
+\begin{theorem}\label{thm:factor-cancel}
+条件\eqref{eq:point-criterion}を全 $K_i$ で満たす球面関手 $V$ と、
+$V'K_i=0$ を満たす球面関手 $V'$ は、終域の同値を除いて
+次の操作で互いに復元できる。
+\[
+ \mathcal B=\mathcal P\oplus\mathcal B',\qquad V=(W,V'),
+ \qquad R=(F,R'),\qquad
+ X=S^{-1}X'\simeq X'S^{-1},\quad T=[d+1]\oplus T'.
+\]
+ここで $X'$ は $V'$ の単位のファイバーである。
+$\ker R=0\oplus\ker R'$ であり、
+$\ker V=\ker V'\cap\ker H$ である。
+第\ref{sec:extension}節の $\mathcal Q,\mathcal H,J$ は変化しない。
+\end{theorem}
+
+\begin{proof}
+まず $W$ 自体が球面的で、単位のファイバー
+$X_0=\operatorname{fib}(1\to FW)$ が $S$ の逆であることを確認する。
+$HF\simeq1\oplus1[-d]$ で第一成分への包含は単位であり、
+$WF\simeq1[d]\oplus1$ から第二成分への射影は規格化すれば余単位である。
+$WFH\to W$ は第一成分で同型なので
+\[
+ WS\longrightarrow WFH[1]\longrightarrow H[1]
+\]
+は同型になる。これに $F$ を施した同型 $FWS\to FH[1]$ と
+単位 $S\to FWS$ の合成は、随伴によって $S\to FH[1]$ である。
+ファイバーを比較して $X_0S\simeq1$ を得る。
+逆順も記す。$H\to HFW$ は第二成分で同型であり、
+従って $W[-1]\to HFW[-1]\to HX_0$ は同型である。
+ここで最初の射は $1\to HF$ による第一成分への包含である。
+この同型に $F$ を施し、余単位 $FHX_0\to X_0$ と合成すると
+$FW[-1]\to X_0$ を得るので、余錐を比較して $SX_0\simeq1$ となる。
+$W$ の twist は $[d+1]$ である。標準比較
+$F\to FW F[-d]\to X_0[1]F[-d]$ は同型である。
+実際、中央の $F\oplus F[-d]$ で最初の射は第一成分に入り、
+余錐を取る単位 $F[-d]\to FWF[-d]$ は第二成分で同型である。
+
+$V$ が与えられると、定理\ref{thm:point-factors}で $\mathcal P$ を取り出す。
+その成分の右随伴は $F$ なので、成分は $W$ であり $V'F=0$ となる。
+逆に $V'$ から始めるときもこの消滅を仮定する。
+随伴から $WR'=0$ であり、$V'F=0$ と合わせて
+$A_0=FW,\ A'=R'V'$ には $A_0A'=A'A_0=0$ が成り立つ。
+二つの単位からなる正方形
+\[
+ \begin{matrix}
+ 1&\longrightarrow&A_0\\
+ \downarrow&&\downarrow\\
+ A'&\longrightarrow&0
+ \end{matrix}
+\]
+の右下を $A_0A'$ と見れば単位の自然性から全ファイバーは
+$X_0 X'$ である。$A'A_0$ と見ると順序が逆になる。従って
+ $X=X_0X'=X'X_0$ を得る。
+余単位は直積で対角的だから $T$ も表示の通りである。
+ゆえに $X,T$ の可逆性と $X',T'$ の可逆性は同値である。
+
+左随伴を $F[-d],L'$ に分けると $A'F[-d]=0$ であり、
+$A_0L'=0$ も $\mathcal D(L'b',K_i)=0$ と双対性から従う。
+従って $C$ から各成分の単位の余錐への射影は、
+対応する左随伴上では同型である。標準比較はこの射影で各成分の
+標準比較になるから、球面性が両方向に従う。
+また $HF$ の式により $F$ は保守的なので、両方の核の公式も従う。
+逆構成で得た $P_i$ の右随伴像は $K_i$ なので同定に曖昧さはない。
+
+最後に生成部分は $\mathcal A=\mathcal P\oplus\mathcal A'$ となる。
+実際 $VK_i$ が第一成分を生成する。
+右加群も直積に分かれ、$\mathcal D$ への制限が表現可能なら
+各成分の制限も冪等完備性により表現可能である。
+$\mathcal P$ 上の右加群の値を $M_i$ とすると、その制限の
+$K_i$ での値は $M_i\oplus M_i[-d]$ である。
+$K_i$ からの射は完全だから各 $M_i$ は完全となる。
+逆に完全なら $F$ で表現される。従って
+$\mathcal E=\mathcal P\oplus\mathcal E'$ であり、
+両商と制限米田から得る $J$ は残りの成分だけで計算される。
+\end{proof}
+
+\subsection{一脚の充填の最大の固有直和因子}
+
+第\ref{sec:unrestricted}節の整数次数付き充填を $\mathcal B$ と書く。
+固有な直和因子とは、両側直交する直積分解の一成分であって、
+その内部の全ての射複体が体上完全であるものをいう。
+右固有対象のなす部分圏全体とは区別する。
+
+\begin{theorem}\label{thm:max-proper}
+式\eqref{eq:divisible}の下で、$m=1$ なら全圏に直積分解
+\[
+ \mathcal B=\bigoplus_{i=1}^c\thick(\Delta_i)\oplus\mathcal B',
+ \qquad R\Delta_i=K_i,\qquad
+ VY=\bigoplus_i\mathcal D(K_i,Y)[1]\otimes\Delta_i\ \oplus V'Y
+\]
+がある。$V'$ は球面的で $V'K_i=0$ であり、
+定理\ref{thm:factor-cancel}の全ての結論が成り立つ。
+$m>1$ のときは $\mathcal B'=\mathcal B$ とする。
+
+さらに単位三角の第一射に無限遠からの成分がなければ、
+$\mathcal B'$ は非零な固有直和因子を持たない。
+従って最大の固有直和因子は
+\[
+ \begin{cases}
+ \Perf(\C)^{\oplus c}& b=a-1,\\
+ 0& b>a-1 .
+ \end{cases}
+\]
+後半の仮定は次の三組以外では自動的に満たされる。
+\[
+ (a,b,c)=(2,9,3),\ (3,8,2),\ (3,2,5).
+\]
+この最大性は cup の指定を忘れた圏についての主張である。
+\end{theorem}
+
+\begin{proof}
+曲面に式\eqref{eq:proper-duality}を $d=1$ で適用できる
+\cite[Conventions, Theorem 20]{GanatraProper}。
+$m=1$ なら定理\ref{thm:cup-matrix}の証明で
+$K_i$ とその非自明な自己拡大について条件\eqref{eq:point-criterion}を確かめた。
+コンパクトな円は右固有である。よって定理\ref{thm:actual-disk}と
+定理\ref{thm:point-factors}、\ref{thm:factor-cancel}から前半を得る。
+後半の三組は定理\ref{thm:divisible}の最後の三行で $j=1$ として得られる。
+
+以下、第一射の端の成分は零とする。$\mathcal B'$ の固有直和因子
+$\mathcal U$ への射影を、$\mathcal B$ 上で $\pi$ と書く。
+$Z\in\mathcal U$ に対し
+$\mathcal D(Y,RZ)=\mathcal U(\pi VY,Z)$ なので $RZ$ は右固有である。
+まず第\ref{sec:arcs}節の全ての生成弧 $D$ で $\pi VD=0$ を示す。
+弧の分割と生成は端の個数に依存しない。弧の次数は常に取れる。
+
+\smallskip
+\noindent\emph{各三境界球面内にとどまる弧。}
+$D$ を $e_v,e_w$ の任意の持上げとする。$XD$ は別の持上げなので
+内部では交わらない。$s_D$ の候補は端の正の弦である。
+異なる脚を結ぶ弦は奇次数である。実際、留数形式の二乗による次数の偶奇は
+向き付き交叉の符号で決まる。$g_0$ は $F_u$ で向きを変えず、
+連結性により全域で向きを運ぶ。径方向の脚の正の剪断から
+同じ向きの径方向への局所指数は偶数であり、反対の脚は向きが逆である。
+同じ脚を結ぶ弦は、底の正の整数周 $r$ に対し順に
+\[
+ (-a-2r,r),\qquad (r,-a-2r)
+\]
+の重みを持つ。両端での同じ基点への角度の持上げを使った。
+これらは $s$ の重み $0,(-b,0),(-1,-c)$ のどれでもない。
+従って $s_D=0$ である。
+$AD=D\oplus XD[1]$ は開いた exact Lagrangian の和なので、
+\cite[Main Theorem (2')]{GanatraProper} により右固有な直和因子を持たない。
+正確には、直和の各項との間で右固有な対象の恒等射が分解すれば、
+その対象を零次で Krull--Schmidt 分解し、各直既約因子の局所自己射環で
+和が単元なら一項が単元になることを用いる。
+ゆえに $R\pi VD=0$ である。$VD\to\pi VD$ が零となり $\pi VD=0$ を得る。
+
+\smallskip
+\noindent\emph{二種類の端を結ぶ弧。}
+$D$ を $y_{uv},y_{uw},e_{vw}$ の任意の持上げとする。
+この順に
+\begin{equation}\label{eq:arc-end-bound}
+ \dim H^0\mathcal B(VD,VD)
+ \ \le\ 1+\dim HW^1(D,XD)
+ \ \le\
+ 1+\begin{cases}
+ \mathbf{1}_{m=1}&(uv),\\
+ 0&(uw),\\
+ \mathbf{1}_{n=1}&(vw).
+ \end{cases}
+\end{equation}
+実際、随伴を使い $\mathcal D(D,AD)$ を単位三角で調べる。
+$HW^0(D,D)$ は高々一次元である。内部は小さい正の押出しによる
+極小一個で、端で同じ脚を正に余分に一周以上巻くと次数は正になる。
+これは補題\ref{lem:phase-graph}で $j=0$ の $-2E>0$ に当たる。
+実際、角度が底の同じ点に戻るので、弧の次数の持上げ自体の差はなく、
+位相の周回と径方向の正の剪断の局所指数零だけになる。
+
+$D\to XD$ では端の弦は同じ脚の間だけで全て偶次数である。
+$F_u$ 内で平行な部分は、$D$ が $XD$ よりわずかに正の側から
+$u_\infty$ の境界に出るように取り、内部交点を作らない。
+実際 $u_\infty$ から円環に向かって $XD$ を $D$ の左にずらし、
+円環の負の角度のずれにつなげられる。
+$F_v,F_w$ の内部では別のシートにある。円環の内部では
+$uv,uw$ はそれぞれ $0<j<a$ が $b,bc$ の倍数のときにだけ交わる。
+$vw$ では $ac-(c+1)j$ が $bc$ の倍数のときである。
+$0<j<a$ では後者の式は $-bc$ より大きく $bc$ より小さい
+（上端の最大値は $(a-1)c-1$）。零になるのは $n=1,j=c$ の場合だけである。
+各該当箇所で単調な剪断を使うと一交点である。
+この上界は端の巻きを増やす全ての段階で成り立つ。
+
+また $VD$ 自身は右固有でない。$v_\infty$ または $w_\infty$ 側の
+端を一つ選ぶ。$\mathcal D(D,D)$ でその端の正の各周回は
+無限個の独立な類を与える。実際、重みは $(-2r,r)$ または $(r,-2r)$ である。
+各々の非消滅は第\ref{sec:arcs}節の周辺曲線から $D$ への一交点に対する
+三角形で確認できる。補題\ref{lem:arc-character}で同じ弧の二つのコピーを
+使うと、他端の弦は重みが異なり、当該重みでは一交点だけで微分が消える。
+三辺は当該 collar 内に取れ、他端の交点はこの三辺を変えない。
+コンパクトな周辺曲線からの射の継続は同型なので、積による検出は
+直接極限でも残る。
+二周期に移しても弧の射は整数次数の直和である。
+
+単位三角により、これらの類のうち有限個を除いて
+$\mathcal D(D,AD)$ に単射で移ることを示す。
+$D\to XD$ の弦で同じ端にあるものの重みは
+$(a-2r,r)$ または $(r,a-2r)$ である。
+実際、終域が $XD$ なので移送によるずれの符号だけが逆になる。
+$s_D$ との合成が選んだ周回の重みになるには、$s$ の重みがそれぞれ
+$k_v+2k_w=-a$ または $2k_v+k_w=-a$ を満たす必要がある。
+$t$ はこれを満たさず、$m=1$ の $y_i$ も $n=1$ の $z$ も満たさない。
+他端の弦の重みは選んだ周回とは平行でない直線上にあり、
+$s$ の有限個の重みを加えても一致するのは有限個である。
+内部の交点も有限個しかない。よって単位の像は全次元が無限である。
+
+式\eqref{eq:arc-end-bound}の上界が一なら、非零な固有成分を切り出す
+冪等射は存在しない。$uv$ で $m=1$ の場合には、
+$D$ はちょうど一つの $K_i$ と一度交わるので、前半の分解で
+$VD$ に $\Delta_i$ の一つのシフトが現れる。その補因子は非固有であり、
+上界が二なのでこれ以上直和に分かれない。これで $vw$ の $n=1$ の
+場合を除いて $\pi VD=0$ を得た。
+
+\smallskip
+\noindent\emph{$vw$ で $n=1$ の場合。}
+$D=e_{vw}$ の持上げとする。ここで
+\[
+ AD\in\mathcal I_0=\thick(\text{$e_v,e_w$ の全ての持上げ})
+\]
+を示す。$c+1=a$ なので $vw$ の円環は上で一本となる。
+$e_v,e_w$ で切った後のこの円環を帯に開き、$v$ 側から $w$ 側への
+径方向座標と $\theta=-\arg\tilde w/(2\pi)$ を使う。
+角度の周期は $bc$ で、各境界には底の一周ごとに一つずつ
+無限遠に出る区間がある。両境界の正の方向は $v$ 側で $\theta$ の負、
+$w$ 側で正である。$D$ を区間 $(0,0)$ を結ぶ弧とすれば、
+$XD$ は $(-c,1)$ を結ぶ弧である。
+実際、逆移送の剪断は $a$、$v$ 側のずれ $ac$ は
+$\theta=-c$ でのシートのずれ $c(c+1)$ に等しい。
+
+$D$ の両端をこの順序の正の方向へ、一度に一区間ずつ進める。
+各段で元の弧から隣の境界の $e_v$ または $e_w$ の持上げへ
+短い正の弦を取り、第\ref{sec:arcs}節と同じ手術三角を使う。
+その錐は新しい弧であり、新しい弧から元の弧への接続射の錐は
+$\mathcal I_0$ に入る。従ってシフトを許してこれらを合成すれば、
+錐が $\mathcal I_0$ に入る斉次な射 $XD\to D$ が得られる。
+$vw$ の芯 $K$ からの二周期の射で試すと、各段の接続射は同型を誘導する。
+実際、芯は境界の各弧と交わらず、帯を横切る各弧と一度だけ交わる。
+ここでは第\ref{sec:unrestricted}節の exact な芯を使った。
+
+この合成は $s_D$ の非零倍である。まず $s_K$ は
+定理\ref{thm:linear-branches}で可逆なので、$s_D$ もこの試験で同型を誘導する。
+$XD\to D$ の唯一の内部交点の重みは $(-1,-c)$ で、
+両端の追加の弦は $(-a-2r,r),(r,-a-2r)$、$r>0$ である。
+端の弦の次数は補題\ref{lem:phase-graph}の $-2E$ に等しい。
+実際、底の同じ点に戻るので径方向の位相の比較は先の自己射と同じである。
+まず第一射には端の寄与を許さないので、内部交点が次数零を与える。
+さらに端の弦自体も、$j=1$ の端の行が存在しなければ次数は全て正である。
+
+合成の項を特定するには平坦束 $(\alpha,\alpha)$ を使う。
+$K$ では $v,w$ の巻数の和が零なので、この平坦束は自明である。
+$\mathcal D(K,XD)$ と $\mathcal D(K,D)$ は二周期で各一次元であり、
+その間に非零に作用できるのは $s_D$ と同じ重みの和 $-a$ の部分だけである。
+内部交点だけがこれを持ち、端は $-a-r$ である。
+各接続射はこの作用に対し斉次に取れる。
+実際、弧の上で平坦束を自明化すると、手術の短い弦は固有射であり、
+始域と終域の自明化をスカラー調整して可換な正方形を作れる。
+三角の同型を補うと、新しい弧の零次自己射は先の自己射の計算で
+高々一次元だから、その同型も指定した自明化のスカラー倍になる。
+従って接続射も固有射である。$\alpha=2$ だけを使っても重みの和が決まる。
+よって合成は内部交点の一次元成分に限られ、次数も零である。
+これで $AD\in\mathcal I_0$ が示された。
+
+既に $\pi V$ は $\mathcal I_0$ 上で零なので
+$R\pi VD$ は $\mathcal I_0$ の右直交に入る。
+一方これは $AD$ の直和因子であり、従って零である。
+前と同様 $\pi VD=0$ となる。
+
+\smallskip
+\noindent\emph{最後の stop の除去。}
+生成により $\pi V=0$ が分かったので、$\mathcal U$ は
+$\mathcal B/\thick(V\mathcal D)$ の直積因子として残る。
+第\ref{sec:rotation}節と同じ stop 除去で、これは stop のない
+充填の wrapped 圏である。第\ref{sec:double}節の切出しの原始形式は
+厳密多重劣調和関数から来るので、この完成は Weinstein に変形できる。
+実際、角丸めで外向きの勾配を保ち、内部で関数を小さく Morse 摂動すればよい。
+境界近くでは関数を正の流れに沿って増加させ、境界を正則準位にできる。
+例えば元の関数より大きな定数を境界値とする増加関数を流れの時間で作り、
+外側へ向けて増加する cutoff で補間すればよい。
+よって \cite[Main Theorem (1')]{GanatraProper} から $\mathcal U=0$ である。
+最後に $\Delta_i$ は直既約で、任意の直積分解のどちらかに入る。
+従って任意の固有直和因子からその中の $\Delta_i$ を全て除いた成分は
+$\mathcal B'$ の固有直和因子となり、最大性が従う。
+\end{proof}
+
+\subsection{残った cup の厚閉包の直積分解}
+
+\begin{theorem}\label{thm:visible-components}
+定理\ref{thm:max-proper}の後半と同じ仮定とし、
+$m>1$ なら $V'=V$ とする。
+$\mathcal A'=\thick(V'\mathcal D)$ は $n>1$ なら直積に関して直既約、
+$n=1$ ならちょうど二つの非零な直既約因子に分かれる。
+全ての因子は非固有である。
+従って $\thick(V\mathcal D)$ の直既約因子の個数は
+\[
+ 1+c\,\mathbf{1}_{m=1}+\mathbf{1}_{n=1}
+\]
+である。ここでの個数は直交直積に関するもので、半直交分解の長さではない。
+\end{theorem}
+
+\begin{proof}
+$i=v,w$ ごとに $e_i$ の全ての持上げを $\mathfrak E_i$、
+$y_{ui}$ の全ての持上げを $\mathfrak Y_i$ とし、
+$\mathcal A_i$ をこの二組の $V'$ による像で厚生成する。
+$Y\in\mathfrak Y_i$ では $V'Y$ は直既約でその自己射は全次元が無限である。
+実際、式\eqref{eq:arc-end-bound}とその後の計算を使えばよい。
+$E\in\mathfrak E_i$ では、$K_j$ との交点がないので
+$V'E=VE$ であり、$RVE=E\oplus XE[1]$ である。
+
+端を共有する $Y\in\mathfrak Y_i,E\in\mathfrak E_i$ には
+$\mathcal D(Y,E)\ne0$ が成り立つ。異なる二端を持つ場合には
+補題\ref{lem:arc-character}が適用できる。
+同じ端に戻る場合も、第\ref{sec:unrestricted}節の $y$ の $l$ 乗根を
+加えた被覆で $l=2c+1,c+2$ をそれぞれ使う。このとき $E$ の両端は
+$l$ を法として $c$ または $1$ だけ違い、別の端になる。
+$Y$ の一つの持上げを固定し、共通の端を持つ $E$ の持上げを取る。
+上で非零な射は下でも非零である。実際、弧は単連結なので、
+巻きの各段で下の射は終域の各持上げへの射の直和であり、
+帯と継続も一意に持ち上がる。
+
+$E$ の零次自己射はスカラーだけである。先の極小一個の計算と
+異なる脚の間の奇偶性を用いれば上界が一、上の射の存在で下界も一となる。
+$\mathcal A_i$ の任意の二因子への直積分解で $VE=U_1\oplus U_2$ と書く。
+$RU_1\oplus RU_2=E\oplus XE[1]$ の左辺のどちらかに $E$ が直和因子として入る。
+実際、二つの射影を $E$ の包含と射影で挟むと和が単位になる。
+従って $E$ と端を共有する全ての $V'Y$ は同じ因子に属する。
+ここでは $\mathcal B(V'Y,U_j)=\mathcal D(Y,RU_j)$ と直既約性を用いた。
+$E$ の端のラベルの差は $\Z/n_v$ で $\pm c$ または
+$\Z/n_w$ で $\pm1$ であり生成元である。
+この弧の全ての被覆変換を使えば、全ての $V'Y$ が同じ因子に入る。
+
+もう一方の因子に入る射影を $U$ とする。
+$RU$ は $E\oplus XE[1]$ の直和因子なので、非零なら
+$E,XE[1]$ のいずれかを直和因子に持つ。
+例えば、対応する冪等射を二行二列で書き、
+二つの対角成分がともに零なら二乗が対角行列になるので冪等射は零である。
+非零の対角成分は可逆である。
+$XE$ もシフトを除き同じ組の弧だから、ある $V'Y$ との直交性に反する。
+従って $RU=0$、さらに $U=0$ である。これで $\mathcal A_i$ は直既約である。
+この議論は $\mathcal A'$ の直積分解の中でもそのまま使える。
+
+$n>1$ のとき、$D$ を $e_{vw}$ の持上げとすれば
+$V'D=VD$ も式\eqref{eq:arc-end-bound}で直既約である。
+両側の $E$ で $D$ と端を共有するものに対し
+$\mathcal B(VD,VE)\ne0$ が上と同じ弦の計算で分かる。
+従って全てが同じ因子に入り、生成により結論を得る。
+
+$n=1$ なら前定理の $AD\in\mathcal I_0$ と
+$VD\to VAD\to VD$ が恒等射になることから、
+$VD$ は $\mathcal A_v,\mathcal A_w$ で厚生成される。
+さらに $Y\in\mathfrak Y_w$ について
+$AY\in\thick(\mathfrak E_w)$ である。
+実際、$uw$ は $a<bc$ なので内部交点はなく、
+$u_\infty$ の短い弦以外は重み $(r,r)$ または $(r,-a-2r)$、$r>0$
+となって $s$ に寄与しない。$uw$ の芯からの一交点の射で試せば
+第\ref{sec:unrestricted}節の規格化から $s_Y$ は非零である。
+従って第\ref{sec:arcs}節と同じく短い弦で手術し、外縁に沿う
+$a$ 本の弧で錐を生成できる。ここで各段階の近接する区間は帯の上で選ぶので、
+外側の端が互いに異なる必要はない。
+よって $VY$ も $V\mathfrak E_w$ で厚生成される。
+
+最後に $E\in\mathfrak E_w$ と $Z\in\mathfrak E_v\cup\mathfrak Y_v$ では
+$E,XE$ のいずれも $Z,XZ$ と端を共有せず、内部でも交わらない。
+従って $\mathcal D(Z,AE)=0$ かつ $\mathcal D(AE,CZ)=0$ である。
+随伴と球面比較により $\mathcal A_v,\mathcal A_w$ が両側直交する。
+これで主張が従う。
+\end{proof}
+
+\begin{corollary}\label{cor:only-one-end}
+定理\ref{thm:max-proper}と定理\ref{thm:visible-components}の結論は
+$(2,9,3),(3,2,5)$ では第一射の端の成分を仮定せずに成立する。
+従って式\eqref{eq:divisible}の下で未判定なのは
+$(3,8,2)$ で第一射の $e_v$ が非零の場合だけである。
+\end{corollary}
+\begin{proof}
+端の成分のある側を $i$、他方を $j$ とする。二例とも $n=2$ である。
+最初の例では $i=v$、追加の重みは $(-8,3)$、
+次では $i=w$、追加の重みは $(1,-5)$ である。
+両例で $j$ 側の線形条件は満たされない。
+実際、最初は $2k_v+k_w=-13\ne-2$、次では
+$k_v+2k_w=-9\ne-3$ である。
+従って $\mathfrak E_j$ での $s$ は零のままである。
+また $\mathfrak Y_j$ と $e_{vw}$ の持上げで、自己射の上界も
+$j_\infty$ での非固有性も前の証明通りである。
+従ってこれらの残余の cup は一つの非固有な直既約因子に入る。
+ここで $\mathfrak E_j$ の像も含めている。
+
+この弧の組を使って生成系を変更する。
+$e_v,e_w$ で切り離した $vw$ の円環の各持上げを帯に開くと、
+径方向の $e_{vw}$ の持上げは区間 $(k,k)$ と $(k+1,k+1)$ を
+結ぶものが隣接する。ここで第一座標は $i$ 側とする。
+一本目の $j$ 側だけを $\mathfrak E_j$ の一つとの手術で
+隣の区間に移す。こうして得た $(k,k+1)$ と二本目を共通の
+$j$ 側の区間で短い弦によりつなぐと、平行な部分を消して
+$i$ 側の隣接する区間を結ぶ $\mathfrak E_i$ の弧を得る。
+各段階で弧の内部は交わらず、各区間の順に応じて短い正の弦の向きを選ぶ。
+隣の区間に逆向きへ移る場合も、手術三角を回転して使える。
+これで $\mathfrak E_i$ は既に生成された。
+
+$\mathfrak Y_i$ の各弧を $i_\infty$ で隣り合う $e_{vw}$ の持上げと
+短い弦でつなぐ。底での二本の終端は $P_i$ の異なる節点へ延び、
+手術する二本だけに注目すればその間の境界区間に他の端はない。ほかの生成弧の端は stop ではない。
+得られる弧 $D'$ は $u_\infty$ から $ui,vw$ を順に横切り
+$j_\infty$ に至る。元の弧は $D'$ と $e_{vw}$ の持上げで生成される。
+$D'$ には式\eqref{eq:arc-end-bound}の上界一が使える。
+実際、$P_i$ 内は二つの節点を結ぶ一本の埋込み弧であり、
+$P_i,P_j$ 内では $XD'$ は別の持上げになる。
+$ui$ の剪断で交点はない。最初の例では $a<b$、次では $a<bc$ である。
+$vw$ でも $n>1$ なので交点はない。
+$F_u$ では先と同じ平行な押出しができ、両端の弦は偶である。
+さらに $j_\infty$ の周回で非固有性が分かる。
+$D'$ はどの $K_l$ とも交わらず、$j$ 側で端を共有する
+$\mathfrak E_j$ の弧とは内部で交わらない。従って $V'D'$ も非零で直既約、
+既に得た因子に入る。よって $\mathcal A'$ は非固有で直既約である。
+
+特に $\mathcal B'$ の固有直和因子への射影は $V'$ 上で零である。
+実際、その射影が $\mathcal A'$ に誘導する分解は、厚閉包が直和因子で
+閉じているので直積分解である。
+最後の stop の除去により最大性も従う。
+\end{proof}
+
+\subsection{全圏での直積分解への持上げ}
+
+\begin{proposition}\label{prop:split-j}
+第\ref{sec:extension}節の記号を用い、$\mathcal A=\bigoplus_i\mathcal A_i$
+を有限個の直既約因子への直積分解とする。
+$\mathcal E,\mathcal H$ も同じ添字で分かれ、$J$ の成分を $J_i$ と書ける。
+$\mathcal B$ の二つの直積因子を指定することは、
+添字の分割 $I_1\sqcup I_2$ と直積分解 $\mathcal Q=\mathcal Q_1\oplus\mathcal Q_2$ で
+\[
+ J_i|_{\mathcal Q_j}=0\qquad(i\notin I_j)
+\]
+を満たすものを指定することと同値である。
+ここでは因子を充満部分圏として取り、空集合や零因子も許す。
+\end{proposition}
+\begin{proof}
+加群を成分に分けると、制限の表現可能性は有限直和と直和因子で閉じている。
+従って $\mathcal E$ が分かれ、商も分かれる。
+全圏が分かれれば $\mathcal A$ は厚いので各射影で保たれる。
+また $\mathcal A_i$ も各射影で保たれ、直既約性からどちらかに属する。
+商と制限米田もこの分解を保つ。逆に表示の消滅があれば、
+定理\ref{thm:extension}の引戻しの各辺は指定した二群の直積となる。
+零関手への同定に選択はなく、各因子は対応する群の引戻しで一意に決まる。
+\end{proof}
+
+特に $n>1$ で系\ref{cor:only-one-end}までの結論が使える場合、
+$\mathcal B'$ の直既約性は、$\mathcal Q$ の非零な直積因子上で
+$J$ が恒等的に消えないことと同値である。
+$n=1$ ではさらに、二つの $J_i$ が商の互いに異なる直積因子を経由するかが問題になる。
+非零な直積因子全体が $\ker J$ に入ることと、そこに一つの非零対象が入ることは区別する。
+以上から直ちに充填の $\ker R$ の消滅や非消滅は言えない。

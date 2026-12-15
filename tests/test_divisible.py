@@ -1,4 +1,4 @@
-"""Finite checks of the integer inequalities and resonance list in Section 24."""
+"""Finite checks of integer inequalities, resonance and arc data in Sections 24–25."""
 from collections import Counter
 import unittest
 
@@ -65,3 +65,33 @@ class DivisibleTests(unittest.TestCase):
             check(0, 0, 0, 0, "")
         self.assertEqual(seen, {("uv", "ttze"), ("V", "tyze"), ("V", "tttzzee"),
                                 ("uv", "tze"), ("vw", "yf")})
+
+    def test_arc_components(self):
+        """Check §25 shear crossings, end weights and boundary incidence only."""
+        from math import gcd
+        exceptional = set()
+        for a, b, c in divisible_triples():
+            m, n = (b+1)//a, (c+1)//a
+            for period, expected_crossing in [(b, [b] if m == 1 else []), (b*c, [])]:
+                self.assertEqual([t for t in range(1, a) if not t % period],
+                                 expected_crossing)
+            self.assertEqual([t for t in range(1, a)
+                              if not (a*c-(c+1)*t) % (b*c)], [c] if n == 1 else [])
+            for part, j, p, q in expected(a, b, c):
+                if j != 1:
+                    continue
+                v, w = -b*p-q, -c*q
+                self.assertEqual(v+2*w == -a, part == "v_end")
+                self.assertEqual(2*v+w == -a, part == "w_end")
+                if part.endswith("_end"):
+                    exceptional.add((a, b, c, n))
+            for turn, step in [(2*c+1, c), (c+2, 1)]:
+                count = gcd(b*c, turn)
+                # Incidence in the original surface and separating cyclic cover.
+                self.assertEqual({(i*step) % count for i in range(count)},
+                                 set(range(count)))
+                self.assertNotEqual(step % turn, 0)
+            if n == 1:
+                self.assertEqual(gcd(c+1, b*c), 1)
+                self.assertEqual(c*(c+1), a*c)
+        self.assertEqual(exceptional, {(2, 9, 3, 2), (3, 8, 2, 1), (3, 2, 5, 2)})
